@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>STV</title><meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="STV"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<!-- Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL,wght@0..1,300&family=Sora:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/logos.css"></head>
+<body>
+<nav id="bar"><!-- AQUÍ EDITA: ruta del logo (imagen) -->
+<div id="logo"><img src="icons/logo.png" alt="STV"></div>
+<div id="side"><button class="ib" id="bs" aria-label="Buscar" title="Buscar"><span class="ms">search</span></button><div id="chips"></div><i class="sp"></i><button class="ib" id="dn" aria-label="Apoyar el proyecto" title="Apoyar el proyecto"><span class="ms">volunteer_activism</span></button><button class="ib" id="ab" aria-label="Acerca de" title="Acerca de"><span class="ms">info</span></button><button class="ib" id="ins" aria-label="Instalar app" title="Instalar app" hidden><span class="ms">install_mobile</span></button></div></nav>
+<div id="sb" hidden><span class="ms">search</span><input id="q" placeholder="Título, género, tipo o año" autocomplete="off"><button class="ib" id="qx" aria-label="Cerrar búsqueda"><span class="ms">close</span></button></div>
+<main id="main"></main>
+<div id="res" class="sr" hidden></div>
+<section id="web" hidden></section>
+<section id="all" hidden></section>
+<section id="det" hidden></section>
+<section id="ply" hidden><div id="pv"></div><div id="hz"></div><div class="ah"><button class="ib" id="bk" aria-label="Regresar"><span class="ms">arrow_back</span></button><h2 id="ptt"></h2><button class="ib" id="rf" aria-label="Recargar video"><span class="ms">refresh</span></button></div></section>
+<div id="gate" hidden><form id="gf" autocomplete="off">
+<img src="icons/logo.png" alt="STV"><h1>STV</h1><p id="gm">Ingresa tu código de acceso</p>
+<div class="gi"><span class="ms">lock</span><input id="gc" type="password" placeholder="Código" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" inputmode="numeric" pattern="[0-9]*"><button class="ib" id="gs" type="button" aria-label="Mostrar código"><span class="ms">visibility</span></button></div>
+<button class="bt" type="submit">Entrar</button></form></div>
+<script src="js/app.js"></script>
+</body></html>

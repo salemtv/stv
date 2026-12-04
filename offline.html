@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>STV · Sin conexión</title><meta name="theme-color" content="#0a0a0a">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+html{background:#0a0a0a;color:#f5f5f5;font:400 15px/1.5 system-ui,sans-serif}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+img{width:96px;height:96px;object-fit:contain;animation:pu 1.4s ease-in-out infinite}
+h1{font-size:22px;font-weight:600}
+p{max-width:34ch;color:#9b9b9b;min-height:3em}
+.ldb{width:120px;height:3px;border-radius:3px;background:#ffffff1f;overflow:hidden}
+.ldb i{display:block;width:40%;height:100%;border-radius:3px;background:linear-gradient(135deg,#ffc247,#ff6a1a);animation:ls 1.1s ease-in-out infinite}
+button{height:46px;padding:0 28px;border-radius:99px;border:0;background:linear-gradient(135deg,#ffc247,#ff6a1a);color:#0a0a0a;font:600 15px system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid #f5f5f5;outline-offset:3px}
+@keyframes pu{50%{transform:scale(.92);opacity:.75}}
+@keyframes ls{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+</style></head>
+<body><main>
+<img src="icons/logo.png" alt="STV">
+<h1 id="t">Buscando señal…</h1>
+<p id="s"></p>
+<div class="ldb"><i></i></div>
+<button id="r" disabled>Reintentar</button>
+</main>
+<script>
+// Comprueba la conexión pidiendo un archivo propio sin caché; al volver el Internet regresa a la app
+var t=document.getElementById('t'),s=document.getElementById('s'),b=document.getElementById('r'),busy=0;
+function check(){
+ if(busy)return;busy=1;t.textContent='Buscando señal…';s.textContent='';b.disabled=true;
+ fetch('manifest.webmanifest?_='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(!t||!/manifest/i.test(t))throw 0;location.replace('./')}).catch(function(){
+  setTimeout(function(){t.textContent='No se encontró conexión';s.textContent='STV necesita Internet para funcionar. Revisa tu Wi-Fi o datos móviles.';b.disabled=false;busy=0;b.focus()},1200)})}
+b.onclick=check;addEventListener('online',check);setInterval(check,6000);check();
+</script></body></html>
