@@ -1,0 +1,7 @@
+/* ===== AJUSTES DE LOGOS (solo artículos con "extra": true en el JSON) =====
+   Esos logos reciben las clases .lg.extra y .lg-ID (ID = el id del artículo).
+   Copia el bloque de ejemplo, cambia el ID y edita lo que necesites
+   (padding, max-height, max-width, margin...). Sin "extra": true no se toca nada. */
+
+/* AQUÍ EDITA: ejemplo para el artículo con id "futbol" */
+.lg.extra.lg-futbol{padding-bottom:14px;max-height:90px}
