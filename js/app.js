@@ -330,7 +330,7 @@ function open(id,from){
 async function imdb(i){if(!i.imdb)return'';const IM=J('stv:im',{}),u=`https://www.imdb.com/title/${encodeURIComponent(i.imdb)}/`;let r=i.rating&&i.rating.v?i.rating:IM[i.imdb];
  if(!r&&ENV.OMDB_KEY)try{const d=await(await fetch(`https://www.omdbapi.com/?i=${encodeURIComponent(i.imdb)}&apikey=${encodeURIComponent(ENV.OMDB_KEY)}`)).json();if(d.imdbRating&&d.imdbRating!=='N/A'){r=IM[i.imdb]={v:d.imdbRating,n:d.imdbVotes};S('stv:im',IM)}}catch{}
 
-return`<a class="im" href="${u}" target="_blank" rel="noopener">${r?`<span class="ms ms-filled">star</span>${esc(r.v)}/10 <small>${esc(r.n)} votos</small>`:'<span class="ms">pending</span><small>Aún no se registran votos</small>'}</a>`}
+return`<a class="im" href="${u}" target="_blank" rel="noopener">${r?`<span class="ms ms-filled">star</span>${esc(r.v)}/10 <small>${esc(r.n)} votos</small>`:'<span class="ms">pending</span><small>Aún no se registraron votos</small>'}</a>`}
 
 const closeD=()=>{DREF=null;$$('.sl[data-a="1"]').forEach(s=>s._v?._on&&s._v.play().catch(()=>{}));{const d=$('#det');d.classList.add('out');clearTimeout(d._t);d._t=setTimeout(()=>{d.hidden=true;d.innerHTML='';d.classList.remove('out')},230)}document.body.style.overflow='';if(DIRTY){DIRTY=0;if(TIPO==='__fav')render()}};
 const hls=(ok,no)=>{if(window.Hls)return Hls.isSupported()?ok():no();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=()=>Hls.isSupported()?ok():no();s.onerror=no;document.head.append(s)};
