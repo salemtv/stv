@@ -1,4 +1,5 @@
 (()=>{
+if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],LS=localStorage;
 const J=(k,d)=>{try{return JSON.parse(LS.getItem(k))??d}catch{return d}},S=(k,v)=>{try{LS.setItem(k,JSON.stringify(v))}catch{}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -141,9 +142,16 @@ enrichAll(RAW,true); // aplica solo lo guardado (instantáneo) y lanza OMDb en s
  // Orden en catálogos, categorías, filas y búsqueda: por año, del actual hacia atrás (sin año al final); a igual año, lo más nuevo en el catálogo primero
  // (campo "fecha" del artículo, o el momento en que apareció; si empatan, el último del JSON). Lo más reciente primero (campo "fecha" del artículo, o el momento en que apareció; si empatan, el último del JSON)
  ITEMS.forEach((i,k)=>i._k=k);const ord=i=>Date.parse(i.fecha)||TS[i.id]||0;const yr=i=>parseInt(String(i.anio))||0;ITEMS.sort((a,b)=>yr(b)-yr(a)||ord(b)-ord(a)||b._k-a._k);S('stv:ts',TS);
-enrichAll(RAW,false,()=>refreshMeta());
- chips();render();
- if(TV)fcs($('.sl .bt')||$('#main .cd')||$('.chip'));
+// Mostramos el esqueleto de carga
+$('#main').innerHTML=SK; 
+
+// Esperamos a que OMDb termine de traer los datos
+enrichAll(RAW, false, () => {
+    // Cuando termine, dibujamos las pestañas y el Home
+    chips();
+    render();
+    if(TV) fcs($('.sl .bt')||$('#main .cd')||$('.chip'));
+});
 }
 const g0=i=>i.generos[0]||i.tipo||'Otros';
 const nv=i=>NEW.includes(i.id)?'<span class="nv">Nuevo</span>':'';
@@ -269,6 +277,7 @@ function acerca(){const p=$('#all'),c=ENV.CONTACTO;clearTimeout(p._t);p.classLis
  p.innerHTML=`${ah('Acerca de')}<div class="ab"><div class="abh"><img src="icons/logo.png" alt=""><b>STV</b></div>${ACERCA.map(([t,x])=>`<section><h3>${esc(t)}</h3><p>${esc(x)}</p></section>`).join('')}${c?`<section><h3>Contacto</h3><p>${/@/.test(c)?`<a href="mailto:${esc(c)}">${esc(c)}</a>`:esc(c)}</p></section>`:''}</div>`;
  p.hidden=false;p.scrollTop=0;hist('a');$('#ax').onclick=()=>history.back();fcs($('#ax'))}
 $('#ab').onclick=acerca;
+$('#logo').onclick=()=>location.reload();
 $('#dn').onclick=donar;
 // Navegador propio: los links externos de la app se abren en un panel dentro del proyecto (con flecha para cerrar y botón para abrir en el navegador del aparato)
 function web(url,t){const p=$('#web');clearTimeout(p._t);p.classList.remove('out');
