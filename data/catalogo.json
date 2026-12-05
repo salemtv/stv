@@ -11,8 +11,8 @@
 "portada":"https://image.tmdb.org/t/p/original/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg",
 "temporadas":[
     {"nombre":"Temporada 1","episodios":[
-            {"titulo":"Capítulo 1","duracion":"10 min","opciones":[{"url":"https://vimeos.net/embed-0qdi57h85dsw.html"}]},
-            {"titulo":"Capítulo 2","duracion":"15 min","opciones":[{"url":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"}]},
+            {"titulo":"La llegada de Beerus","opciones":[{"url":"https://vimeos.net/embed-0qdi57h85dsw.html"}]},
+            {"titulo":"El poder del Super Saiyajin God","duracion":"Cap 2","opciones":[{"url":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"}]},
             {"titulo":"Capítulo 3","duracion":"12 min","opciones":[{"url":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"}]}]},
     {"nombre":"Temporada 2","episodios":[
             {"titulo":"Nuevo rumbo","opciones":[{"url":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"}]}]}
