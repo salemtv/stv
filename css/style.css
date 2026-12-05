@@ -214,7 +214,7 @@ html:not(.fi) .ms{visibility:hidden}
 .tb:active,.er:active{transform:scale(.97)}
 .ol button.sel{color:var(--ac);background:#ffa21a1f}
 /* Horizontal / web: portadas de tamaño estándar (6, 7 u 8 por fila, como en las plataformas de streaming) */
-@media(orientation:landscape) and (min-width:640px){:root{--n:6;--cw:calc((100vw - var(--bw) - 2*var(--pad) - (var(--n) - 1)*10px)/var(--n));--cb:130px}#hero{min-height:0;height:min(78vh,740px)}}
+@media(orientation:landscape) and (min-width:640px){:root{--n:6;--cw:calc((100vw - var(--bw) - 2*var(--pad) - (var(--n) - 1)*10px)/var(--n));--cb:130px}#hero{min-height:0;height:min(78vh,680px)}}
 @media(orientation:landscape) and (min-width:1280px){:root{--n:7;--cb:165px}}
 @media(orientation:landscape) and (min-width:1700px){:root{--n:8;--cb:185px}}
 /* TV: el carrusel de destacados se mueve con flechas (sin deslizar con el dedo) */
