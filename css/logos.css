@@ -5,3 +5,51 @@
 
 /* AQUÍ EDITA: ejemplo para el artículo con id "futbol" */
 .lg.extra.lg-futbol{padding-bottom:14px;max-height:90px}
+
+
+
+
+/* ===== BARRA DE SCROLL PERSONALIZADA (Solo visible en PC/Tablet/TV) ===== */
+@media (min-width: 768px) {
+    /* 1. Habilitamos el scroll en los contenedores principales para navegadores modernos */
+    html, body, #main, #res {
+        scrollbar-width: thin !important; /* Firefox */
+        scrollbar-color: var(--ac) var(--bg) !important;
+    }
+
+    /* 2. Estilo para Chrome, Safari, Edge, Opera */
+    html::-webkit-scrollbar, 
+    body::-webkit-scrollbar, 
+    #main::-webkit-scrollbar, 
+    #res::-webkit-scrollbar {
+        display: block !important;
+        width: 8px !important; /* Grosor de la barra */
+    }
+
+    /* 3. El fondo de la barra (el "riel") */
+    html::-webkit-scrollbar-track, 
+    body::-webkit-scrollbar-track,
+    #main::-webkit-scrollbar-track,
+    #res::-webkit-scrollbar-track {
+        background: var(--bg) !important; /* Tu negro de fondo */
+        border-left: 1px solid rgba(255,255,255,0.05) !important; /* Línea sutil de separación */
+    }
+
+    /* 4. El pulgar (la parte que se arrastra) */
+    html::-webkit-scrollbar-thumb, 
+    body::-webkit-scrollbar-thumb,
+    #main::-webkit-scrollbar-thumb,
+    #res::-webkit-scrollbar-thumb {
+        background: var(--ac) !important; /* Tu color ámbar */
+        border-radius: 10px !important; /* Bordes redondeados */
+        border: 2px solid var(--bg) !important; /* Hace que no toque los bordes */
+    }
+
+    /* 5. Efecto al pasar el mouse */
+    html::-webkit-scrollbar-thumb:hover, 
+    body::-webkit-scrollbar-thumb:hover,
+    #main::-webkit-scrollbar-thumb:hover,
+    #res::-webkit-scrollbar-thumb:hover {
+        background: #ffc247 !important; /* Un tono más claro */
+    }
+}
