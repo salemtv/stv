@@ -1,21 +1,25 @@
 {"items":[
+
 {
-"id":"p15",
-"titulo":"La Cenicienta 3: Un giro en el tiempo",
-"tipo":"Pelicula",
-"imdb":"tt0465940",
-"descripcion":"Cuando la madrastra roba la varita del hada madrina y cambia la historia, Cenicienta y sus amigos ratones deberán restaurar la línea de tiempo y recuperar a su príncipe.",
-"portada":"https://image.tmdb.org/t/p/original/hnu7CGMc1zQejwjUIEGcSikdhmV.jpg",
-"fondo":"https://image.tmdb.org/t/p/original/kXENOpyp1mUJ5fT0VMowx0RMqfU.jpg",
-"logo":"",
-"color":"",
-"preview":"",
-"extra": false,
-"destacado":false,
-"opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-z3hhtbsfs2r3.html"}]
-},
+"id":"s1",
+"titulo":"Dragon Ball Super: Beerus",
+"destacado": true,
+"tipo":"Serie",
+"imdb": "tt39395275",
+"logo": "https://image.tmdb.org/t/p/original/aFlyMKCE5hAR0OyUSMSbihFHgif.png",
+"fondo": "https://image.tmdb.org/t/p/original/8QA5wsfCIBKzXA9SLZyhWfThKjy.jpg",
+"portada":"https://image.tmdb.org/t/p/original/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg",
+"temporadas":[
+    {"nombre":"Temporada 1","episodios":[
+            {"titulo":"Capítulo 1","duracion":"10 min","opciones":[{"url":"https://vimeos.net/embed-0qdi57h85dsw.html"}]},
+            {"titulo":"Capítulo 2","duracion":"15 min","opciones":[{"url":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"}]},
+            {"titulo":"Capítulo 3","duracion":"12 min","opciones":[{"url":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"}]}]},
+    {"nombre":"Temporada 2","episodios":[
+            {"titulo":"Nuevo rumbo","opciones":[{"url":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"}]}]}
+]},
+
 {
-"id":"p14",
+"id":"p13",
 "titulo":"Bob Esponja: Feliz Navidad, Sr. Plankton",
 "tipo":"Pelicula",
 "imdb":"tt44866108",
@@ -30,7 +34,7 @@
 "opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-h722x3oht3cn.html"}]
 },
 {
-"id":"p13",
+"id":"p12",
 "titulo":"La caída de la Ballena",
 "tipo":"Pelicula",
 "imdb":"tt28535715",
@@ -45,7 +49,22 @@
 "opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-8qk9cev8uoem.html"}]
 },
 {
-"id":"p12",
+"id":"p11-3",
+"titulo":"La Cenicienta 3: Un giro en el tiempo",
+"tipo":"Pelicula",
+"imdb":"tt0465940",
+"descripcion":"Cuando la madrastra roba la varita del hada madrina y cambia la historia, Cenicienta y sus amigos ratones deberán restaurar la línea de tiempo y recuperar a su príncipe.",
+"portada":"https://image.tmdb.org/t/p/original/hnu7CGMc1zQejwjUIEGcSikdhmV.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/w9KUduT7uzXbwzvOdR9HeSRROQZ.jpg",
+"logo":"",
+"color":"",
+"preview":"",
+"extra": false,
+"destacado":false,
+"opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-z3hhtbsfs2r3.html"}]
+},
+{
+"id":"p11-2",
 "titulo":"La Cenicienta 2: Un sueño hecho realidad",
 "tipo":"Pelicula",
 "imdb":"tt0291082",
@@ -59,7 +78,6 @@
 "destacado":false,
 "opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-xswgli45gbno.html"}]
 },
-
 {
 "id":"p11",
 "titulo":"La Cenicienta",
