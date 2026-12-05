@@ -360,7 +360,7 @@ async function play(it,k,re){
  kill();if(re){delete PR[it.id];S('stv:pr',PR)}else{hist('p');OPT[it.id]=k;S('stv:opt',OPT);REC=[pid,...REC.filter(x=>x!==pid)].slice(0,20);S('stv:rec',REC);if(it._p){LAST[pid]=[it._s,it._e];S('stv:last',LAST)}}
  $$('.sl').forEach(s=>s._v?.pause());$$('#det video').forEach(v=>v.pause());
  $('#ptt').textContent=it.titulo+(it.opciones.length>1&&o.nombre?' · '+o.nombre:'');p.hidden=false;document.title=`STV · ${it.titulo}`;wake();fcs($('#bk'));
- if(!document.fullscreenElement)p.requestFullscreen?.().catch(()=>{});
+
  if(/\.m3u(\?|#|$)/i.test(u)){try{const l=(await(await fetch(u)).text()).split(/\r?\n/).find(x=>x.trim()&&x[0]!=='#');if(l){u=new URL(l.trim(),u).href;m3=true}}catch{}}
  if(tk!==PT)return;
  const y=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|live\/|shorts\/)([\w-]{11})/);
@@ -408,5 +408,19 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 ['contextmenu','copy','cut','dragstart','selectstart'].forEach(t=>document.addEventListener(t,e=>{if(!tx(e))e.preventDefault()}));
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});// necesario para que :active funcione en iPhone
 addEventListener('offline',off);
+
+// Pantalla completa para todo el proyecto desde el inicio
+const goFull = () => {
+    const el = document.documentElement;
+    if (!document.fullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen().catch(()=>{});
+    }
+};
+
+// Se activa con el primer toque o clic del usuario en la app
+document.addEventListener('click', goFull, { once: true });
+document.addEventListener('touchstart', goFull, { once: true, passive: true });
+
 boot();
 })();
