@@ -369,9 +369,22 @@ async function play(it,k,re){
  else frame(u,o);
 }
 function wake(){const p=$('#ply');p.classList.remove('h');clearTimeout(ht);ht=setTimeout(()=>p.classList.add('h'),OCULTAR_MS)}
-const closeP=()=>{PT++;clearTimeout(ht);kill();document.title='STV';$('#ply').hidden=true;$$('#det video').forEach(v=>v._on&&v.play().catch(()=>{}));if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if($('#det').hidden||!cur)return;DREF&&DREF();softRows()};
+const closeP=()=>{PT++;clearTimeout(ht);kill();document.title='STV';$('#ply').hidden=true;$$('#det video').forEach(v=>v._on&&v.play().catch(()=>{}));if($('#det').hidden||!cur)return;DREF&&DREF();softRows()};
 $('#ply').addEventListener('pointerdown',wake);$('#ply').addEventListener('pointermove',wake);$('#hz').onclick=wake;
-$('#bk').onclick=()=>history.back();
+$('#bk').onclick=()=>{
+    // 1. Guardamos que estamos en pantalla completa
+    const estabaFull = !!document.fullscreenElement;
+    // 2. Regresamos atrás
+    history.back();
+    // 3. Si estábamos en full, lo reactivamos un instante después (por si el navegador lo quitó)
+    if(estabaFull) {
+        setTimeout(()=>{
+            if(!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(()=>{});
+            }
+        }, 50);
+    }
+};
 // Refrescar solo el video: lo detiene por completo y lo carga de cero
 $('#rf').onclick=()=>{if(LP)play(LP,pk,true)};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('#ins').hidden=false});
