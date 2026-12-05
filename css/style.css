@@ -1,3 +1,24 @@
+/* Badge de Nuevo visible en todas las tarjetas */
+.cd .nv {
+    position: absolute;
+    top: 0px;
+    left: 12px;
+    z-index: 10;
+    display: inline-block !important;
+    background: #22C55E;
+    color: #fff;
+    padding: 3px 5px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.nv{position:absolute;top:8px;left:8px;z-index:99;background:#22C55E;color:#fff;font-size:12px;font-weight:800;line-height:1;padding:3px 5px;border-radius:6px;box-shadow:0 2px 8px #0005}
+
+// .nv{text-shadow:0 1px 2px #0006}
+
+
 /* AQUÍ EDITA: colores del proyecto (fondos en negros/grises, --ac color principal, --ag degradado principal) */
 :root{--bg:#000;--s:#000;--fg:#f5f5f5;--mu:#9b9b9b;--ac:#ffa21a;--ag:linear-gradient(135deg,#ffc247,#ff6a1a);--c:#262626;--pad:clamp(14px,3vw,48px);--cw:clamp(120px,36vw,178px);--bw:64px;--cb:120px;--cmin:min(var(--cb),calc((100vw - var(--bw) - 2*var(--pad) - 12px)/2))}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -35,8 +56,8 @@ html.tv :focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 #bar{position:fixed;inset:0 auto 0 0;z-index:20;width:var(--bw);display:flex;flex-direction:column;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom));pointer-events:none}
 #bar>*{pointer-events:auto}
 #bar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0a0a0ac4 0%,#0a0a0a80 45%,#0a0a0a00 100%);transition:opacity .35s}
-#logo{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center}
-#logo img{width:40px;height:40px;object-fit:contain}
+#logo{width:35px;height:35px;flex:none;border-radius:12px;display:grid;place-items:center}
+#logo img{width:100%;height:auto;object-fit:contain}
 #side{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;transition:opacity .35s}
 #chips{display:flex;flex-direction:column;align-items:center;gap:6px}
 .chip.on{color:var(--ac);background:#ffffff1c}
@@ -53,7 +74,7 @@ html.tv :focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 .pvon .pp{opacity:0}
 @media(max-width:760px){.pp{inset:0;width:100%;height:100%;transform:none;border-radius:0;opacity:.5;aspect-ratio:auto}}
 .in{position:relative;z-index:2;max-width:560px}
-.tt{font-weight:800;font-size:clamp(30px,6vw,60px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.tt{font-weight:800;font-size:clamp(30px,6vw,36px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
 .lg{display:block;max-height:110px;max-width:min(70%,420px);object-fit:contain}
 .mt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 18px;font-size:13px;color:var(--mu)}
 
@@ -78,13 +99,13 @@ html.tv .cd:focus-visible{transform:scale(1.07);z-index:2}
 .mc b{font-size:28px;font-weight:800}.mc small{font-size:12px;color:var(--mu);overflow-wrap:anywhere}
 #all{position:fixed;inset:0;z-index:35;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;padding-bottom:40px;animation:ex .3s}
 #all .gr{padding-left:var(--pad)}
-.nv{position:absolute;top:8px;left:8px;z-index:1;background:#e5262b;color:#fff;font-size:11px;font-weight:800;line-height:1;padding:5px 9px;border-radius:99px;box-shadow:0 2px 8px #0008}
+
 .mt .nv{position:static;box-shadow:none}
 .pvv{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
 .pvv.on{opacity:1}
 .cd u{position:absolute;left:0;bottom:0;height:3px;background:var(--ag);border-radius:3px}
 .cd span{display:none!important;margin-top:6px;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sr{padding-top:84px}
+.sr{padding-top:84px;padding-bottom:30px}
 /* Columnas automáticas: mínimo 2 y las portadas se estiran para ocupar todo el ancho disponible */
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cmin),1fr));gap:16px 10px;padding:0 var(--pad) 0 var(--lp)}
 .gr .cd{width:auto}
