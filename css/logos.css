@@ -8,7 +8,13 @@
 
 
 
-
+#logo {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+#logo:active {
+    transform: scale(0.9); /* Efecto de presionado */
+}
 /* ===== BARRA DE SCROLL PERSONALIZADA (Solo visible en PC/Tablet/TV) ===== */
 @media (min-width: 768px) {
     /* 1. Habilitamos el scroll en los contenedores principales para navegadores modernos */
