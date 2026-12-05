@@ -277,7 +277,9 @@ function acerca(){const p=$('#all'),c=ENV.CONTACTO;clearTimeout(p._t);p.classLis
  p.innerHTML=`${ah('Acerca de')}<div class="ab"><div class="abh"><img src="icons/logo.png" alt=""><b>STV</b></div>${ACERCA.map(([t,x])=>`<section><h3>${esc(t)}</h3><p>${esc(x)}</p></section>`).join('')}${c?`<section><h3>Contacto</h3><p>${/@/.test(c)?`<a href="mailto:${esc(c)}">${esc(c)}</a>`:esc(c)}</p></section>`:''}</div>`;
  p.hidden=false;p.scrollTop=0;hist('a');$('#ax').onclick=()=>history.back();fcs($('#ax'))}
 $('#ab').onclick=acerca;
-$('#logo').onclick=()=>location.reload();
+$('#logo').onclick = () => {
+    recargarSoloContenido();
+};
 $('#dn').onclick=donar;
 // Navegador propio: los links externos de la app se abren en un panel dentro del proyecto (con flecha para cerrar y botón para abrir en el navegador del aparato)
 function web(url,t){const p=$('#web');clearTimeout(p._t);p.classList.remove('out');
@@ -434,6 +436,60 @@ const goFull = () => {
 // Se activa con el primer toque o clic del usuario en la app
 document.addEventListener('click', goFull, { once: true });
 document.addEventListener('touchstart', goFull, { once: true, passive: true });
+
+
+// Función para recargar SOLO el contenido (sin salir del Full Screen)
+async function recargarSoloContenido() {
+    // 1. Mostramos el esqueleto de carga
+    $('#main').innerHTML = SK; 
+    $('#res').hidden = true;
+    
+    // 2. Volvemos a pedir el catálogo al servidor (ignorando caché con ?_=)
+    const U = ENV.DATA_URL || 'data/catalogo.json';
+    try {
+        const r = await fetch(U + '?_=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) throw 0;
+        const d = await r.json();
+        
+        // 3. Actualizamos la memoria (por si hay artículos nuevos o cambios)
+        S('stv:cat', { u: U, d });
+        
+        // 4. Procesamos los datos como en boot()
+        const RAW = Array.isArray(d) ? d : d.items || [];
+        
+        // Volvemos a aplicar los datos guardados de la API
+        await enrichAll(RAW, true); 
+        
+        // 5. Filtramos y rearmamos el objeto global ITEMS
+        ITEMS = RAW.filter(i => {
+            if (!i || !i.id || !i.titulo || !i.portada) return false;
+            i.opciones = (i.opciones || []).filter(o => o && o.url);
+            i.generos = [].concat(i.generos || []).filter(Boolean);
+            const T = i.temporadas || (i.episodios ? [{ nombre: 'Episodios', episodios: i.episodios }] : []);
+            i.temporadas = [].concat(T).map(t => ({ nombre: t && t.nombre, episodios: [].concat(t && t.episodios || []).map(x => x && { ...x, opciones: [].concat(x.opciones || []).filter(o => o && o.url) }).filter(x => x && x.opciones.length) })).filter(t => t.episodios.length);
+            if (!i.opciones.length && !i.temporadas.length) return false;
+            BY[i.id] = i;
+            return true;
+        });
+
+        // 6. Volvemos a calcular el orden y los "Nuevos"
+        ITEMS.forEach((i, k) => i._k = k);
+        const ord = i => Date.parse(i.fecha) || TS[i.id] || 0;
+        const yr = i => parseInt(String(i.anio)) || 0;
+        ITEMS.sort((a, b) => yr(b) - yr(a) || ord(b) - ord(a) || b._k - a._k);
+        
+        // 7. Pedimos a la API los datos nuevos en segundo plano
+        enrichAll(RAW, false, () => {
+            chips(); // Redibujamos los botones de categorías
+            render(); // Redibujamos el Home
+        });
+
+    } catch (e) {
+        // Si falla el internet, usamos lo que haya en memoria para que no se quede en blanco
+        chips();
+        render();
+    }
+}
 
 boot();
 })();
