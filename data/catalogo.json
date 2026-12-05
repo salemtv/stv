@@ -12,11 +12,11 @@
 "temporadas":[
     {"nombre":"Temporada 1","episodios":[
             {"titulo":"La llegada de Beerus","opciones":[{"url":"https://vimeos.net/embed-0qdi57h85dsw.html"}]},
-            {"titulo":"El poder del Super Saiyajin God","duracion":"Cap 2","opciones":[{"url":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"}]},
-            {"titulo":"Capítulo 3","duracion":"12 min","opciones":[{"url":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"}]}]},
-    {"nombre":"Temporada 2","episodios":[
-            {"titulo":"Nuevo rumbo","opciones":[{"url":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"}]}]}
-]},
+            {"titulo":"El poder del Super Saiyajin God","opciones":[{"url":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"}]},
+            {"titulo":"Proximamente","opciones":[{"url":""}]}
+    ]}
+]
+},
 
 {
 "id":"p13",
@@ -106,7 +106,7 @@
 "color":"",
 "preview":"",
 "extra": false,
-"destacado":true,
+"destacado":false,
 "opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-r2s2rtfplrk0.html"}]
 },
 
