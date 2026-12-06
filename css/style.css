@@ -60,26 +60,6 @@
         transform: scale(1.07) !important;
         z-index: 2;
     }
-
-    /* NUEVO: Borde con el degradado principal (--ag) */
-    .cd.hover-fake::after {
-        content: "";
-        position: absolute;
-        inset: 0; /* Cubre toda la imagen */
-        border-radius: 12px; /* Ajusta esto si tus carátulas no tienen bordes redondeados (si están rectas, pon 0) */
-        padding: 3px; /* Grosor del borde */
-        
-        /* El truco para hacer un borde con degradado */
-        background: var(--ag); 
-        -webkit-mask: 
-            linear-gradient(#fff 0 0) content-box, 
-            linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        
-        pointer-events: none; /* Para que no interfiera con los clics */
-    }
-    
     
 }
 
