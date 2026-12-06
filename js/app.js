@@ -330,7 +330,7 @@ const bmcLoad=()=>BML||(BML=new Promise(res=>{const s=document.createElement('sc
 function donar(){const p=$('#all'),u=ENV.BMC_USER,f=ENV.BMC_FOTO;clearTimeout(p._t);p.classList.remove('out');
  const ph='<span class="av ph"><span class="ms">coffee</span></span>';
  p.innerHTML=`${ah('Apoya el proyecto')}<div class="dn"><div class="pf">${f?`<img class="av" id="pfo" src="${esc(f)}" alt="">`:ph}<img class="bdg" src="icons/logo.png" alt="STV"></div><h3>${u?'@'+esc(u):'Buy Me a Coffee'}</h3><p>${esc(DON)}</p>${u?'<button class="bt" id="bmc"><span class="ms">coffee</span><b>Invítame un café</b></button><small>El monto lo eliges tú al donar. El pago se procesa en Buy Me a Coffee.</small>':'<p>Aún no hay un usuario configurado (BMC_USER en el .env).</p>'}</div>`;
- p.hidden=false;p.scrollTop=0;hist('a');$('#ax').onclick=()=>history.back();
+ p.hidden=false;p.scrollTop=0;hist('a');document.body.style.overflow='hidden';$('#ax').onclick=()=>history.back();
  const im=$('#pfo');if(im)im.onerror=()=>{im.outerHTML=ph};
  if(u){$('#bmc').onclick=bmc;bmcLoad()}fcs($('#bmc')||$('#ax'))}
 // Abre el visor oficial de Buy Me a Coffee dentro de la app; el botón muestra "Abriendo…" hasta que el visor aparece
@@ -349,7 +349,7 @@ const ACERCA=[
  ['Privacidad','STV no tiene cuentas de usuario. Tu lista, tu progreso y tus preferencias se guardan solo en tu dispositivo. Los servicios externos (videos, imágenes y Buy Me a Coffee) tienen sus propias políticas.']];
 function acerca(){const p=$('#all'),c=ENV.CONTACTO;clearTimeout(p._t);p.classList.remove('out');
  p.innerHTML=`${ah('Acerca de')}<div class="ab"><div class="abh"><img src="icons/logo.png" alt=""><b>STV</b></div>${ACERCA.map(([t,x])=>`<section><h3>${esc(t)}</h3><p>${esc(x)}</p></section>`).join('')}${c?`<section><h3>Contacto</h3><p>${/@/.test(c)?`<a href="mailto:${esc(c)}">${esc(c)}</a>`:esc(c)}</p></section>`:''}</div>`;
- p.hidden=false;p.scrollTop=0;hist('a');$('#ax').onclick=()=>history.back();fcs($('#ax'))}
+ p.hidden=false;p.scrollTop=0;hist('a');document.body.style.overflow='hidden';$('#ax').onclick=()=>history.back();fcs($('#ax'))}
 $('#ab').onclick=acerca;
 $('#logo').onclick = () => {
     recargarSoloContenido();
@@ -366,7 +366,7 @@ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!
 function all(k){const L=ITEMS.filter(i=>norm(g0(i))===k),p=$('#all');if(!L.length)return;clearTimeout(p._t);p.classList.remove('out');
  p.innerHTML=`${ah(g0(L[0]))}<div class="gr">${L.map(card).join('')}</div>`;
  p.hidden=false;p.scrollTop=0;hist('a');$('#ax').onclick=()=>history.back();$$('.cd',p).forEach(c=>c.onclick=()=>open(c.dataset.id,c));fix(p);fcs($('#ax'))}
-const closeA=()=>{const p=$('#all');p.classList.add('out');clearTimeout(p._t);p._t=setTimeout(()=>{p.hidden=true;p.innerHTML='';p.classList.remove('out')},230)};
+const closeA=()=>{const p=$('#all');p.classList.add('out');clearTimeout(p._t);p._t=setTimeout(()=>{p.hidden=true;p.innerHTML='';p.classList.remove('out')},230);document.body.style.overflow='';};
 function open(id,from){
  if(NEW.includes(id)){NEW=NEW.filter(x=>x!==id);S('stv:new',NEW);$$(`[data-id="${CSS.escape(id)}"] .nv`).forEach(x=>x.remove())}
  {const r=OPT[id],n=BY[id].opciones.length;sel=n>1?(r>=0&&r<n?r:-1):0}cur=BY[id];const d=$('#det'),i=cur,sr=i.temporadas.length>0;
