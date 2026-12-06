@@ -4,6 +4,12 @@
         background-position: 70% 20% !important; /* <-- El 75% mueve la imagen a la derecha */
     }
 }
+/* Mover el fondo del panel de detalle en celulares (igual que el carrusel) */
+@media(max-width:760px){
+    .bg::before {
+        background-position: 70% 20% !important;
+    }
+}
 
 /* ===== FLECHAS DE NAVEGACIÓN (Solo PC) ===== */
 @media (max-width: 779px) {
