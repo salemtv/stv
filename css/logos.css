@@ -20,7 +20,7 @@
     /* 1. Habilitamos el scroll en los contenedores principales para navegadores modernos */
     html, body, #main, #res {
         scrollbar-width: thin !important; /* Firefox */
-        scrollbar-color: var(--k) var(--bg) !important;
+        scrollbar-color: var(--mu) var(--bg) !important;
     }
 
     /* 2. Estilo para Chrome, Safari, Edge, Opera */
@@ -46,7 +46,7 @@
     body::-webkit-scrollbar-thumb,
     #main::-webkit-scrollbar-thumb,
     #res::-webkit-scrollbar-thumb {
-        background: var(--k) !important; /* Tu color ámbar */
+        background: var(--mu) !important; /* Tu color ámbar */
         border-radius: 10px !important; /* Bordes redondeados */
         border: 2px solid var(--bg) !important; /* Hace que no toque los bordes */
     }
