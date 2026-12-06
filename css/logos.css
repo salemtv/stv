@@ -20,7 +20,7 @@
     /* 1. Habilitamos el scroll en los contenedores principales para navegadores modernos */
     html, body, #main, #res {
         scrollbar-width: thin !important; /* Firefox */
-        scrollbar-color: var(--ac) var(--bg) !important;
+        scrollbar-color: var(--k) var(--bg) !important;
     }
 
     /* 2. Estilo para Chrome, Safari, Edge, Opera */
