@@ -148,7 +148,7 @@
 
 @media (min-width: 780px) {
     #hero .sl .lg {
-        max-height: 140px !important; /* Sube la altura máxima del logo (antes eran 110px) */
+        max-height: 130px !important; /* Sube la altura máxima del logo (antes eran 110px) */
         max-width: 60% !important;
     }
 }
@@ -233,7 +233,7 @@ html.tv :focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 @media(max-width:760px){.pp{inset:0;width:100%;height:100%;transform:none;border-radius:0;opacity:.5;aspect-ratio:auto}}
 .in{position:relative;z-index:2;max-width:560px}
 .tt{font-weight:800;font-size:clamp(30px,6vw,36px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
-.lg{display:block;max-height:110px;max-width:min(70%,400px);object-fit:contain;margin-bottom:10px}
+.lg{display:block;max-height:110px;max-width:min(65%,400px);object-fit:contain;margin-bottom:10px}
 .mt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 18px;font-size:13px;color:var(--mu)}
 
 .bd{background:var(--k);color:white;border:0;padding:0px 5px;border-radius:6px;font-size:12px;font-weight:600}
