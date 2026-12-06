@@ -1,7 +1,7 @@
 /* Solo para celulares: Movemos la imagen hacia la derecha */
 @media(max-width:760px){
     .sl::before {
-        background-position: 75% 20% !important; /* <-- El 75% mueve la imagen a la derecha */
+        background-position: 85% 20% !important; /* <-- El 75% mueve la imagen a la derecha */
     }
 }
 
