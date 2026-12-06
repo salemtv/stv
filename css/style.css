@@ -1,5 +1,5 @@
 /* ===== CARRUSEL ESTILO CINE (Solo PC, Tablet y TV) ===== */
-@media (orientation: landscape) and (min-width: 768px) {
+@media (orientation: landscape) and (min-width: 1080px) {
     .sl {
         background: var(--bg) !important;
     }
