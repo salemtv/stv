@@ -1,3 +1,10 @@
+/* Solo para celulares: Movemos la imagen hacia la derecha */
+@media(max-width:760px){
+    .sl::before {
+        background-position: 75% 20% !important; /* <-- El 75% mueve la imagen a la derecha */
+    }
+}
+
 /* ===== FLECHAS DE NAVEGACIÓN (Solo PC) ===== */
 @media (max-width: 779px) {
     .rw-nav { display: none !important; }
