@@ -3,6 +3,8 @@
 {
 "id":"s1",
 "titulo":"Dragon Ball Super: Beerus",
+"clasificacion":"GP",
+"descripcion": "Edición «mejorada» de Dragon Ball Super que incluye una gran cantidad de escenas nuevas y redibujadas, una narrativa reconstruida y un apartado visual actualizado para ofrecer una representación más fiel e inmersiva del manga original de Akira Toriyama.",
 "destacado": true,
 "tipo":"Serie",
 "imdb": "tt39395275",
