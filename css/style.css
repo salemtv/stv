@@ -1,17 +1,16 @@
-/* ===== CARRUSEL ESTILO CINE (Solo PC, Tablet y TV) ===== */
-@media (orientation: landscape) and (min-width: 1080px) {
+/* ===== CARRUSEL ESTILO CINE (Solo pantallas grandes, ej. 24" en adelante) ===== */
+@media (orientation: landscape) and (min-width: 1280px) {
     .sl {
         background: var(--bg) !important;
     }
 
-    /* La imagen de la portada a la derecha */
+    /* 1. La imagen de la portada a la derecha (un poco más grande) */
     .sl::before {
         background: var(--bi, none) right center / contain no-repeat !important;
-        width: 65% !important;
+        width: 70% !important; /* Subimos del 65% al 70% para que se vea más grande */
         left: auto !important;
         right: 0 !important;
         
-        /* EL TRUCO: Aplicamos una máscara que desvanece los bordes */
         -webkit-mask-image: 
             linear-gradient(to left, black 40%, transparent 100%), 
             linear-gradient(to bottom, black 70%, transparent 100%) !important;
@@ -23,17 +22,19 @@
         mask-composite: intersect !important;
     }
 
-    /* El degradado de la izquierda para el texto (lo dejamos como estaba) */
+    /* 2. El degradado de la izquierda para el texto */
     .sl::after {
         background: linear-gradient(90deg, var(--bg) 20%, rgba(0,0,0,0.7) 60%, transparent 90%) !important;
         z-index: 1 !important;
     }
 
+    /* 3. El contenido de la izquierda (Texto, logo, botón) */
     .sl .in {
         position: relative;
         z-index: 2;
-        max-width: 50%;
-        margin-left: 5%;
+        max-width: 55%; /* Le damos un poco más de espacio */
+        padding-left: 4%; /* Lo separamos un poco más de la barra lateral */
+        padding-bottom: 60px; /* <--- AQUÍ EL ARREGLO: Lo subimos para que no choque con los puntos */
     }
 }
 
