@@ -262,7 +262,7 @@ html.tv .cd:focus-visible{transform:scale(1.07);z-index:2}
 .gh{font-size:18px;font-weight:600;padding:0 var(--pad) 12px var(--lp)}
 .mc{aspect-ratio:2/3;border-radius:0;display:grid;place-content:center;gap:4px;text-align:center;padding:8px;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 55%,#0a0a0a),#151515);border:1px solid #ffffff22}
 .mc b{font-size:28px;font-weight:800}.mc small{font-size:12px;color:var(--mu);overflow-wrap:anywhere}
-#all{position:fixed;inset:0;z-index:35;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:40px;animation:ex .3s}
+#all{position:fixed;inset:0;z-index:35;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling: touch;padding-bottom:40px;animation:ex .3s}
 #all .gr{padding-left:var(--pad)}
 
 .mt .nv{position:static;box-shadow:none}
