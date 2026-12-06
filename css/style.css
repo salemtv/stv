@@ -1,5 +1,5 @@
 /* ===== CARRUSEL ESTILO CINE (Solo pantallas grandes, ej. 24" en adelante) ===== */
-@media (orientation: landscape) and (min-width: 1280px) {
+@media (orientation: landscape) and (min-width: 1800px) {
     .sl {
         background: var(--bg) !important;
     }
@@ -33,7 +33,7 @@
         position: relative;
         z-index: 2;
         max-width: 55%; /* Le damos un poco más de espacio */
-        padding-left: 4%; /* Lo separamos un poco más de la barra lateral */
+        padding-left: 0px; /* Lo separamos un poco más de la barra lateral */
         padding-bottom: 60px; /* <--- AQUÍ EL ARREGLO: Lo subimos para que no choque con los puntos */
     }
 }
