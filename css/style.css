@@ -1,3 +1,63 @@
+/* ===== FLECHAS DEL CARRUSEL PRINCIPAL (Solo pantallas de 780px o más) ===== */
+
+/* 1. Por defecto, en celulares (menos de 780px), ocultamos las flechas del carrusel */
+
+/* 2. En pantallas de 780px en adelante (Tablet, PC, TV), mostramos las flechas */
+@media (min-width: 780px) {
+    .hn {
+        display: grid !important;
+    }
+}
+/* ===== FLECHAS DE NAVEGACIÓN EN LAS FILAS (Solo PC) ===== */
+@media (max-width: 779px) {
+    .rw-nav { display: none !important; }
+}
+
+@media (min-width: 780px) {
+    .rw-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 var(--pad) 0 var(--lp);
+        margin-bottom: 10px;
+    }
+    .rw-head h3 {
+        margin: 0;
+        padding: 0;
+    }
+    .rw-nav {
+        display: flex;
+        gap: 8px;
+    }
+    .rw-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--s);
+        border: 1px solid #ffffff22;
+        color: var(--fg);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    .rw-btn:hover:not(:disabled) {
+        background: var(--ac);
+        color: #000;
+        border-color: var(--ac);
+    }
+    .rw-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+    }
+    /* Efecto de hover que activa la flecha */
+    .cd.hover-fake {
+        transform: scale(1.07) !important;
+        z-index: 2;
+    }
+}
+
+
 /* Ocultamos estos elementos por defecto para no afectar al resto */
 .hero-gen, .hero-ds { display: none; }
 
@@ -299,7 +359,7 @@ html:not(.fi) .ms{visibility:hidden}
 @media(orientation:landscape) and (min-width:1280px){:root{--n:7;--cb:165px}}
 @media(orientation:landscape) and (min-width:1700px){:root{--n:8;--cb:185px}}
 /* TV: el carrusel de destacados se mueve con flechas (sin deslizar con el dedo) */
-.hn{position:absolute;bottom:8px;z-index:4;display:grid;width:44px;height:44px;background:#000a;transition:opacity .2s}
+.hn{position:absolute;bottom:8px;z-index:4;display:none;width:44px;height:44px;background:#000a;transition:opacity .2s}
 .hn.pv{right:calc(var(--pad) + 52px)}
 .hn.nx{right:var(--pad)}
 .hn.off{opacity:.3}
