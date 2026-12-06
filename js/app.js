@@ -89,7 +89,7 @@ const GEN={action:'Acción',adventure:'Aventura',animation:'Animación',biograph
 
 
 // Clasificaciones de OMDb agrupadas al esquema de la app (la clasificación escrita a mano en el JSON siempre gana)
-const CLAS={ 'g':'PT','tv-y':'PT','tv-y7':'PT','tv-g':'PT', 'pg':'GP','tv-pg':'GP', 'pg-13':'+14','tv-14':'+14', 'r':'+18','nc-17':'+18','tv-ma':'+18','x':'+18' };
+const CLAS={ 'g':'A','tv-y':'A','tv-y7':'A','tv-g':'A', 'pg':'PG','tv-pg':'PG', 'pg-13':'+14','tv-14':'+14', 'r':'+18','nc-17':'+18','tv-ma':'+18','x':'+18' };
 
 // Diccionario inverso: español → inglés (para buscar en ambos idiomas)
 const GEN_EN={};
