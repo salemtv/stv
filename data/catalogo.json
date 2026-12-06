@@ -1,5 +1,20 @@
 {"items":[
 {
+"id":"p17",
+"titulo":"En ruta de Escape",
+"tipo":"Pelicula",
+"imdb":"tt33512134",
+"descripcion":"Un veterano de guerra adicto reconvertido en conductor de vehículos compartidos intenta ayudar a una pasajera aterrorizada a escapar de una red de trata de personas que sirve a clientes adinerados.",
+"portada":"https://image.tmdb.org/t/p/original/27mH567ddebuOOGGsDB8zvGf0x5.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/8Tw90S4hVrvUoqmQWDoO6U4toZT.jpg",
+"logo":"",
+"color":"",
+"preview":"https://imdb-video.media-imdb.com/mc/vi329763353/vi329763353_1080p.mp4",
+"extra": false,
+"destacado":false,
+"opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-tddip9s2miz9.html"}]
+},
+{
 "id":"p16-2",
 "titulo":"Avatar: Fuego y ceniza",
 "tipo":"Pelicula",
@@ -11,7 +26,7 @@
 "color":"",
 "preview":"",
 "extra": false,
-"destacado":true,
+"destacado":false,
 "opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-t0asskfapj18.html"}]
 },
 {
@@ -49,7 +64,7 @@
 "titulo":"Dragon Ball Super: Beerus",
 "clasificacion":"PG",
 "descripcion": "Edición mejorada de Dragon Ball Super que incluye una gran cantidad de escenas nuevas y redibujadas, una narrativa reconstruida y un apartado visual actualizado para ofrecer una representación más fiel e inmersiva del manga original de Akira Toriyama.",
-"destacado": true,
+"destacado": false,
 "tipo":"Serie",
 "imdb": "tt39395275",
 "logo": "https://image.tmdb.org/t/p/original/aFlyMKCE5hAR0OyUSMSbihFHgif.png",
