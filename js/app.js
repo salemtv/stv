@@ -170,7 +170,16 @@ const ready=(u,f)=>{const m=new Image();m.onload=m.onerror=f;m.src=u;if(m.comple
 const bgImg=it=>it.fondo&&!isCol(it.fondo)?it.fondo:it.portada;
 const card=i=>{const p=PR[i.id];return`<button class="cd" data-id="${esc(i.id)}" style="--k:${icol(i)}"><img src="${esc(i.portada)}" loading="lazy" alt="">${nv(i)}${p?`<u style="width:${Math.min(100,p.t/p.d*100)}%"></u>`:''}<span>${esc(i.titulo)}</span></button>`};
 const more=(t,n,k)=>`<button class="cd mo" data-g="${esc(k)}" style="--k:hsl(0 0% 42%)"><div class="mc"><b>+${n}</b><small>${esc(t)}</small></div><span>Ver todo</span></button>`;
-const row=(t,L,m,k)=>L.length?`<section class="rw"${k?` data-r="${k}"`:''}><h3>${esc(t)}</h3><div class="ro">${L.map(card).join('')}${m?more(...m):''}</div></section>`:'';
+const row=(t,L,m,k)=>L.length?`<section class="rw"${k?` data-r="${k}"`:''}>
+    <div class="rw-head">
+        <h3>${esc(t)}</h3>
+        <div class="rw-nav">
+            <button class="rw-btn prev" aria-label="Anterior"><span class="ms">chevron_left</span></button>
+            <button class="rw-btn next" aria-label="Siguiente"><span class="ms">chevron_right</span></button>
+        </div>
+    </div>
+    <div class="ro">${L.map(card).join('')}${m?more(...m):''}</div>
+</section>`:'';
 function chips(){const T=[...new Map(ITEMS.map(i=>[norm(i.tipo),i.tipo])).entries()].sort((a,b)=>rank(a[1])-rank(b[1]));
  const B=[['','Todo','home'],...T.map(([k,v])=>[k,v,ticon(v)]),['__fav','Mi lista','bookmark']];
  $('#chips').innerHTML=ITEMS.length?B.map(([k,v,ic])=>`<button class="ib chip${k===TIPO?' on':''}" data-t="${esc(k)}" title="${esc(v)}" aria-label="${esc(v)}"><span class="ms">${ic}</span></button>`).join(''):'';
@@ -178,7 +187,57 @@ function chips(){const T=[...new Map(ITEMS.map(i=>[norm(i.tipo),i.tipo])).entrie
 // Búsqueda: el texto de cada artículo (título, original, tipo, año, géneros en español e inglés, director, actores y guion) se normaliza una sola vez
 const sx=i=>i._s||(i._s=norm([i.titulo,i.original,i.tipo,i.anio,...i.generos,...[].concat(i.director||[]),...[].concat(i.actores||[]),...[].concat(i.escritores||[]),...i.generos.flatMap(g=>GEN_EN[g]||[])].filter(Boolean).join(' ')));
 // Enlaza las portadas y las filas (se usa al dibujar la página y al actualizar solo algunas filas)
-function bind(r){$$('.cd',r).forEach(c=>c.onclick=()=>c.dataset.g?all(c.dataset.g):open(c.dataset.id,c));fix(r);$$('.ro',r).forEach(ro=>{ro.addEventListener('scroll',()=>{cancelAnimationFrame(ro._r);ro._r=requestAnimationFrame(()=>dim(ro))},{passive:true});dim(ro)})}
+function bind(r){
+    $$('.cd',r).forEach(c=>c.onclick=()=>c.dataset.g?all(c.dataset.g):open(c.dataset.id,c));
+    fix(r);
+    
+    $$('.ro',r).forEach(ro=>{
+        ro.addEventListener('scroll',()=>{cancelAnimationFrame(ro._r);ro._r=requestAnimationFrame(()=>dim(ro))},{passive:true});
+        dim(ro);
+        
+        const section = ro.closest('.rw');
+        if(!section) return;
+        
+        const btnPrev = section.querySelector('.prev');
+        const btnNext = section.querySelector('.next');
+        
+        if(btnPrev && btnNext) {
+            const cards = () => [...ro.querySelectorAll('.cd')];
+            
+            const move = (dir) => {
+                const list = cards();
+                let idx = list.findIndex(c => c.classList.contains('hover-fake'));
+                
+                if (idx === -1) idx = 0;
+                else idx = Math.max(0, Math.min(list.length - 1, idx + dir));
+                
+                list.forEach(c => c.classList.remove('hover-fake'));
+                
+                if(list[idx]) {
+                    list[idx].classList.add('hover-fake');
+                    ro.scrollTo({ left: list[idx].offsetLeft - (ro.clientWidth / 2) + (list[idx].offsetWidth / 2), behavior: 'smooth' });
+                }
+            };
+
+            btnPrev.onclick = (e) => { e.stopPropagation(); move(-1); };
+            btnNext.onclick = (e) => { e.stopPropagation(); move(1); };
+            
+            // Desactivar flechas al llegar a los extremos
+            const checkEdges = () => {
+                btnPrev.disabled = ro.scrollLeft <= 5;
+                btnNext.disabled = ro.scrollLeft >= ro.scrollWidth - ro.clientWidth - 5;
+            };
+            
+            ro.addEventListener('scroll', checkEdges);
+            checkEdges(); // Comprobación inicial
+
+            // Quitar el efecto de hover falso si el mouse sale de la fila
+            ro.addEventListener('mouseleave', () => {
+                cards().forEach(c => c.classList.remove('hover-fake'));
+            });
+        }
+    });
+}
 // Al volver del reproductor solo se actualizan "Continuar viendo" y "Vistos recientemente"; el resto de la página no se vuelve a dibujar (así las portadas no parpadean)
 function softRows(){const main=$('#main');if(TIPO||main.hidden||!main.querySelector('.rw,#hero'))return;
  let an=$('#hero');
