@@ -245,7 +245,7 @@ html.tv :focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 #dots i.on{width:26px;background:var(--ag)}
 .rw{margin:26px 0}
 .ro,#trk{overscroll-behavior-x:none}
-.rw h3{font-size:18px;font-weight:600;padding:0 var(--pad) 0 var(--lp);margin-bottom:10px}
+.rw h3{font-size:18px;font-weight:600;padding:0 var(--pad) 0 var(--lp);margin-bottom:0px}
 .ro{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px var(--pad) 18px var(--lp);margin:-6px 0 -4px;overflow-y:hidden;scroll-padding:0 var(--pad) 0 var(--lp)}
 .cd{display:block;flex:none;width:var(--cw);min-width:0;scroll-snap-align:start;scroll-snap-stop:always;position:relative;text-align:left;transition:transform .25s}
 @media(hover:hover){.cd:hover{transform:scale(1.07);z-index:2}}
