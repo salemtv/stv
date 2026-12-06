@@ -1,3 +1,69 @@
+/* ===== FLECHAS DE NAVEGACIÓN (Solo PC) ===== */
+@media (max-width: 1279px) {
+    .rw-nav { display: none !important; }
+}
+
+@media (min-width: 1280px) {
+    /* Contenedor de título y flechas */
+    .rw-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        /* Mantenemos el padding original del título para que no haya margen extra */
+        padding: 0 var(--pad) 0 var(--lp); 
+        margin-bottom: 10px;
+    }
+    .rw-top h3 {
+        margin: 0;
+        padding: 0;
+    }
+    
+    .rw-nav {
+        display: flex;
+        gap: 6px;
+    }
+    
+    /* Botones pequeños y elegantes */
+    .rw-btn {
+        width: 28px; 
+        height: 28px;
+        border-radius: 6px; /* Cuadrados con bordes redondeados, muy diferente al carrusel */
+        background: #ffffff10;
+        border: 1px solid #ffffff22;
+        color: var(--mu);
+        display: grid; 
+        place-items: center;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    
+    /* Icono más pequeño */
+    .rw-btn .ms {
+        font-size: 16px;
+    }
+
+    /* Color al presionar */
+    .rw-btn:hover:not(:disabled) {
+        background: var(--ac);
+        color: #000;
+        border-color: var(--ac);
+    }
+    
+    /* Estado bloqueado (cuando ya no hay más) */
+    .rw-btn:disabled {
+        opacity: 0.2;
+        cursor: not-allowed;
+    }
+    
+    /* Efecto hover en la tarjeta seleccionada */
+    .cd.hover-fake {
+        transform: scale(1.07) !important;
+        z-index: 2;
+    }
+}
+
+
+
 /* ===== FLECHAS DEL CARRUSEL PRINCIPAL (Solo pantallas de 780px o más) ===== */
 
 /* 1. Por defecto, en celulares (menos de 780px), ocultamos las flechas del carrusel */
@@ -6,54 +72,6 @@
 @media (min-width: 780px) {
     .hn {
         display: grid !important;
-    }
-}
-/* ===== FLECHAS DE NAVEGACIÓN EN LAS FILAS (Solo PC) ===== */
-@media (max-width: 779px) {
-    .rw-nav { display: none !important; }
-}
-
-@media (min-width: 780px) {
-    .rw-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 var(--pad) 0 var(--lp);
-        margin-bottom: 10px;
-    }
-    .rw-head h3 {
-        margin: 0;
-        padding: 0;
-    }
-    .rw-nav {
-        display: flex;
-        gap: 8px;
-    }
-    .rw-btn {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        background: var(--s);
-        border: 1px solid #ffffff22;
-        color: var(--fg);
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-    .rw-btn:hover:not(:disabled) {
-        background: var(--ac);
-        color: #000;
-        border-color: var(--ac);
-    }
-    .rw-btn:disabled {
-        opacity: 0.3;
-        cursor: not-allowed;
-    }
-    /* Efecto de hover que activa la flecha */
-    .cd.hover-fake {
-        transform: scale(1.07) !important;
-        z-index: 2;
     }
 }
 
