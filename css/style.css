@@ -1,3 +1,38 @@
+/* ===== CARRUSEL ESTILO CINE (Solo PC, Tablet y TV) ===== */
+@media (orientation: landscape) and (min-width: 768px) {
+    /* 1. El contenedor del slide se mantiene, pero le damos un fondo negro puro */
+    .sl {
+        background: var(--bg) !important;
+    }
+
+    /* 2. Convertimos la imagen de fondo en una "portada" ancha a la derecha */
+    .sl::before {
+        /* Ajustamos la imagen para que se pegue a la derecha y no se estire raro */
+        background: var(--bi, none) right center / contain no-repeat !important;
+        /* Le damos un ancho del 65% de la pantalla, para que no ocupe todo */
+        width: 65% !important;
+        left: auto !important;
+        right: 0 !important;
+    }
+
+    /* 3. El degradado: Nace negro desde la izquierda y se desvanece hacia la derecha */
+    .sl::after {
+        background: linear-gradient(90deg, var(--bg) 30%, rgba(0,0,0,0.8) 60%, rgba(0,0,0,0) 100%) !important;
+        z-index: 1 !important;
+    }
+
+    /* 4. El contenido (texto, botones) se queda a la izquierda, con un ancho máximo */
+    .sl .in {
+        position: relative;
+        z-index: 2;
+        max-width: 50%; /* Para que el texto no se mezcle con la imagen */
+        margin-left: 5%; /* Un poco de aire a la izquierda */
+    }
+}
+
+
+
+
 /* Badge de Nuevo visible en todas las tarjetas */
 .cd .nv {
     position: absolute;
