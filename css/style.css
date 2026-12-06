@@ -378,7 +378,7 @@ html:not(.fi) .ms{visibility:hidden}
 /* TV: el carrusel de destacados se mueve con flechas (sin deslizar con el dedo) */
 .hn{position:absolute;bottom:8px;z-index:4;display:none;width:44px;height:44px;background:#000a;transition:opacity .2s}
 .hn.pv{left:102px;top:40%}
-.hn.nx{right:50px;top:40%}
+.hn.nx{right:52px;top:40%}
 .hn.off{opacity:.3}
 html.tv #trk{overflow-x:hidden}
 /* Aspecto de app: sin zoom, sin rebote, sin seleccionar/copiar y sin menú al mantener presionado (los campos de texto siguen normales) */
