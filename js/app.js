@@ -365,7 +365,7 @@ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!
 // Panel "ver todo": título arriba y todos los artículos de esa clasificación (más nuevos primero)
 function all(k){const L=ITEMS.filter(i=>norm(g0(i))===k),p=$('#all');if(!L.length)return;clearTimeout(p._t);p.classList.remove('out');
  p.innerHTML=`${ah(g0(L[0]))}<div class="gr">${L.map(card).join('')}</div>`;
- p.hidden=false;p.scrollTop=0;hist('a');$('#ax').onclick=()=>history.back();$$('.cd',p).forEach(c=>c.onclick=()=>open(c.dataset.id,c));fix(p);fcs($('#ax'))}
+ p.hidden=false;p.scrollTop=0;document.body.style.overflow='hidden';hist('a');$('#ax').onclick=()=>history.back();$$('.cd',p).forEach(c=>c.onclick=()=>open(c.dataset.id,c));fix(p);fcs($('#ax'))}
 const closeA=()=>{const p=$('#all');p.classList.add('out');clearTimeout(p._t);p._t=setTimeout(()=>{p.hidden=true;p.innerHTML='';p.classList.remove('out')},230);document.body.style.overflow='';};
 function open(id,from){
  if(NEW.includes(id)){NEW=NEW.filter(x=>x!==id);S('stv:new',NEW);$$(`[data-id="${CSS.escape(id)}"] .nv`).forEach(x=>x.remove())}
