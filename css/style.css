@@ -71,8 +71,8 @@
 
 @media (min-width: 780px) {
     #hero .sl .lg {
-        max-height: 110px !important; /* Sube la altura máxima del logo (antes eran 110px) */
-        max-width: 80% !important;
+        max-height: 140px !important; /* Sube la altura máxima del logo (antes eran 110px) */
+        max-width: 60% !important;
     }
 }
 
