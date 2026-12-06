@@ -171,11 +171,11 @@ const bgImg=it=>it.fondo&&!isCol(it.fondo)?it.fondo:it.portada;
 const card=i=>{const p=PR[i.id];return`<button class="cd" data-id="${esc(i.id)}" style="--k:${icol(i)}"><img src="${esc(i.portada)}" loading="lazy" alt="">${nv(i)}${p?`<u style="width:${Math.min(100,p.t/p.d*100)}%"></u>`:''}<span>${esc(i.titulo)}</span></button>`};
 const more=(t,n,k)=>`<button class="cd mo" data-g="${esc(k)}" style="--k:hsl(0 0% 42%)"><div class="mc"><b>+${n}</b><small>${esc(t)}</small></div><span>Ver todo</span></button>`;
 const row=(t,L,m,k)=>L.length?`<section class="rw"${k?` data-r="${k}"`:''}>
-    <div class="rw-head">
+    <div class="rw-top">
         <h3>${esc(t)}</h3>
         <div class="rw-nav">
-            <button class="rw-btn prev" aria-label="Anterior"><span class="ms">chevron_left</span></button>
-            <button class="rw-btn next" aria-label="Siguiente"><span class="ms">chevron_right</span></button>
+            <button class="rw-btn prev" aria-label="Anterior"><span class="ms">arrow_back_ios</span></button>
+            <button class="rw-btn next" aria-label="Siguiente"><span class="ms">arrow_forward_ios</span></button>
         </div>
     </div>
     <div class="ro">${L.map(card).join('')}${m?more(...m):''}</div>
@@ -203,35 +203,44 @@ function bind(r){
         
         if(btnPrev && btnNext) {
             const cards = () => [...ro.querySelectorAll('.cd')];
-            
-            const move = (dir) => {
+            let currentIdx = 0; // <--- ÍNDICE REAL, no busca clases perdidas
+
+            // Función para actualizar el botón y el efecto visual
+            const updateUI = () => {
                 const list = cards();
-                let idx = list.findIndex(c => c.classList.contains('hover-fake'));
+                list.forEach(c => c.classList.remove('hover-fake')); // Limpiamos todo
                 
-                if (idx === -1) idx = 0;
-                else idx = Math.max(0, Math.min(list.length - 1, idx + dir));
-                
-                list.forEach(c => c.classList.remove('hover-fake'));
-                
-                if(list[idx]) {
-                    list[idx].classList.add('hover-fake');
-                    ro.scrollTo({ left: list[idx].offsetLeft - (ro.clientWidth / 2) + (list[idx].offsetWidth / 2), behavior: 'smooth' });
+                if (list[currentIdx]) {
+                    list[currentIdx].classList.add('hover-fake'); // Marcamos el actual
+                    // Movemos el carrusel para que el actual quede al centro
+                    const offset = list[currentIdx].offsetLeft - (ro.clientWidth / 2) + (list[currentIdx].offsetWidth / 2);
+                    ro.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
                 }
+                
+                // Bloqueamos los botones si estamos en los extremos
+                btnPrev.disabled = currentIdx === 0;
+                btnNext.disabled = currentIdx === list.length - 1;
             };
 
-            btnPrev.onclick = (e) => { e.stopPropagation(); move(-1); };
-            btnNext.onclick = (e) => { e.stopPropagation(); move(1); };
-            
-            // Desactivar flechas al llegar a los extremos
-            const checkEdges = () => {
-                btnPrev.disabled = ro.scrollLeft <= 5;
-                btnNext.disabled = ro.scrollLeft >= ro.scrollWidth - ro.clientWidth - 5;
+            // Acciones de los botones
+            btnPrev.onclick = (e) => { 
+                e.stopPropagation(); 
+                if (currentIdx > 0) { currentIdx--; updateUI(); } 
+            };
+            btnNext.onclick = (e) => { 
+                e.stopPropagation(); 
+                if (currentIdx < cards().length - 1) { currentIdx++; updateUI(); } 
             };
             
-            ro.addEventListener('scroll', checkEdges);
-            checkEdges(); // Comprobación inicial
+            // Inicializamos
+            updateUI();
 
-            // Quitar el efecto de hover falso si el mouse sale de la fila
+            // Si el usuario hace scroll a mano, desactivamos el "hover-fake" para que no se quede trabado
+            ro.addEventListener('wheel', () => {
+                cards().forEach(c => c.classList.remove('hover-fake'));
+            }, { passive: true });
+
+            // Quitar el efecto si el mouse sale de la fila
             ro.addEventListener('mouseleave', () => {
                 cards().forEach(c => c.classList.remove('hover-fake'));
             });
