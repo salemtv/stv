@@ -306,7 +306,7 @@ html.tv .cd:focus-visible{transform:scale(1.07);z-index:2}
 #hz{position:absolute;top:0;left:0;right:0;height:76px;z-index:2}
 #ply:not(.h) #hz{pointer-events:none}
 /* Encabezado compartido por paneles y reproductor: flecha atrás + título centrado */
-.ah{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) var(--pad) 12px;background:linear-gradient(var(--bg) 75%,#0a0a0a00)}
+.ah{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) var(--pad) 12px;background:linear-gradient(var(--bg) 75%,#0a0a0a00)}
 .ah h2{font-size:17px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ply .ah{position:absolute;inset:0 0 auto;z-index:3;padding-bottom:30px;background:linear-gradient(#000c,#0000);transition:opacity .35s,transform .35s}
 #ply.h .ah{opacity:0;transform:translateY(-10px);pointer-events:none}
