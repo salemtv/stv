@@ -59,6 +59,7 @@
     .cd.hover-fake {
         transform: scale(1.07) !important;
         z-index: 2;
+        border: 2px solid var(--ac);
     }
 }
 
