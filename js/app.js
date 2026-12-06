@@ -200,9 +200,15 @@ function render(){
  if(!L.length||TIPO){main.className='sr';main.innerHTML=L.length?`${!q?`<h3 class="gh">${fav?'Mi lista':'Catálogo: '+esc(L[0].tipo)}</h3>`:''}<div class="gr">${L.map(card).join('')}</div>`:`<p class="em">${fav&&!q?'Tu lista está vacía. Agrega títulos desde su detalle.':ITEMS.length?'Sin resultados.':bad?'No se pudo cargar el catálogo. Revisa tu conexión y el link DATA_URL de .env.':'Aún no hay contenido. Agrega títulos en data/catalogo.json.'}</p>`}
  else{
   main.className='';
+  // Función exclusiva para el carrusel: une géneros con comas y "y"
+  const unirGenerosHero = (arr) => {
+    if (!arr || arr.length === 0) return '';
+    if (arr.length === 1) return arr[0];
+    return arr.slice(0, -1).join(', ') + ' y ' + arr[arr.length - 1];
+};
   // Solo los artículos con "destacado": true van en el carrusel de arriba; si no hay ninguno, no hay carrusel
   const H=L.filter(i=>i.destacado).slice(0,HERO);main.className=H.length?'':'sr';
-  let h=!H.length?'':`<div id="hero"><div id="trk">${H.map(i=>`<div class="sl" data-id="${esc(i.id)}">${i.fondo&&!isCol(i.fondo)?'':`<img class="pp" src="${esc(i.portada)}" alt="">`}<div class="in">${titulo(i)}<p class="mt">${meta(i)}</p><button class="bt" tabindex="0"><span class="ms">info</span>Ver detalles</button></div></div>`).join('')}</div>${H.length>1?'<button class="ib hn pv" aria-label="Anterior"><span class="ms">chevron_left</span></button><button class="ib hn nx" aria-label="Siguiente"><span class="ms">chevron_right</span></button>':''}<div id="dots">${H.map(()=>'<i></i>').join('')}</div></div>`;
+  let h=!H.length?'':`<div id="hero"><div id="trk">${H.map(i=>`<div class="sl" data-id="${esc(i.id)}">${i.fondo&&!isCol(i.fondo)?'':`<img class="pp" src="${esc(i.portada)}" alt="">`}<div class="in">${titulo(i)}<p class="mt">${meta(i)}<span class="hero-gen">${esc(unirGenerosHero(i.generos))}</span></p>${i.descripcion ? `<p class="hero-ds">${esc(i.descripcion)}</p>` : ''}<button class="bt" tabindex="0"><span class="ms">info</span>Ver detalles</button></div></div>`).join('')}</div>${H.length>1?'<button class="ib hn pv" aria-label="Anterior"><span class="ms">chevron_left</span></button><button class="ib hn nx" aria-label="Siguiente"><span class="ms">chevron_right</span></button>':''}<div id="dots">${H.map(()=>'<i></i>').join('')}</div></div>`;
   h+=row('Continuar viendo',L.filter(i=>PR[i.id]).slice(0,LIM),null,'cont');h+=row('Vistos recientemente',REC.map(id=>BY[id]).filter(Boolean).slice(0,LIM),null,'rec');
   const G=new Map();L.forEach(i=>{const k=norm(g0(i));if(!G.has(k))G.set(k,[g0(i),[]]);G.get(k)[1].push(i)});
 
