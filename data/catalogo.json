@@ -1,9 +1,25 @@
 {"items":[
 {
+"id":"p18",
+"titulo":"Michael",
+"tipo":"Pelicula",
+"imdb":"tt11378946",
+"descripcion":"Michael Narra la vida de Michael Jackson más allá de la música, recorriendo su trayectoria desde el descubrimiento de su extraordinario talento como líder de los Jackson Five hasta convertirse en un artista visionario cuya ambición creativa le impulsó a convertirse en el artista más grande del mundo.",
+"portada":"https://image.tmdb.org/t/p/original/dueFqKLvjftnELZaGYwY7xinfaI.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/jKHt7iD7AHkFlPR6bxhCNiBNlPJ.jpg",
+"logo":"https://image.tmdb.org/t/p/original/wJHlHY0t6iBq6JRyCZNCH7cKzl1.png",
+"color":"",
+"preview":"",
+"extra": false,
+"destacado":false,
+"opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-85qzksqyf42k.html"}]
+},
+{
 "id":"p17",
 "titulo":"En ruta de Escape",
 "tipo":"Pelicula",
 "imdb":"tt33512134",
+"clasificacion":"PG",
 "generos":["Acción","Suspenso","Crimen"],
 "descripcion":"Un veterano de guerra adicto reconvertido en conductor de vehículos compartidos intenta ayudar a una pasajera aterrorizada a escapar de una red de trata de personas que sirve a clientes adinerados.",
 "portada":"https://image.tmdb.org/t/p/original/27mH567ddebuOOGGsDB8zvGf0x5.jpg",
