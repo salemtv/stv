@@ -31,6 +31,21 @@
 "opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-t0asskfapj18.html"}]
 },
 {
+"id":"p16-1",
+"titulo":"Avatar: El sentido del agua",
+"tipo":"Pelicula",
+"imdb":"tt1630029",
+"descripcion":"Más de una década después, los hombres del cielo regresan a Pandora. Entonces Jake Sully, Neytiri y sus hijos deciden hacer un gran sacrificio para mantener a su pueblo a salvo y seguir con vida.",
+"portada":"https://image.tmdb.org/t/p/original/ckeTumMS4G31UQ9NNkmtW2QhfMF.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/qkYVw7IPdh2XhTlhCaJgZtzOU9P.jpg",
+"logo":"https://image.tmdb.org/t/p/original/izvZm6zHyidvhktODSGjnOFldKu.png",
+"color":"",
+"preview":"",
+"extra": false,
+"destacado":false,
+"opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-4pr30urll6bf.html"}]
+},
+{
 "id":"p16",
 "titulo":"Avatar",
 "tipo":"Pelicula",
