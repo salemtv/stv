@@ -289,7 +289,7 @@ html.tv .cd:focus-visible{transform:scale(1.07);z-index:2}
 .im{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;font-size:13px;text-decoration:none;color:var(--ac)}
 .im small{color:var(--mu);font-size: inherit}
 .im .ms {font-size: 15px}
-.ds{max-width:62ch;margin-bottom:22px;color:#d4d4d4}
+.ds{max-width:62ch;margin-bottom:22px;color:#fff}
 .pr{display:flex;gap:8px}
 #go{flex:1;max-width:380px;height:52px;border-radius:12px;background:var(--ag);color:#0a0a0a;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
 #go b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -402,7 +402,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #web{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg);animation:ex .3s}
 #web iframe{flex:1;width:100%;border:0}
 /* Reparto y créditos (datos automáticos) */
-.cr{margin:0 0 6px;font-size:13px;color:#d4d4d4}
+.cr{margin:0 0 6px;font-size:13px;color:#fff}
 .cr b{margin-right:8px;font-weight:600;color:var(--mu)}
 /* Título original (solo en el detalle) */
 .ot{margin:5px 0 8px;font-size:14px;font-style:normal;color:var(--mu)}
