@@ -426,18 +426,18 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});// necesario para que :active funcione en iPhone
 addEventListener('offline',off);
 
-// Pantalla completa para todo el proyecto desde el inicio
-const goFull = () => {
-    const el = document.documentElement;
-    if (!document.fullscreenElement) {
-        if (el.requestFullscreen) el.requestFullscreen().catch(()=>{});
-        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen().catch(()=>{});
-    }
-};
-
-// Se activa con el primer toque o clic del usuario en la app
-document.addEventListener('click', goFull, { once: true });
-document.addEventListener('touchstart', goFull, { once: true, passive: true });
+// Pantalla completa para todo el proyecto (desactivado en TV)
+if (!TV) {
+    const goFull = () => {
+        const el = document.documentElement;
+        if (!document.fullscreenElement) {
+            if (el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen().catch(()=>{});
+        }
+    };
+    document.addEventListener('click', goFull, { once: true });
+    document.addEventListener('touchstart', goFull, { once: true, passive: true });
+}
 
 
 // Función para recargar SOLO el contenido (sin salir del Full Screen)
