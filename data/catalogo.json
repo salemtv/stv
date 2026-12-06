@@ -31,6 +31,21 @@
 "opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-t0asskfapj18.html"}]
 },
 {
+"id":"p16",
+"titulo":"Avatar",
+"tipo":"Pelicula",
+"imdb":"tt0499549",
+"descripcion":"Jake Sully, un soldado parapléjico, ha sido designado para ir a la luna Pandora, habitado por una raza de humanoides extraterrestres inteligentes llamados Los Na'vi, en una misión única a través de un avatar.",
+"portada":"https://image.tmdb.org/t/p/original/t5T3LPbLLgP2OP6kloM9p2PXpJL.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/Yc9q6QuWrMp9nuDm5R8ExNqbEq.jpg",
+"logo":"https://image.tmdb.org/t/p/original/eYBa9fpSvZEYOl88ulP5fnRoCIi.png",
+"color":"",
+"preview":"",
+"extra": false,
+"destacado":false,
+"opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-e713k3vlzuoq.html"}]
+},
+{
 "id":"p15",
 "titulo":"Coyote vs. Acme",
 "tipo":"Pelicula",
