@@ -1,16 +1,16 @@
 /* ===== FLECHAS DE NAVEGACIÓN (Solo PC) ===== */
-@media (max-width: 1279px) {
+@media (max-width: 779px) {
     .rw-nav { display: none !important; }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 780px) {
     /* Contenedor de título y flechas */
     .rw-top {
         display: flex;
         justify-content: space-between;
         align-items: center;
         /* Mantenemos el padding original del título para que no haya margen extra */
-        padding: 0 var(--pad) 0 var(--lp); 
+        padding: 0 var(--pad) 0 0; 
         margin-bottom: 10px;
     }
     .rw-top h3 {
