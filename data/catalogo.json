@@ -1,7 +1,22 @@
 {"items":[
 {
+"id":"p20",
+"titulo":"Perfectos mentirosos",
+"tipo":"Pelicula",
+"imdb":"tt18351090",
+"descripcion":"Sigue a Jude Derry en una universidad elitista donde busca desenmascarar los secretos de los poderosos hermanos Cash, mientras se ve envuelta en engaños, tensión y un triángulo amoroso.",
+"portada":"https://image.tmdb.org/t/p/original/1amYmUeoBi23kGcR2pWQclEzXk2.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/zMATnamQSzg5TRUMZjITlePlnMY.jpg",
+"logo":"https://image.tmdb.org/t/p/original/vd2CO9DIrwa73eruJ27elB9YWIJ.png",
+"color":"",
+"preview":"",
+"extra": false,
+"destacado":false,
+"opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-5gtjv7hneey8.html"}]
+},
+{
 "id":"p19",
-"titulo":"El corazón de labestia",
+"titulo":"El corazón de la bestia",
 "tipo":"Pelicula",
 "imdb":"tt7526136",
 "descripcion":"Tras un terrible accidente aéreo, el oficial de las Fuerzas Especiales James Belmont y su perro de combate, Odin, quedan varados en lo profundo de la naturaleza salvaje de Alaska. Juntos, se ven obligados a librar una brutal lucha por la supervivencia contra los elementos.",
