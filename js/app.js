@@ -168,7 +168,7 @@ function dom(it){return new Promise(res=>{if(isCol(it.fondo))return res(it.fondo
 const tint=(it,el)=>{el.style.setProperty('--c',`hsl(0 0% ${14+hue(it.id)%10}%)`);dom(it).then(c=>el.style.setProperty('--c',c))};
 const ready=(u,f)=>{const m=new Image();m.onload=m.onerror=f;m.src=u;if(m.complete)f()};
 const bgImg=it=>it.fondo&&!isCol(it.fondo)?it.fondo:it.portada;
-const card=i=>{const p=PR[i.id];return`<button class="cd" data-id="${esc(i.id)}" style="--k:${icol(i)}"><img src="${esc(i.portada)}" loading="lazy" alt="">${nv(i)}${p?`<u style="width:${Math.min(100,p.t/p.d*100)}%"></u>`:''}<span>${esc(i.titulo)}</span></button>`};
+const card=i=>{const p=PR[i.id];return`<button class="cd" data-id="${esc(i.id)}" style="--k:${icol(i)}"><img src="${esc(i.portada)}" decoding="async" alt="">${nv(i)}${p?`<u style="width:${Math.min(100,p.t/p.d*100)}%"></u>`:''}<span>${esc(i.titulo)}</span></button>`};
 const more=(t,n,k)=>`<button class="cd mo" data-g="${esc(k)}" style="--k:hsl(0 0% 42%)"><div class="mc"><b>+${n}</b><small>${esc(t)}</small></div><span>Ver todo</span></button>`;
 const row=(t,L,m,k)=>L.length?`<section class="rw"${k?` data-r="${k}"`:''}>
     <div class="rw-top">
@@ -248,16 +248,55 @@ function bind(r){
     });
 }
 // Al volver del reproductor solo se actualizan "Continuar viendo" y "Vistos recientemente"; el resto de la página no se vuelve a dibujar (así las portadas no parpadean)
-function softRows(){const main=$('#main');if(TIPO||main.hidden||!main.querySelector('.rw,#hero'))return;
- let an=$('#hero');
- [['cont','Continuar viendo',ITEMS.filter(i=>PR[i.id]).slice(0,LIM)],['rec','Vistos recientemente',REC.map(id=>BY[id]).filter(Boolean).slice(0,LIM)]].forEach(([k,t,L])=>{
-  const old=main.querySelector(`[data-r="${k}"]`);
-  if(!L.length){if(old)old.remove();return}
-  if(old&&[...old.querySelectorAll('.cd')].map(c=>c.dataset.id).join()===L.map(i=>i.id).join()){
-   $$('.cd',old).forEach(c=>{const p=PR[c.dataset.id];let u=c.querySelector('u');if(p){if(!u){u=document.createElement('u');c.querySelector('img').after(u)}u.style.width=Math.min(100,p.t/p.d*100)+'%'}else if(u)u.remove()});an=old;return}
-  const w=document.createElement('div');w.innerHTML=row(t,L,null,k);const n=w.firstElementChild;
-  if(old)old.replaceWith(n);else if(an)an.after(n);else main.prepend(n);
-  bind(n);an=n})}
+// Al volver del reproductor actualiza las filas sin redibujar toda la página
+function softRows(){
+    const main=$('#main');
+    if(TIPO || main.hidden || !main.querySelector('.rw,#hero')) return;
+    
+    let an=$('#hero');
+    const filas = [
+        ['cont','Continuar viendo',ITEMS.filter(i=>PR[i.id]).slice(0,LIM)],
+        ['rec','Vistos recientemente',REC.map(id=>BY[id]).filter(Boolean).slice(0,LIM)]
+    ];
+
+    filas.forEach(([k,t,L]) => {
+        const old = main.querySelector(`[data-r="${k}"]`);
+        
+        // Si no hay elementos, borramos la fila si existe
+        if(!L.length) {
+            if(old) old.remove();
+            return;
+        }
+
+        // Si la fila ya existe y los IDs son exactamente los mismos, solo actualizamos la barra de progreso
+        if(old && [...old.querySelectorAll('.cd')].map(c=>c.dataset.id).join() === L.map(i=>i.id).join()) {
+            $$('.cd', old).forEach(c => {
+                const p = PR[c.dataset.id];
+                let u = c.querySelector('u');
+                if(p) {
+                    if(!u) { u = document.createElement('u'); c.querySelector('img').after(u); }
+                    u.style.width = Math.min(100, p.t/p.d*100) + '%';
+                } else if(u) {
+                    u.remove();
+                }
+            });
+            an = old;
+            return;
+        }
+
+        // Si la fila es nueva o los elementos cambiaron, la creamos y la insertamos (sin borrar el resto)
+        const w = document.createElement('div');
+        w.innerHTML = row(t, L, null, k);
+        const n = w.firstElementChild;
+        
+        if(old) old.replaceWith(n);
+        else if(an) an.after(n);
+        else main.prepend(n);
+        
+        bind(n);
+        an = n;
+    });
+}
 function render(){
  const main=$('#main'),res=$('#res'),q=norm($('#q').value);
  const fav=TIPO==='__fav',B=fav?FAV.slice().reverse().map(id=>BY[id]).filter(Boolean):ITEMS.filter(i=>!TIPO||norm(i.tipo)===TIPO);
@@ -516,51 +555,36 @@ if (!TV) {
 
 // Función para recargar SOLO el contenido (sin salir del Full Screen)
 async function recargarSoloContenido() {
-    // 1. Mostramos el esqueleto de carga
-    $('#main').innerHTML = SK; 
-    $('#res').hidden = true;
-    
-    // 2. Volvemos a pedir el catálogo al servidor (ignorando caché con ?_=)
-    const U = ENV.DATA_URL || 'data/catalogo.json';
-    try {
-        const r = await fetch(U + '?_=' + Date.now(), { cache: 'no-store' });
-        if (!r.ok) throw 0;
-        const d = await r.json();
-        
-        // 3. Actualizamos la memoria (por si hay artículos nuevos o cambios)
-        S('stv:cat', { u: U, d });
-        
-        // 4. Procesamos los datos como en boot()
-        const RAW = Array.isArray(d) ? d : d.items || [];
-        
-        // Volvemos a aplicar los datos guardados de la API
-        await enrichAll(RAW, true); 
-        
-        // 5. Filtramos y rearmamos el objeto global ITEMS
-        ITEMS = RAW.filter(i => {
-            if (!i || !i.id || !i.titulo || !i.portada) return false;
-            i.opciones = (i.opciones || []).filter(o => o && o.url);
-            i.generos = [].concat(i.generos || []).filter(Boolean);
-            const T = i.temporadas || (i.episodios ? [{ nombre: 'Episodios', episodios: i.episodios }] : []);
-            i.temporadas = [].concat(T).map(t => ({ nombre: t && t.nombre, episodios: [].concat(t && t.episodios || []).map(x => x && { ...x, opciones: [].concat(x.opciones || []).filter(o => o && o.url) }).filter(x => x && x.opciones.length) })).filter(t => t.episodios.length);
-            if (!i.opciones.length && !i.temporadas.length) return false;
-            BY[i.id] = i;
-            return true;
-        });
+    // Mostramos el esqueleto de carga
+    $('#main').innerHTML=SK; 
+    $('#chips').innerHTML=''; // Limpiamos los chips para que no salgan antes de tiempo
 
-        // 6. Volvemos a calcular el orden y los "Nuevos"
-        ITEMS.forEach((i, k) => i._k = k);
-        const ord = i => Date.parse(i.fecha) || TS[i.id] || 0;
-        const yr = i => parseInt(String(i.anio)) || 0;
-        ITEMS.sort((a, b) => yr(b) - yr(a) || ord(b) - ord(a) || b._k - a._k);
+    // Esperamos a que OMDb termine de traer los datos (solo pedirá si no está guardado)
+    enrichAll(RAW, false, () => {
+        // Cuando termine, dibujamos las pestañas, el Home y quitamos el esqueleto de una vez por todas
+        chips();
+        render();
         
-        // 7. Pedimos a la API los datos nuevos en segundo plano
-        enrichAll(RAW, false, () => {
-            chips(); // Redibujamos los botones de categorías
-            render(); // Redibujamos el Home
-        });
+        // Si estamos en TV, enfocamos el primer botón
+        if(TV) fcs($('.sl .bt')||$('#main .cd')||$('.chip'));
+        
+        // Precargamos las imágenes de fondo (para que cuando el usuario haga scroll ya estén listas)
+        precargarImagenes();
+    });
+}
 
-    } catch (e) {
+// NUEVA FUNCIÓN: Precargar imágenes de fondo sin tocar el DOM
+function precargarImagenes() {
+    // Seleccionamos todas las imágenes que se ven en el Home
+    const imgs = $$('.cd img, .sl .pp');
+    imgs.forEach(img => {
+        const src = img.getAttribute('src');
+        if (src) {
+            const pre = new Image();
+            pre.src = src;
+        }
+    });
+} catch (e) {
         // Si falla el internet, usamos lo que haya en memoria para que no se quede en blanco
         chips();
         render();
