@@ -1,3 +1,21 @@
+/* 1. Quitar el contorno blanco por defecto del navegador en toda la app */
+button:focus, a:focus, [tabindex]:focus {
+    outline: none !important;
+}
+
+/* 2. Permitir el foco solo en campos de texto (para que se pueda escribir) */
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--ac) !important; /* Opcional: un borde ámbar bonito en los inputs */
+}
+
+/* 3. Mantener el foco para el Modo TV (solo cuando la clase .tv está activa) */
+html.tv button:focus-visible, 
+html.tv a:focus-visible, 
+html.tv [tabindex]:focus-visible {
+    outline: 3px solid var(--fg) !important;
+    outline-offset: 3px !important;
+}
+
 /* Solo para celulares: Movemos la imagen hacia la derecha */
 @media(max-width:760px){
     .sl::before {
