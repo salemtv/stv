@@ -94,7 +94,7 @@
 .hero-gen, .hero-ds { display: none; }
 
 /* Solo se muestran en pantallas de 1800px o más */
-@media (min-width: 1800px) {
+@media (min-width: 1280px) {
     /* 1. Los géneros en el carrusel */
     .hero-gen {
         display: inline-block;
@@ -122,7 +122,7 @@
 
 
 /* ===== CARRUSEL ESTILO CINE (Solo pantallas grandes, ej. 24" en adelante) ===== */
-@media (orientation: landscape) and (min-width: 1800px) {
+@media (orientation: landscape) and (min-width: 1280px) {
     .sl {
         background: var(--bg) !important;
     }
