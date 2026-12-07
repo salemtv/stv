@@ -37,20 +37,20 @@ let DC=J('stv:dc',{}),FAV=J('stv:fav',[]),PR=J('stv:pr',{}),LAST=J('stv:last',{}
 
 // AQUÍ EDITA: títulos bonitos de las filas por género (clave = género normalizado: sin acentos, minúsculas)
 const TIT={
- 'accion':'Para no dormir',
- 'aventura':'Para vivir la aventura',
- 'animacion':'Para todas las edades',
+ 'accion':'Adrenalina en cada segundo',
+ 'aventura':'Lo extraordinario comienza aquí',
+ 'animacion':'La magia cobra vida',
  'anime':'Para los amantes del anime',
  'belica':'Para entender la guerra',
- 'biografia':'Para conocer su historia',
+ 'biografia':'Una vida puede cambiar la historia',
  'cine negro':'Para misterios en blanco y negro',
- 'ciencia ficcion':'Para viajar al futuro',
- 'comedia':'Para reír sin parar',
+ 'ciencia ficcion':'Más allá de lo que conocemos',
+ 'comedia':'Porque reír también es necesario',
  'concurso':'Para jugar en casa',
  'cortometraje':'Para ver en un ratito',
- 'crimen':'Para resolver el caso',
- 'deporte':'Para los que viven el deporte',
- 'documental':'Para aprender algo nuevo',
+ 'crimen':'Todo delito deja una pista',
+ 'deporte':'Más que un juego, una pasión',
+ 'documental':'La realidad supera la ficción',
  'drama':'Para sentir de verdad',
  'familiar':'Para ver en familia',
  'fantasia':'Para soñar despierto',
@@ -62,9 +62,9 @@ const TIT={
  'noticias':'Para estar al día',
  'reality':'Para el chisme del día',
  'romance':'Para que te enamores',
- 'suspenso':'Para mantenerte al borde',
+ 'suspenso':'Nada es lo que parece',
  'talk show':'Para escuchar y conversar',
- 'terror':'¿Le tienes miedo a la oscuridad?',
+ 'terror':'¿Te atreves a apagar la luz?',
  'western':'Para el viejo oeste',
  'adultos':'Para público adulto'
 };
@@ -265,7 +265,7 @@ function render(){
  // Búsqueda: resultados aparte; la página de fondo no se toca ni se recarga
  if(q){res.innerHTML=L.length?`<div class="gr">${L.map(card).join('')}</div>`:'<p class="em">Sin resultados.</p>';res.hidden=false;main.hidden=true;$$('.sl').forEach(s=>s._v?.pause());$$('.cd',res).forEach(c=>c.onclick=()=>open(c.dataset.id,c));fix(res);return}
  clearInterval(tm);res.hidden=true;res.innerHTML='';main.hidden=false;
- if(!L.length||TIPO){main.className='sr';main.innerHTML=L.length?`${!q?`<h3 class="gh">${fav?'Mi lista':'Catálogo: '+esc(L[0].tipo)}</h3>`:''}<div class="gr">${L.map(card).join('')}</div>`:`<p class="em">${fav&&!q?'Tu lista está vacía. Agrega títulos desde su detalle.':ITEMS.length?'Sin resultados.':bad?'No se pudo cargar el catálogo. Revisa tu conexión y el link DATA_URL de .env.':'Aún no hay contenido. Agrega títulos en data/catalogo.json.'}</p>`}
+ if(!L.length||TIPO){main.className='sr';main.innerHTML=L.length?`${!q?`<h3 class="gh">${fav?'Mi lista':'Catálogo: '+esc(L[0].tipo)}</h3>`:''}<div class="gr">${L.map(card).join('')}</div>`:`<p class="em">${fav&&!q?'Tu lista aún está vacía.':ITEMS.length?'Sin resultados.':bad?'No se pudo cargar el catálogo. Revisa tu conexión y el link DATA_URL de .env.':'Aún no hay contenido. Agrega títulos en data/catalogo.json.'}</p>`}
  else{
   main.className='';
   // Función exclusiva para el carrusel: une géneros con comas y "y"
