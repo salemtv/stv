@@ -5,7 +5,6 @@ button:focus, a:focus, [tabindex]:focus {
 
 /* 2. Permitir el foco solo en campos de texto (para que se pueda escribir) */
 input:focus, textarea:focus, select:focus {
-    outline: 2px solid var(--ac) !important; /* Opcional: un borde ámbar bonito en los inputs */
 }
 
 /* 3. Mantener el foco para el Modo TV (solo cuando la clase .tv está activa) */
