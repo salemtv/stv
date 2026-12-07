@@ -1,5 +1,20 @@
 {"items":[
 {
+"id":"p19",
+"titulo":"El corazón de labestia",
+"tipo":"Pelicula",
+"imdb":"tt7526136",
+"descripcion":"Tras un terrible accidente aéreo, el oficial de las Fuerzas Especiales James Belmont y su perro de combate, Odin, quedan varados en lo profundo de la naturaleza salvaje de Alaska. Juntos, se ven obligados a librar una brutal lucha por la supervivencia contra los elementos.",
+"portada":"https://image.tmdb.org/t/p/original/tYZ0SvlKOEj6BMHD8gfufRRd1sm.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/6uVRPFflyJpo8Cx872olmlGTWla.jpg",
+"logo":"https://image.tmdb.org/t/p/original/8JgaLBzXv8pPXR5rPpeMEGBEzjs.png",
+"color":"",
+"preview":"",
+"extra": false,
+"destacado":false,
+"opciones":[{"nombre":"OP HD","url":"https://vimeos.net/embed-1yw8z6t2l5zo.html"}]
+},
+{
 "id":"p18",
 "titulo":"Michael",
 "tipo":"Pelicula",
