@@ -20,7 +20,7 @@ button:focus, button:focus-visible{outline:none !important}
 </style></head>
 <body>
 <img src="icons/logo.png" alt="STV">
-<h1 id="t">Buscando señal…</h1>
+<h1 id="t">Buscando señal...</h1>
 <p id="s"></p>
 <div class="ldb"><i></i></div>
 <button id="r" disabled>Reintentar</button>
@@ -31,8 +31,8 @@ var t=document.getElementById('t'),s=document.getElementById('s'),b=document.get
 function check(){
   if(busy) return; 
   busy=1;
-  t.textContent='Buscando señal…';
-  s.textContent='';
+  t.textContent='Buscando señal...';
+  s.textContent='STV no responde';
   b.disabled=true;
   
   // Usamos el archivo 'index.html' como referencia porque es el que siempre existe
@@ -43,7 +43,7 @@ function check(){
   }).catch(function(){
     setTimeout(function(){
       t.textContent='No se encontró conexión';
-      s.textContent='STV no responde<br>Revisa tu Wi-Fi o datos móviles';
+      s.textContent='Revisa tu Wi-Fi o datos móviles';
       b.disabled=false;
       busy=0;
     },1200);
