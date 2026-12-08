@@ -421,7 +421,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Acerca de */
 .abh{display:grid;justify-items:center;gap:8px;padding:12px 0 8px}
 .abh img{width:72px;height:72px;object-fit:contain}
-.abh b{font-size:22px;font-weight:800;letter-spacing:normal;}
+.abh b{font-size:22px;font-weight:800;letter-spacing:normal;margin-bottom: 6px;}
 .ab{display:grid;gap:12px;width:min(640px,calc(100% - 2*var(--pad)));margin:8px auto 0}
 .ab section{padding:16px 18px;border-radius:16px;background:var(--s);border:1px solid #ffffff14}
 .ab h3{margin-bottom:6px;font-size:16px;font-weight:700}
