@@ -1,2 +1,0 @@
-# STV
-Salem TV
