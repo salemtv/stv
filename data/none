@@ -16,40 +16,6 @@
         }
       ]
     },
-    {
-      "id": "mv24",
-      "name": "Moana",
-	  "genre": "Familia, Fantasía y Comedia",
-	  "rating": "PG",
-	  "description": "Moana que quiere ser una viajera marinera. Cuando su isla natal se ve amenazada, Moana debe adentrarse en el mar junto a un semidiós llamado Maui para salvar a su pueblo.",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/6WWJiE7Dwj63H122IOG2htJsCGP.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "HD Rip",
-          "url": "https://vimeos.net/embed-k3soo2uaa9l1.html"
-        }
-      ]
-    },
-  {
-      "id": "mv23",
-      "name": "La Odisea",
-	  "genre": "Aventura, Acción y Fantasía",
-	  "rating": "R",
-	  "description": "Odiseo, el legendario rey de Ítaca, emprende un largo y peligroso viaje de regreso a casa tras la guerra de Troya. A lo largo de su travesía, se ve obligado a enfrentarse a los caprichos de los dioses, a monstruos mitológicos y a pruebas que ponen a prueba su astucia y su humanidad hasta el límite.",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/2c4RX36UkYuQw1mSQDAA5PDqe4t.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "HD Rip",
-          "url": "https://vimeos.net/embed-17oc2o65s6o6.html"
-        }
-      ]
-    },
     
 	{
       "id": "mv22",
@@ -83,42 +49,6 @@
         {
           "label": "HD",
           "url": "https://vimeos.net/embed-1w90yyz1pqnx.html"
-        }
-      ]
-    },
-
-	{
-      "id": "mv20",
-      "name": "Evil Dead: En Llamas",
-	  "genre": "Terror",
-	  "rating": "R",
-	  "description": "Tras la muerte de su esposo, una mujer busca consuelo en sus suegros. A medida que uno a uno se transforman en muertos vivientes, descubre que los votos que hizo en vida perduran incluso en la muerte.",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/p6Fe34oDVmyE4LYp6sRQr8lZ45N.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "HD",
-          "url": "https://vimeos.net/embed-72cgndb5cklj.html"
-        }
-      ]
-    },
-	
-	{
-      "id": "mv19",
-      "name": "Toy Story 5",
-	  "genre": "Comedia, Aventura y Animación",
-	  "rating": "PG",
-	  "description": "Cuando Woody logra regresar con Buzz, Jessie y el resto de la pandilla, descubren una nueva amenaza: la tecnología. Un nuevo tiempo de juego para los niños.",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/zkQmhKTszD48vEcjIfwAlqLnGSr.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "HD",
-          "url": "https://vimeos.net/embed-q0siugndjwh2.html"
         }
       ]
     },
@@ -381,25 +311,22 @@
         }
       ]
     },
-    {
-      "id": "mv3",
-      "name": "Super Mario Galaxy",
-	  "genre": "Comedia, Aventura, Fantasía y Animación",
-	  "rating": "G",
-	  "description": "Mario y Luigi se enfrentan una nueva amenaza: Bowser Jr., quién está decidido liberar a su padre del cautiverio y restaurar el legado familiar. Junto con nuevos y viejos compañeros, los hermanos viajan a través de las estrellas para detener la cruzada del joven heredero.",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/4Js0gYWxuvTN6b8iAaSF1cSQzBs.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "HD",
-          "url": "https://vimeos.net/embed-v7hdakih9470.html"
-        }
-      ]
-    },
 
-
+{
+"id": "p30",
+"titulo": "Super Mario Galaxy: La película",
+"tipo":"Pelicula",
+"imdb":"tt28650488",
+"descripcion":"Mario y Luigi se enfrentan una nueva amenaza: Bowser Jr., quién está decidido liberar a su padre del cautiverio y restaurar el legado familiar. Junto con nuevos y viejos compañeros, los hermanos viajan a través de las estrellas para detener la cruzada del joven heredero.",
+"portada":"https://image.tmdb.org/t/p/original/4Js0gYWxuvTN6b8iAaSF1cSQzBs.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/y8P0vpsL8kD8tWeskLpeAsJJ5Kn.jpg",
+"logo":"https://image.tmdb.org/t/p/original/6iBGJAaGKJ0xDhsnowxKDROLqyK.png",
+"color":"",
+"preview":"",
+"extra":false,
+"destacado":false,
+"opciones": [{"nombre":"OPHD","url":"https://vimeos.net/embed-v7hdakih9470.html"}]
+},
 {
 "id": "p29",
 "titulo": "Deadpool & Wolverine",
@@ -417,7 +344,7 @@
 },
 {
 "id": "p28",
-"titulo": "Super Mario Bros.: La película",
+"titulo": "Super Mario Bros: La película",
 "tipo":"Pelicula",
 "imdb":"tt6718170",
 "descripcion":"Mientras trabaja bajo tierra para arreglar una tubería de agua, los plomeros de Brooklyn Mario y su hermano Luigi son transportados por una misteriosa tubería y llegan a un nuevo mundo mágico.",
