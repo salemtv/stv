@@ -1,1 +1,522 @@
 
+{
+      "id": "mv25",
+      "titulo": "Five Night At Freddy's",
+	  "genre": "Suspenso, Terror",
+	  "rating": "PG",
+	  "description": "Un guardia de seguridad con problemas comienza a trabajar en Freddy Fazbear's Pizza. Mientras pasa su primera noche en el trabajo, se da cuenta de que el turno de noche en Freddy's no será tan fácil de superar.",
+      "year": 2023,
+      "image": "https://image.tmdb.org/t/p/original/t6RSJ1z8bDEYpk4fLwxfkXciUak.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "Vimeos HD",
+          "url": "https://vimeos.net/embed-11j58evx32tq.html"
+        }
+      ]
+    },
+    {
+      "id": "mv24",
+      "name": "Moana",
+	  "genre": "Familia, Fantasía y Comedia",
+	  "rating": "PG",
+	  "description": "Moana que quiere ser una viajera marinera. Cuando su isla natal se ve amenazada, Moana debe adentrarse en el mar junto a un semidiós llamado Maui para salvar a su pueblo.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/6WWJiE7Dwj63H122IOG2htJsCGP.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD Rip",
+          "url": "https://vimeos.net/embed-k3soo2uaa9l1.html"
+        }
+      ]
+    },
+  {
+      "id": "mv23",
+      "name": "La Odisea",
+	  "genre": "Aventura, Acción y Fantasía",
+	  "rating": "R",
+	  "description": "Odiseo, el legendario rey de Ítaca, emprende un largo y peligroso viaje de regreso a casa tras la guerra de Troya. A lo largo de su travesía, se ve obligado a enfrentarse a los caprichos de los dioses, a monstruos mitológicos y a pruebas que ponen a prueba su astucia y su humanidad hasta el límite.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/2c4RX36UkYuQw1mSQDAA5PDqe4t.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD Rip",
+          "url": "https://vimeos.net/embed-17oc2o65s6o6.html"
+        }
+      ]
+    },
+    
+	{
+      "id": "mv22",
+      "name": "Supergirl",
+	  "genre": "Acción, Aventura y Ciencia ficción",
+	  "rating": "PG",
+	  "description": "Mientras celebra su cumpleaños número 21, Kara Zor-El viaja por la galaxia con su perro Krypto, durante el cual conoce a la joven Ruthye Marye Knoll y emprende una búsqueda asesina de venganza.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/xhei2GX9L2H1eQlrHeFw44VNLd1.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-3lrsrb8yg9r7.html"
+        }
+      ]
+    },
+
+	{
+      "id": "mv21",
+      "name": "Amos del Universo",
+	  "genre": "Acción, Ciencia ficción y Fantasía",
+	  "rating": "PG",
+	  "description": "En las regiones más lejanas del espacio, el Reino de Eternia está amenazado por el villano Skeletor y sus traviesos ejércitos de oscuridad. Para salvar el reino de su padre y proteger las vidas de sus seres queridos, el joven príncipe Adam tiene que recuperar una espada mítica y convertirse en el legendario guerrero conocido como He-Man.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/A6kqScyPEsn6akDS5HyPf9jE4Od.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-1w90yyz1pqnx.html"
+        }
+      ]
+    },
+
+	{
+      "id": "mv20",
+      "name": "Evil Dead: En Llamas",
+	  "genre": "Terror",
+	  "rating": "R",
+	  "description": "Tras la muerte de su esposo, una mujer busca consuelo en sus suegros. A medida que uno a uno se transforman en muertos vivientes, descubre que los votos que hizo en vida perduran incluso en la muerte.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/p6Fe34oDVmyE4LYp6sRQr8lZ45N.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-72cgndb5cklj.html"
+        }
+      ]
+    },
+	
+	{
+      "id": "mv19",
+      "name": "Toy Story 5",
+	  "genre": "Comedia, Aventura y Animación",
+	  "rating": "PG",
+	  "description": "Cuando Woody logra regresar con Buzz, Jessie y el resto de la pandilla, descubren una nueva amenaza: la tecnología. Un nuevo tiempo de juego para los niños.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/zkQmhKTszD48vEcjIfwAlqLnGSr.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-q0siugndjwh2.html"
+        }
+      ]
+    },
+	
+	{
+      "id": "mv18",
+      "name": "Demon Slayer: Kimetsu no Yaiba Castillo infinito",
+	  "genre": "Acción, Fantasía y Animación",
+	  "rating": "R",
+	  "description": "Tanjirō Kamado es un chico que se unió a una organización dedicada a cazar demonios después de que su hermana menor, Nezuko, fuera convertida. Mientras los miembros de la organización y los Pilares participaban en un programa de entrenamiento grupal, como preparación para la inminente batalla contra los demonios, Muzan Kibutsuji aparece en la Mansión Ubuyashiki. Con el jefe de la organización en peligro, Tanjirō y los Pilares corren hacia la mansión, pero son arrastrados a un espacio misterioso por obra de Kibutsuji. El lugar al que han caído Tanjirō y los cazadores es el bastión de los demonios: el Castillo Infinito. Así, el campo de batalla queda establecido para dar fin a la guerra entre humanos y demonios.",
+      "year": 2025,
+      "image": "https://image.tmdb.org/t/p/original/6N21gcFbhT4ocdTU4MGREAaM5Vz.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-6qt3e73ge4t9.html"
+        }
+      ]
+    },
+
+	{
+      "id": "mv17",
+      "name": "Camp Rock 3",
+	  "genre": "Música, Drama y Comedia",
+	  "rating": "G",
+	  "description": "En Camp Rock, los Connect 3 están buscando un nuevo grupo para abrir sus conciertos en la gira. Entre los campistas, como Sage, Desi, Rosie y otros, la competencia por ganar ese codiciado lugar desata rivalidades y romances, mientras todos luchan por destacar.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/8wI9KByZtzBMWOzDFjxHPSOAuOH.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-zs5cvrnsap5j.html"
+        }
+      ]
+    },
+	{
+      "id": "mv16",
+      "name": "Avatar: Aang, El último Maestro Aire",
+	  "genre": "Acción, Aventura, Fantasía y Animación",
+	  "rating": "PG",
+	  "description": "Avatar Aang, el último Maestro Aire del mundo, se entera de un antiguo poder que podría salvar a su cultura de la extinción. Con la ayuda de sus amigos, se embarca en una búsqueda global para encontrarlo antes de que caiga en las manos equivocadas y amenace con deshacer la paz por la que lo sacrificaron todo.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/e2VzQmZufeY3BPH0zWtIyr07Z7w.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-bskcbkf2zfia.html"
+        }
+      ]
+    },
+
+	{
+      "id": "mv15",
+      "name": "Minions & Monstruos",
+	  "genre": "Comedia, Aventura, Fantasía y Animación",
+	  "rating": "PG",
+	  "description": "Esta es la historia alocada, ridícula y totalmente verídica de cómo los Minions conquistaron Hollywood, se convirtieron en estrellas de cine, lo perdieron todo, desataron monstruos en el mundo y luego se unieron para intentar salvar al planeta del caos que acababan de crear.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/uNtBRRLNsCiCcqccv3CMWPx5Xz.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-rxibp0g06k4r.html"
+        }
+      ]
+    },
+	
+	{
+      "id": "mv14",
+      "name": "Zona de Riesgo",
+	  "genre": "Acción, Crimen, Drama y Suspenso",
+	  "rating": "R",
+	  "description": "Los obreros de una construcción en Londres desentierran una bomba de la Segunda Guerra Mundial sin explotar, lo que obliga a la población a evacuar la ciudad. Unos ladrones oportunistas, aprovechan el caos para llevar a cabo un elaborado atraco.​",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/8f3EHn2nFe4xbtcwNX9hmM0kb4m.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-glvzxlok0e74.html"
+        }
+      ]
+    },
+	{
+      "id": "mv13",
+      "name": "El dia de la Revelación",
+	  "genre": "Ciencia ficción y Suspenso",
+	  "rating": "PG",
+	  "description": "Si descubrieras que no estamos solos, si alguien te abriera los ojos y te lo demostrase, ¿te asustarías?",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/8yQ7RDPPBlHMYdIo4ihPkHkOfnY.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-pbdftb6msgng.html"
+        }
+      ]
+    },
+	{
+      "id": "mv12",
+      "name": "Scary Movie: Terroríficamente incorrecta",
+	  "genre": "Comedia",
+	  "rating": "R",
+	  "description": "Veintiséis años después de conseguir escapar de un asesino enmascarado sospechosamente familiar, el Core Four están de vuelta en el punto de mira del asesino y ninguna película de terror está a salvo.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/cAvdDPtiuVCauhjCwqK4EX2woHL.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-3ik1mrxf99gx.html"
+        }
+      ]
+    },
+	{
+      "id": "mv11",
+      "name": "Star Wars: The Mandalorian and Grogu",
+	  "genre": "Acción, Aventura y Ciencia ficción",
+	  "rating": "PG",
+	  "description": "Un solitario cazarrecompensas a la fuga protege a un codiciado bebé alienígena mientras evita ser capturado en una galaxia anárquica y peligrosa.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/v8mnrbA4zXnq2RHGEWlSEA8GLjk.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-8ipcftz5j3ga.html"
+        }
+      ]
+    },
+	{
+      "id": "mv10",
+      "name": "El sonido de la Muerte",
+	  "genre": "Terror y Misterio",
+	  "rating": "R",
+	  "description": "Un grupo inadaptado de estudiantes involuntarios de secundaria tropieza con un objeto maldito, un antiguo silbato de muerte azteca. Descubren que hacer sonar el silbato y el terrorífico sonido que emite convocará a sus futuras muertes para cazarlos.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/cApRXj6meulAQMYQrhjfVvZEItl.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-y2b4bmk3iqti.html"
+        }
+      ]
+    },
+	{
+      "id": "mv9",
+      "name": "Sangre Asesina",
+	  "genre": "Acción, Drama y Romance",
+	  "rating": "R",
+	  "description": "Una mujer perseguida por su inusual tipo de sangre encuentra protección y amor en los brazos de un asesino letal. Juntos, luchan por sobrevivir.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/16TvbhCP8CfiGEbxcbtQLYWO6WG.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "Flix HD",
+          "url": "https://vimeos.net/embed-7b9qdv5hsvpj.html"
+        }
+      ]
+    },
+	{
+      "id": "mv8",
+      "name": "El Susurro",
+	  "genre": "Terror",
+	  "rating": "R",
+	  "description": "Lucía y Adrián huyen de su padre violento a una mansión. Descubren una red de snuff y una maldición familiar.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/evDvchrDRS2i9jKcLJpixSLjx45.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-69ubzeriksdk.html"
+        }
+      ]
+    },
+	{
+      "id": "mv7",
+      "name": "Los Simpson: Simpsley",
+	  "genre": "Animación, Comedia y Crimen",
+	  "rating": "PG",
+	  "description": "Cuando la estafadora sin dinero Marge Bouvier es enviada a Italia para convencer al rico Seymour Skinner de que regrese a casa, ella se siente tentada por las trampas de su estilo de vida acomodado. Pero hay una gran piedra en el camino: el huésped pegajoso y tonto de Skinner, Homero Simpsley. Las mentiras, la lujuria y la lira italiana abundan.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/qkJefER6Ym4v2KC1v4qK34AlcVo.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-vuizkuloy8aw.html"
+        }
+      ]
+    },
+	{
+      "id": "mv6",
+      "name": "La Posesión de la Momia",
+	  "genre": "Terror y Misterio",
+	  "rating": "R",
+	  "description": "La joven hija de un periodista desaparece en el desierto sin dejar rastro. Ocho años después, la familia rota se sorprende cuando ella regresa con ellos, mientras lo que debería ser una reunión alegre se convierte en una pesadilla viviente.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/sKYkjA9H4Qlzz5M1oqGCFVsTOfL.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-rm46q7vy3t52.html"
+        }
+      ]
+    },
+    {
+      "id": "mv5",
+      "name": "Michael",
+	  "genre": "Música y Drama",
+	  "rating": "PG",
+	  "description": "Narra la vida de Michael Jackson más allá de la música, recorriendo su trayectoria desde el descubrimiento de su extraordinario talento como líder de los Jackson Five hasta convertirse en un artista visionario cuya ambición creativa le impulsó a convertirse en el artista más grande del mundo.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/b5guzsMUf9vNaw1jqMSLBHG6DhE.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-85qzksqyf42k.html"
+        }
+      ]
+    },
+	{
+      "id": "mv4",
+      "name": "Mortal Kombat II",
+	  "genre": "Acción, Fantasía y Aventura",
+	  "rating": "R",
+	  "description": "Los campeones favoritos de los fans —ahora acompañados por el mismísimo Johnny Cage— se enfrentan entre sí en la batalla definitiva, sangrienta y sin reglas, para derrotar el oscuro dominio de Shao Kahn, que amenaza con destruir el Reino de la Tierra y a sus defensores..",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/lGamD2f6xEZJSoXlntAd5wvQnWZ.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-1pxcv3b4bd0q.html"
+        }
+      ]
+    },
+    {
+      "id": "mv3",
+      "name": "Super Mario Galaxy",
+	  "genre": "Comedia, Aventura, Fantasía y Animación",
+	  "rating": "G",
+	  "description": "Mario y Luigi se enfrentan una nueva amenaza: Bowser Jr., quién está decidido liberar a su padre del cautiverio y restaurar el legado familiar. Junto con nuevos y viejos compañeros, los hermanos viajan a través de las estrellas para detener la cruzada del joven heredero.",
+      "year": 2026,
+      "image": "https://image.tmdb.org/t/p/original/4Js0gYWxuvTN6b8iAaSF1cSQzBs.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-v7hdakih9470.html"
+        }
+      ]
+    },
+	{
+      "id": "mv2",
+      "name": "Deadpool & Wolverine",
+	  "genre": "Acción, Comedia, y Ciencia ficción",
+	  "rating": "R",
+	  "description": "Un Wade Wilson apático se esfuerza en la vida civil. Sus días como el mercenario moralmente flexible Deadpool quedaron atrás. Cuando su mundo natal se enfrenta a una amenaza existencial, Wade debe, a regañadientes, volver a la acción junto a un reacio Wolverine.",
+      "year": 2024,
+      "image": "https://image.tmdb.org/t/p/original/uxBHXaoOvAwy4NpPpP7nNx2rXYQ.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-tmbjqufb955w.html"
+        }
+      ]
+    },
+	{
+      "id": "mv1",
+      "name": "Super Mario Bros",
+	  "genre": "Comedia, Aventura, Fantasía y Animación",
+	  "rating": "G",
+	  "description": "Mientras trabaja bajo tierra para arreglar una tubería de agua, los plomeros de Brooklyn Mario y su hermano Luigi son transportados por una misteriosa tubería y llegan a un nuevo mundo mágico.",
+      "year": 2023,
+      "image": "https://image.tmdb.org/t/p/original/zNKs1T0VZuJiVuhuL5GSCNkGdxf.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-51n3og15gi9x.html"
+        }
+      ]
+    },
+
+	{
+      "id": "mv02",
+      "name": "Crepúsculo",
+	  "genre": "Drama, Romance, Aventura y Fantasía",
+	  "rating": "PG",
+	  "description": "Crepúsculo La joven Bella Swan siempre fue una chica muy diferente ya en sus años de niña en Phoenix. Cuando su madre se volvió a casar, la mandó a vivir con su padre, a la pequeña y lluviosa ciudad de Forks, Washington, una población sin ningún aliciente para Bella. Pero entonces conoce en el instituo al misterioso y atractivo Edward Cullen, un joven distinto a los demás que esconde un secreto.",
+      "year": 2008,
+      "image": "https://image.tmdb.org/t/p/original/40ollvfwHaVF85lkkg522SIl3Qc.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-3h7xk8v3ycbm.html"
+        }
+      ]
+    },
+
+	{
+      "id": "mv03",
+      "name": "Crepúsculo: Luna nueva",
+	  "genre": "Drama, Romance, Aventura y Fantasía",
+	  "rating": "PG",
+	  "description": "Crepúsculo: Luna nueva En esta segunda entrega de la Saga Crepúsculo, Edward Cullen decide abandonar a Bella Swan para mantenerla alejada de los peligros del mundo vampírico. Con la ayuda de Jacob Black, su amigo de la infancia y miembro de la misteriosa tribu quileute, Bella intentará superar el abandono de Edward, que la ha dejado sumida en el mayor de los desconsuelos. Pero los peligros siguen acechando a la joven; nuevas y asombrosas criaturas sobrenaturales se cruzarán en su camino, y Bella sólo contará con el apoyo del cada vez más cercano e irresistible Jacob. Repentinamente, Bella se encuentra inmersa en el mundo de los hombres lobo, ancestrales enemigos de los vampiros, y su lealtad es puesta a prueba.",
+      "year": 2009,
+      "image": "https://image.tmdb.org/t/p/original/l5lF8VHTO5QKObAKE3Wp2QQfGZJ.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-8n28yt59texe.html"
+        }
+      ]
+    },
+
+	{
+      "id": "mv04",
+      "name": "Crepúsculo: Eclipse",
+	  "genre": "Drama, Romance, Aventura y Fantasía",
+	  "rating": "PG",
+	  "description": "Crepúsculo: Eclipse Tercera entrega de la popular saga de vampiros basada en las novelas de Stephenie Meyer. Bella tendrá que elegir entre Edward y Jacob. La ciudad de Seattle es devastada por una serie de misteriosos asesinatos que va en aumento, mientras una vampiresa busca venganza. Bella debe escoger entre su amor por Edward y su amistad con Jacob, consciente de que su decisión puede originar una batalla entre vampiros y licántropos. Rodeada de peligros y con su graduación acercándose, ahora se enfrenta a la decisión más importante de su vida...",
+      "year": 2010,
+      "image": "https://image.tmdb.org/t/p/original/yjfrg4H8sCst4Z5gAW0Asn7506T.jpg",
+      "isFavorite": true,
+      "tag": "pelicula",
+      "options": [
+        {
+          "label": "HD",
+          "url": "https://vimeos.net/embed-sugd2v9f8dkd.html"
+        }
+      ]
+    },
+
+	  {
+      "id": "p24-1",
+      "titulo": "Crepúsculo: Amanecer parte 2",
+      "tipo":"Pelicula",
+      "imdb":"tt1673434",
+	    "descripcion":"Tras convertirse en vampiro, Bella debe adaptarse a su nueva naturaleza. Cuando nace Renesmee, la familia Cullen tendrá que protegerse de la amenaza de los Volturi, pues existe una ley que prohíbe transformar a los niños en vampiros, ya que son difíciles de controlar y pueden provocar desastres que pongan en peligro la secreta existencia de los vampiros.",
+      "portada":"https://image.tmdb.org/t/p/original/pPB3rQx0oBOmj5CHZxLWgexo5nS.jpg",
+      "fondo":"https://image.tmdb.org/t/p/original/Wgmqs5ylbHPNYWtAdF2uODHbSu.jpg",
+      "logo":"https://image.tmdb.org/t/p/original/5w4oUpsjzrVd5FKF2DDcGONT1kv.png",
+      "color":"",
+      "preview":"",
+      "extra":false,
+      "destacado":false,
+      "opciones": [{"nombre":"OPHD","url":"https://vimeos.net/embed-d8pblodfnu18.html"}]
+    },
+  	{
+      "id": "p24",
+      "titulo": "Crepúsculo: Amanecer parte 1",
+      "tipo":"Pelicula",
+      "imdb":"tt1324999",
+	    "descripcion":"El amor que Edward y Bella sienten el uno por el otro se sella con la celebración de una gran ceremonia organizada por Alice. Durante la luna de miel, los recién casados tienen relaciones sexuales y Bella queda embarazada. El rápido crecimiento del feto, mitad humano mitad vampiro, afecta gravemente a su salud, llevándola al borde de la muerte...",
+      "portada":"https://image.tmdb.org/t/p/original/27WlKKz9f3vMr6JvSf0LDBVdtaZ.jpg",
+      "fondo":"https://image.tmdb.org/t/p/original/p4fOejfvd87YAwTk7Rt5hBgHXeh.jpg",
+      "logo":"https://image.tmdb.org/t/p/original/4onNPuQ4lZDVSEycGNjIrMjWV50.png",
+      "color":"",
+      "preview":"",
+      "extra":false,
+      "destacado":false,
+      "opciones": [{"nombre":"OPHD","url":"https://vimeos.net/embed-613kxvyvm3vq.html"}]
+    },
+    
+    
+
