@@ -209,109 +209,67 @@
         }
       ]
     },
-	{
-      "id": "mv9",
-      "name": "Sangre Asesina",
-	  "genre": "Acción, Drama y Romance",
-	  "rating": "R",
-	  "description": "Una mujer perseguida por su inusual tipo de sangre encuentra protección y amor en los brazos de un asesino letal. Juntos, luchan por sobrevivir.",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/16TvbhCP8CfiGEbxcbtQLYWO6WG.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "Flix HD",
-          "url": "https://vimeos.net/embed-7b9qdv5hsvpj.html"
-        }
-      ]
-    },
-	{
-      "id": "mv8",
-      "name": "El Susurro",
-	  "genre": "Terror",
-	  "rating": "R",
-	  "description": "Lucía y Adrián huyen de su padre violento a una mansión. Descubren una red de snuff y una maldición familiar.",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/evDvchrDRS2i9jKcLJpixSLjx45.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "HD",
-          "url": "https://vimeos.net/embed-69ubzeriksdk.html"
-        }
-      ]
-    },
-	{
-      "id": "mv7",
-      "name": "Los Simpson: Simpsley",
-	  "genre": "Animación, Comedia y Crimen",
-	  "rating": "PG",
-	  "description": "Cuando la estafadora sin dinero Marge Bouvier es enviada a Italia para convencer al rico Seymour Skinner de que regrese a casa, ella se siente tentada por las trampas de su estilo de vida acomodado. Pero hay una gran piedra en el camino: el huésped pegajoso y tonto de Skinner, Homero Simpsley. Las mentiras, la lujuria y la lira italiana abundan.",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/qkJefER6Ym4v2KC1v4qK34AlcVo.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "HD",
-          "url": "https://vimeos.net/embed-vuizkuloy8aw.html"
-        }
-      ]
-    },
-	{
-      "id": "mv6",
-      "name": "La Posesión de la Momia",
-	  "genre": "Terror y Misterio",
-	  "rating": "R",
-	  "description": "La joven hija de un periodista desaparece en el desierto sin dejar rastro. Ocho años después, la familia rota se sorprende cuando ella regresa con ellos, mientras lo que debería ser una reunión alegre se convierte en una pesadilla viviente.",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/sKYkjA9H4Qlzz5M1oqGCFVsTOfL.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "HD",
-          "url": "https://vimeos.net/embed-rm46q7vy3t52.html"
-        }
-      ]
-    },
-    {
-      "id": "mv5",
-      "name": "Michael",
-	  "genre": "Música y Drama",
-	  "rating": "PG",
-	  "description": "Narra la vida de Michael Jackson más allá de la música, recorriendo su trayectoria desde el descubrimiento de su extraordinario talento como líder de los Jackson Five hasta convertirse en un artista visionario cuya ambición creativa le impulsó a convertirse en el artista más grande del mundo.",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/b5guzsMUf9vNaw1jqMSLBHG6DhE.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "HD",
-          "url": "https://vimeos.net/embed-85qzksqyf42k.html"
-        }
-      ]
-    },
-	{
-      "id": "mv4",
-      "name": "Mortal Kombat II",
-	  "genre": "Acción, Fantasía y Aventura",
-	  "rating": "R",
-	  "description": "Los campeones favoritos de los fans —ahora acompañados por el mismísimo Johnny Cage— se enfrentan entre sí en la batalla definitiva, sangrienta y sin reglas, para derrotar el oscuro dominio de Shao Kahn, que amenaza con destruir el Reino de la Tierra y a sus defensores..",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/lGamD2f6xEZJSoXlntAd5wvQnWZ.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "HD",
-          "url": "https://vimeos.net/embed-1pxcv3b4bd0q.html"
-        }
-      ]
-    },
 
+{
+"id": "p34",
+"titulo": "Sangre Asesina",
+"tipo":"Pelicula",
+"imdb":"tt39749979",
+"descripcion":"Una mujer perseguida por su inusual tipo de sangre encuentra protección y amor en los brazos de un asesino letal. Juntos, luchan por sobrevivir.",
+"portada":"https://image.tmdb.org/t/p/original/16TvbhCP8CfiGEbxcbtQLYWO6WG.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/yiaSEozxqjizCt5ytVvYjwjmtNP.jpg",
+"logo":"https://image.tmdb.org/t/p/original/i4OpejLXLGy3TfwRfNIL7St0WXc.png",
+"color":"",
+"preview":"",
+"extra":false,
+"destacado":false,
+"opciones": [{"nombre":"OPHD","url":"https://vimeos.net/embed-7b9qdv5hsvpj.html"}]
+},
+{
+"id": "p33",
+"titulo": "El Susurro",
+"tipo":"Pelicula",
+"imdb":"tt35956182",
+"descripcion":"Lucía y Adrián huyen de su padre violento a una mansión. Descubren una red de snuff y una maldición familiar.",
+"portada":"https://image.tmdb.org/t/p/original/evDvchrDRS2i9jKcLJpixSLjx45.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/oDlrcJMxkpZBiMJ3hO0EPoCXKfH.jpg",
+"logo":"https://image.tmdb.org/t/p/original/aqJFESVVLef1dRxzjvsUeeMZIKD.png",
+"color":"",
+"preview":"",
+"extra":false,
+"destacado":false,
+"opciones": [{"nombre":"OPHD","url":"https://vimeos.net/embed-69ubzeriksdk.html"}]
+},
+{
+"id": "p32",
+"titulo": "La Momia de Lee Cronin",
+"tipo":"Pelicula",
+"imdb":"tt32612507",
+"descripcion":"La joven hija de un periodista desaparece en el desierto sin dejar rastro. Ocho años después, la familia rota se sorprende cuando ella regresa con ellos, mientras lo que debería ser una reunión alegre se convierte en una pesadilla viviente.",
+"portada":"https://image.tmdb.org/t/p/original/sKYkjA9H4Qlzz5M1oqGCFVsTOfL.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/LGrN1RsJiiEPChKqph1UAJZIut.jpg",
+"logo":"https://image.tmdb.org/t/p/original/engdnLDKNkxkADJCE3CP72nPDzh.png",
+"color":"",
+"preview":"",
+"extra":false,
+"destacado":false,
+"opciones": [{"nombre":"OPHD","url":"https://vimeos.net/embed-rm46q7vy3t52.html"}]
+},
+{
+"id": "p31",
+"titulo": "Mortal Kombat II",
+"tipo":"Pelicula",
+"imdb":"tt17490712",
+"descripcion":"Los campeones favoritos de los fans —ahora acompañados por el mismísimo Johnny Cage— se enfrentan entre sí en la batalla definitiva, sangrienta y sin reglas, para derrotar el oscuro dominio de Shao Kahn, que amenaza con destruir el Reino de la Tierra y a sus defensores.",
+"portada":"https://image.tmdb.org/t/p/original/lGamD2f6xEZJSoXlntAd5wvQnWZ.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/hAvbRMinjnlBUQJTZ3VAAFDKklQ.jpg",
+"logo":"https://image.tmdb.org/t/p/original/tOg7Lyj0VAs5S5auXOziN49Fs2y.png",
+"color":"",
+"preview":"",
+"extra":false,
+"destacado":false,
+"opciones": [{"nombre":"OPHD","url":"https://vimeos.net/embed-1pxcv3b4bd0q.html"}]
+},
 {
 "id": "p30",
 "titulo": "Super Mario Galaxy: La película",
