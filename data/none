@@ -141,73 +141,22 @@
         }
       ]
     },
-	{
-      "id": "mv13",
-      "name": "El dia de la Revelación",
-	  "genre": "Ciencia ficción y Suspenso",
-	  "rating": "PG",
-	  "description": "Si descubrieras que no estamos solos, si alguien te abriera los ojos y te lo demostrase, ¿te asustarías?",
-      "year": 2026,
-      "image": "https://image.tmdb.org/t/p/original/8yQ7RDPPBlHMYdIo4ihPkHkOfnY.jpg",
-      "isFavorite": true,
-      "tag": "pelicula",
-      "options": [
-        {
-          "label": "HD",
-          "url": "https://vimeos.net/embed-pbdftb6msgng.html"
-        }
-      ]
-    },
+
+
 
 
 {
-"id": "p37",
-"titulo": "Scary Movie: Terroríficamente incorrecta",
+"id": "p39",
+"titulo": "El dia de la Revelación",
 "tipo":"Pelicula",
-"imdb":"tt32093575",
-"descripcion":"Veintiséis años después de conseguir escapar de un asesino enmascarado sospechosamente familiar, el Core Four están de vuelta en el punto de mira del asesino y ninguna película de terror está a salvo.",
-"portada":"https://image.tmdb.org/t/p/original/cAvdDPtiuVCauhjCwqK4EX2woHL.jpg",
-"fondo":"https://image.tmdb.org/t/p/original/s1n1DIZvbcEx1wjv7IPQMExt4Q7.jpg",
-"logo":"https://image.tmdb.org/t/p/original/y7ipxyh69ctvdviVXWZUmZLm8wc.png",
+"imdb":"tt15047880",
+"descripcion":"Si descubrieras que no estamos solos, si alguien te abriera los ojos y te lo demostrase, ¿te asustarías?",
+"portada":"https://image.tmdb.org/t/p/original/8yQ7RDPPBlHMYdIo4ihPkHkOfnY.jpg",
+"fondo":"https://image.tmdb.org/t/p/original/A2HpuHHjMntzJhYy8hcYRShNVIi.jpg",
+"logo":"https://image.tmdb.org/t/p/original/A2HpuHHjMntzJhYy8hcYRShNVIi.jpg",
 "color":"",
 "preview":"",
 "extra":false,
 "destacado":false,
-"opciones": [{"nombre":"OPHD","url":"https://vimeos.net/embed-3ik1mrxf99gx.html"}]
+"opciones": [{"nombre":"OPHD","url":"https://vimeos.net/embed-pbdftb6msgng.html"}]
 },
-{
-"id": "p36",
-"titulo": "Star Wars: The Mandalorian and Grogu",
-"tipo":"Pelicula",
-"imdb":"tt30825738",
-"descripcion":"Un solitario cazarrecompensas a la fuga protege a un codiciado bebé alienígena mientras evita ser capturado en una galaxia anárquica y peligrosa.",
-"portada":"https://image.tmdb.org/t/p/original/xOl91NmSdjeNXGVQQ5Sf0EyFDGU.jpg",
-"fondo":"https://image.tmdb.org/t/p/original/n7okr8KfWvuOml5r5YEQxKDAo0i.jpg",
-"logo":"https://image.tmdb.org/t/p/original/kGa2EEs8oKQtNACtQsD273ZmP35.png",
-"color":"",
-"preview":"",
-"extra":false,
-"destacado":false,
-"opciones": [{"nombre":"OPHD","url":"https://vimeos.net/embed-8ipcftz5j3ga.html"}]
-},
-{
-"id": "p35",
-"titulo": ["Whistle: El silbido del mal","El sonido de la muerte"],
-"tipo":"Pelicula",
-"imdb":"tt29550683",
-"descripcion":"Un grupo inadaptado de estudiantes involuntarios de secundaria tropieza con un objeto maldito, un antiguo silbato de muerte azteca. Descubren que hacer sonar el silbato y el terrorífico sonido que emite convocará a sus futuras muertes para cazarlos.",
-"portada":"https://image.tmdb.org/t/p/original/xOl91NmSdjeNXGVQQ5Sf0EyFDGU.jpg",
-"fondo":"https://image.tmdb.org/t/p/original/ynCeSey8k1XerQJ5RHzOL7OWXLd.jpg",
-"logo":"https://image.tmdb.org/t/p/original/bJqOelH0DOmaAp996slar3zjTSa.png",
-"color":"",
-"preview":"",
-"extra":false,
-"destacado":false,
-"opciones": [{"nombre":"OPHD","url":"https://vimeos.net/embed-y2b4bmk3iqti.html"}]
-},
-
-
-
-
-mario galaxy: https://image.tmdb.org/t/p/original/ffPSlKCleO1WOA45oroibGKu196.jpg
-momia de lee: https://image.tmdb.org/t/p/original/72H7j8T1Fs0kC6K5jxEROOOyGcw.jpg
