@@ -147,7 +147,7 @@ html.tv [tabindex]:focus-visible {
     /* 1. La imagen de la portada a la derecha (un poco más grande) */
     .sl::before {
         background: var(--bi, none) right center / contain no-repeat !important;
-        width: 100% !important; /* Subimos del 65% al 70% para que se vea más grande */
+        width: 85% !important; /* Subimos del 65% al 70% para que se vea más grande */
         left: auto !important;
         right: 0 !important;
         
@@ -179,7 +179,7 @@ html.tv [tabindex]:focus-visible {
 @media (min-width: 780px) {
     #hero .sl .lg {
         max-height: 130px !important; /* Sube la altura máxima del logo (antes eran 110px) */
-        max-width: 60% !important;
+        max-width: 55% !important;/*60%*/
     }
 }
 
@@ -252,7 +252,7 @@ html.tv :focus-visible{outline:3px solid var(--fg);outline-offset:3px}
 #sb{position:fixed;top:calc(12px + env(safe-area-inset-top));left:calc(var(--bw) + 8px);right:var(--pad);z-index:21;display:flex;align-items:center;gap:8px;padding:2px 4px 2px 16px;border-radius:99px;background:#1c1c1cf2;backdrop-filter:blur(14px);animation:dn .25s}
 #q{flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;font-size:16px;outline:0;height:42px}
 @keyframes dn{from{opacity:0;transform:translateY(-10px)}}
-#hero{position:relative;height:min(70vh,640px);min-height:420px}/*YS 80vh-740px*/
+#hero{position:relative;height:min(75vh,740px);min-height:420px}/*YS 80vh-740px*/
 #trk{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
 .sl{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) 64px var(--lp);background:var(--c)}
 .sl::before{content:"";position:absolute;inset:0;z-index:0;background:var(--bi,none) center 20%/cover;opacity:0;transition:opacity .6s}
@@ -402,7 +402,7 @@ html:not(.fi) .ms{visibility:hidden}
 .tb:active,.er:active{transform:scale(.97)}
 .ol button.sel{color:var(--ac);background:#ffa21a1f}
 /* Horizontal / web: portadas de tamaño estándar (6, 7 u 8 por fila, como en las plataformas de streaming) */
-@media(orientation:landscape) and (min-width:640px){:root{--n:6;--cw:calc((100vw - var(--bw) - 2*var(--pad) - (var(--n) - 1)*10px)/var(--n));--cb:130px}#hero{min-height:0;height:min(60vh,580px)}}/*YS 78vh-680px*/
+@media(orientation:landscape) and (min-width:640px){:root{--n:6;--cw:calc((100vw - var(--bw) - 2*var(--pad) - (var(--n) - 1)*10px)/var(--n));--cb:130px}#hero{min-height:0;height:min(78vh,680px)}}/*YS 78vh-680px*/
 @media(orientation:landscape) and (min-width:1280px){:root{--n:7;--cb:165px}}
 @media(orientation:landscape) and (min-width:1700px){:root{--n:8;--cb:185px}}
 /* TV: el carrusel de destacados se mueve con flechas (sin deslizar con el dedo) */
