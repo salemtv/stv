@@ -111,7 +111,7 @@ html.tv [tabindex]:focus-visible {
 .hero-gen, .hero-ds { display: none; }
 
 /* Solo se muestran en pantallas de 1800px o más */
-@media (min-width: 1300px) {/*YS 1800px*/
+@media (min-width: 1200px) {/*YS 1800px*/
     /* 1. Los géneros en el carrusel */
     .hero-gen {
         display: inline-block;
@@ -139,14 +139,14 @@ html.tv [tabindex]:focus-visible {
 
 
 /* ===== CARRUSEL ESTILO CINE (Solo pantallas grandes, ej. 24" en adelante) ===== */
-@media (orientation: landscape) and (min-width: 1300px) {/*YS 1800px*/
+@media (orientation: landscape) and (min-width: 1200px) {/*YS 1800px*/
     .sl {
         background: var(--bg) !important;
     }
 
     /* 1. La imagen de la portada a la derecha (un poco más grande) */
     .sl::before {
-        background: var(--bi, none) right center / contain no-repeat !important;
+        background: var(--bi, none) right center / cover no-repeat !important;
         width: 85% !important; /* 85 al final xSubimos del 65% al 70% para que se vea más grande */
         left: auto !important;
         right: 0 !important;
