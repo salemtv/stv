@@ -176,12 +176,12 @@ html.tv [tabindex]:focus-visible {
     }
 }
 
-@media (min-width: 780px) {
+/*@media (min-width: 780px) {
     #hero .sl .lg {
         max-height: 130px !important; /* Sube la altura máxima del logo (antes eran 110px) */
-        max-width: 55% !important;/*60%*/
-    }
-}
+        /*max-width: 55% !important;/*60%*/
+   /* }
+}*/
 
 
 
