@@ -60,7 +60,7 @@
     #main::-webkit-scrollbar, 
     #res::-webkit-scrollbar {
         display: none !important;/*block*/
-        width: 8px !important; /* Grosor de la barra */
+        width: 0px !important; /* 8px Grosor de la barra */
     }
 
     /* 3. El fondo de la barra (el "riel") */
