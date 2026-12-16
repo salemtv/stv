@@ -147,7 +147,7 @@ html.tv [tabindex]:focus-visible {
     /* 1. La imagen de la portada a la derecha (un poco más grande) */
     .sl::before {
         background: var(--bi, none) right center / contain no-repeat !important;
-        width: 70% !important; /* Subimos del 65% al 70% para que se vea más grande */
+        width: 75% !important; /* Subimos del 65% al 70% para que se vea más grande */
         left: auto !important;
         right: 0 !important;
         
