@@ -50,7 +50,7 @@
 @media (min-width: 768px) {
     /* 1. Habilitamos el scroll en los contenedores principales para navegadores modernos */
     html, body, #main, #res {
-        scrollbar-width: thin !important; /* Firefox */
+        scrollbar-width: none !important; /* thin -Firefox */
         scrollbar-color: #6d6d6d var(--bg) !important;
     }
 
@@ -59,7 +59,7 @@
     body::-webkit-scrollbar, 
     #main::-webkit-scrollbar, 
     #res::-webkit-scrollbar {
-        display: block !important;
+        display: none !important;/*block*/
         width: 8px !important; /* Grosor de la barra */
     }
 
