@@ -28,7 +28,8 @@
 </body>
 
 
-    <!-- ===== MENSAJES FLOTANTES (BURBUJAS JUNTO AL LOGO) ===== -->
+
+<!-- ===== MENSAJES FLOTANTES (BURBUJAS JUNTO AL LOGO) ===== -->
 <style>
 #bubble {
     position: fixed;
@@ -102,8 +103,9 @@
 
     const bubble = document.getElementById('bubble');
     const HORA = new Date().getHours();
-    const DURACION = 8000;   // 8 segundos por mensaje
-    const INTERVALO = 60000; // 60 segundos entre mensajes aleatorios
+    const DURACION = 8000;    // 8 segundos por mensaje
+    const INTERVALO = 60000;  // 60 segundos entre mensajes aleatorios
+    const ESPERA_INICIAL = 1800; // 1.8 segundos para el primer mensaje tras cargar
 
     function saludoSegunHora() {
         if (HORA >= 5 && HORA < 12) return MENSAJES.saludos.manana;
@@ -123,7 +125,6 @@
         bubble._t = setTimeout(() => bubble.classList.remove('on'), duracion || DURACION);
     }
 
-    // Oculta la burbuja inmediatamente (para cuando se abre el buscador o un panel)
     function ocultar() {
         clearTimeout(bubble._t);
         bubble.classList.remove('on');
@@ -148,37 +149,38 @@
         return false;
     }
 
-    // ===== VIGILANTE: si se abre el buscador o cualquier panel, ocultar la burbuja al instante =====
+    // ===== VIGILANTE: ocultar la burbuja al instante si se abre algo =====
     const observer = new MutationObserver(() => {
         if (hayAlgoAbierto()) ocultar();
     });
-    // Observamos cambios en los atributos (hidden) y en el DOM
     observer.observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true, childList: true });
 
     // ===== PRIMERA VISITA DEL DÍA =====
-    // Usamos localStorage con la fecha actual para que el saludo salga solo una vez al día.
-    const hoy = new Date().toISOString().slice(0, 10); // "YYYY-MM-DD"
+    // Guardamos la fecha en localStorage. Si es diferente a hoy, mostramos el saludo.
+    const hoy = new Date().toISOString().slice(0, 10);
     const ultimoDia = localStorage.getItem('stv:dia');
     const primeraVisitaDelDia = ultimoDia !== hoy;
 
     if (primeraVisitaDelDia) {
+        // Saludo por primera vez del día
         const saludo = aleatorio(saludoSegunHora());
         setTimeout(() => {
             if (hayAlgoAbierto()) return;
             mostrar(saludo, DURACION);
-        }, 1500);
+        }, ESPERA_INICIAL);
         localStorage.setItem('stv:dia', hoy);
+    } else {
+        // Refresco del navegador (F5, Ctrl+R, botón del navegador)
+        // Mostramos un mensaje aleatorio a los pocos segundos
+        const msg = aleatorio(MENSAJES.aleatorios);
+        setTimeout(() => {
+            if (hayAlgoAbierto()) return;
+            mostrar(msg, DURACION);
+        }, ESPERA_INICIAL);
     }
 
-    // ===== MENSAJES ALEATORIOS =====
-    // Empezamos el ciclo solo después de la primera visita (o si ya se mostró el saludo)
-    let primeraVez = primeraVisitaDelDia;
+    // ===== MENSAJES ALEATORIOS PERIÓDICOS =====
     setInterval(() => {
-        // Si es la primera vuelta y ya se mostró el saludo, esperamos el intervalo normal
-        if (primeraVez) {
-            primeraVez = false;
-            return;
-        }
         if (hayAlgoAbierto()) return;
         if (bubble.classList.contains('on')) return;
         const msg = aleatorio(MENSAJES.aleatorios);
@@ -191,7 +193,7 @@
             if (hayAlgoAbierto()) return;
             const msg = aleatorio(MENSAJES.aleatorios);
             mostrar(msg, DURACION);
-        }, 1500);
+        }, ESPERA_INICIAL);
     });
 
 })();
