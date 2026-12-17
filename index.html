@@ -25,4 +25,143 @@
 <div class="gi"><span class="ms">lock</span><input id="gc" type="password" placeholder="Código" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" inputmode="numeric" pattern="[0-9]*"><button class="ib" id="gs" type="button" aria-label="Mostrar código"><span class="ms">visibility</span></button></div>
 <button class="bt" type="submit">Entrar</button></form></div>
 <script src="js/app.js"></script>
-</body></html>
+</body>
+
+<!-- ===== MENSAJES FLOTANTES (BURBUJAS JUNTO AL LOGO) ===== -->
+<style>
+/* Contenedor de la burbuja */
+#bubble {
+    position: fixed;
+    top: 14px;
+    left: 76px;          /* Justo a la derecha de la barra lateral */
+    z-index: 21;
+    max-width: 240px;
+    padding: 8px 14px;
+    background: #1c1c1ce6;
+    color: var(--fg);
+    font-size: 13px;
+    line-height: 1.4;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px #0009;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity .35s, transform .35s;
+    pointer-events: none;
+    font-family: Sora, system-ui, sans-serif;
+}
+#bubble.on {
+    opacity: 1;
+    transform: translateX(0);
+}
+/* Pequeño pico de la burbuja apuntando al logo */
+#bubble::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: -6px;
+    width: 12px;
+    height: 12px;
+    background: #1c1c1ce6;
+    transform: rotate(45deg);
+    border-radius: 2px;
+}
+/* En móvil, ajustamos para que no se salga de la pantalla */
+@media (max-width: 600px) {
+    #bubble {
+        left: 70px;
+        max-width: calc(100vw - 90px);
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+</style>
+
+<div id="bubble" aria-live="polite"></div>
+
+<script>
+(function(){
+    // ===== LISTA DE MENSAJES =====
+    // Puedes editar/añadir los que quieras. Los que empiezan con "saludo" son los de bienvenida.
+    // Los que están en "aleatorios" son los que salen cuando ya entraste antes.
+    const MENSAJES = {
+        saludos: {
+            manana:   ['Buenos días ☀️ ¿Listo para empezar?', '¡Buenos días! Hoy es un gran día para ver algo nuevo.'],
+            tarde:    ['Buenas tardes 🎬 ¿Listo para divertirte?', '¡Buenas tardes! ¿Qué vemos hoy?'],
+            noche:    ['Buenas noches 🌙 ¿Una peli para cerrar el día?', '¡Buenas noches! Relájate y disfruta.'],
+            madrugada:['¿Aún despierto? 👀 Aquí tienes algo para la madrugada.']
+        },
+        aleatorios: [
+            '📲 Descarga la app para una mejor experiencia.',
+            '🎯 ¿Sabías que puedes buscar por género o por actor?',
+            '🔍 Prueba a escribir el nombre de tu película favorita.',
+            '⭐ Guarda tus favoritas en "Mi lista".',
+            '🍿 No olvides tu snack favorito.',
+            '💡 Presiona el logo para refrescar el catálogo.',
+            '🎬 Cada semana hay novedades. ¡Vuelve pronto!',
+            '❤️ Apoya el proyecto desde el menú de donaciones.'
+        ]
+    };
+
+    // ===== LÓGICA =====
+    const bubble = document.getElementById('bubble');
+    const HORA = new Date().getHours();
+
+    // Detectar saludo según la hora
+    function saludoSegunHora() {
+        if (HORA >= 5 && HORA < 12) return MENSAJES.saludos.manana;
+        if (HORA >= 12 && HORA < 19) return MENSAJES.saludos.tarde;
+        if (HORA >= 19 && HORA < 24) return MENSAJES.saludos.noche;
+        return MENSAJES.saludos.madrugada;
+    }
+
+    // Elegir un mensaje aleatorio de un array
+    function aleatorio(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    // Mostrar la burbuja
+    function mostrar(texto, duracion) {
+        bubble.textContent = texto;
+        bubble.classList.add('on');
+        clearTimeout(bubble._t);
+        bubble._t = setTimeout(() => bubble.classList.remove('on'), duracion || 5000);
+    }
+
+    // ===== PRIMERA VISITA =====
+    // Si es la primera vez que entra (no hay marca en sessionStorage), saluda con el mensaje de bienvenida.
+    const primeraVisita = !sessionStorage.getItem('stv:bubble');
+    if (primeraVisita) {
+        const saludo = aleatorio(saludoSegunHora());
+        setTimeout(() => mostrar(saludo, 6000), 800);
+        sessionStorage.setItem('stv:bubble', '1');
+    }
+
+    // ===== MENSAJES ALEATORIOS =====
+    // Cada cierto tiempo (por ejemplo cada 60 segundos), mostrar un mensaje aleatorio.
+    // También puede salir uno cada vez que el usuario refresca con el logo (lo detectamos abajo).
+    setInterval(() => {
+        // Solo mostramos si la pestaña está visible y no hay otra burbuja activa
+        if (document.hidden) return;
+        if (bubble.classList.contains('on')) return;
+        const msg = aleatorio(MENSAJES.aleatorios);
+        mostrar(msg, 5000);
+    }, 60000); // cada 60 segundos. Puedes cambiarlo a 30000 para 30s, o 120000 para 2 min.
+
+    // ===== REFRESCAR CON EL LOGO =====
+    // Cuando el usuario presiona el logo (que recarga el contenido), mostramos otro mensaje aleatorio.
+    document.getElementById('logo').addEventListener('click', () => {
+        setTimeout(() => {
+            const msg = aleatorio(MENSAJES.aleatorios);
+            mostrar(msg, 5000);
+        }, 1200); // esperamos un poco a que la app recargue
+    });
+
+})();
+</script>
+
+
+
+
+
+</html>
