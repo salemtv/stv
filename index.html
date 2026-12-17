@@ -29,50 +29,101 @@
 
 
 
-<!-- ===== MENSAJES FLOTANTES (BURBUJAS JUNTO AL LOGO) ===== -->
+<!-- ===== MENSAJES FLOTANTES (VERSIÓN FINAL) ===== -->
 <style>
 #bubble {
     position: fixed;
     top: calc(14px + env(safe-area-inset-top));
     left: calc(76px + env(safe-area-inset-left));
     z-index: 21;
-    max-width: 240px;
-    padding: 8px 14px;
-    background: #1c1c1ce6;
-    color: var(--fg);
+    max-width: 280px;
+    padding: 12px 16px;
+    /* Efecto vidrio con degradado de izquierda a derecha */
+    background: linear-gradient(90deg, #1c1c1cf5 0%, #1c1c1ce6 40%, #1c1c1c99 75%, #1c1c1c4d 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    color: #f5f5f5;
     font-size: 13px;
-    line-height: 1.4;
-    border-radius: 14px;
-    box-shadow: 0 4px 16px #0009;
-    backdrop-filter: blur(10px);
+    line-height: 1.5;
+    border-radius: 18px;
     opacity: 0;
-    transform: translateX(-10px);
+    transform: translateX(-10px) scale(0.95);
     transition: opacity .35s, transform .35s;
     pointer-events: none;
     font-family: Sora, system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 #bubble.on {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0) scale(1);
+}
+#bubble.multiline {
+    align-items: flex-start;
 }
 #bubble::before {
     content: "";
     position: absolute;
-    top: calc(12px + env(safe-area-inset-top));
-    left: -6px;
-    width: 12px;
-    height: 12px;
-    background: #1c1c1ce6;
-    transform: rotate(45deg);
+    top: 50%;
+    left: -5px;
+    width: 10px;
+    height: 10px;
+    background: #1c1c1cf2; /* Mismo color sólido del inicio del degradado */
+    transform: translateY(-50%) rotate(45deg);
     border-radius: 2px;
+}
+#bubble.multiline::before {
+    top: 18px;
+    transform: rotate(45deg);
+}
+#bubble .ico {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ffa21a20;
+    color: var(--ac);
+    font-size: 18px;
+    line-height: 1;
+    overflow: hidden;
+}
+#bubble .ico .ms {
+    font-size: 18px;
+    line-height: 1;
+}
+#bubble .ico img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    display: block;
+}
+#bubble .txt {
+    flex: 1;
+    min-width: 0;
 }
 @media (max-width: 600px) {
     #bubble {
-        top: calc(20px + env(safe-area-inset-top));
+        top: calc(10px + env(safe-area-inset-top));
         left: calc(70px + env(safe-area-inset-left));
         max-width: calc(100vw - 90px - env(safe-area-inset-left));
         font-size: 12px;
-        padding: 6px 12px;
+        padding: 10px 14px;
+    }
+    #bubble .ico {
+        width: 24px;
+        height: 24px;
+        font-size: 16px;
+    }
+    #bubble .ico .ms {
+        font-size: 16px;
+    }
+    #bubble .ico img {
+        width: 16px;
+        height: 16px;
     }
 }
 </style>
@@ -81,31 +132,60 @@
 
 <script>
 (function(){
+    // ===== DÍAS DE LA SEMANA =====
+    const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const diaActual = DIAS[new Date().getDay()];
+
     // ===== LISTA DE MENSAJES =====
+    // Formato:
+    // - { ico: 'nombre_icono', txt: 'texto' } -> icono de Material Symbols
+    // - { icoUrl: 'https://...', txt: 'texto' } -> icono desde URL
+    // - { ico: 'nombre', txt: 'texto', color: '#HEX' } -> color personalizado
     const MENSAJES = {
         saludos: {
-            manana:   ['Buenos días ☀️ ¿Listo para empezar?', '¡Buenos días! Hoy es un gran día para ver algo nuevo.'],
-            tarde:    ['Buenas tardes 🎬 ¿Listo para divertirte?', '¡Buenas tardes! ¿Qué vemos hoy?'],
-            noche:    ['Buenas noches 🌙 ¿Una peli para cerrar el día?', '¡Buenas noches! Relájate y disfruta.'],
-            madrugada:['¿Aún despierto? 👀 Aquí tienes algo para la madrugada.']
+            manana:   [
+                { ico: 'wb_sunny', txt: 'Buenos días ¿Listo para empezar?' },
+                { ico: 'wb_sunny', txt: '¡Buenos días! Hoy es un gran día para ver algo nuevo.' }
+            ],
+            tarde:    [
+                { ico: 'light_mode', txt: 'Buenas tardes ¿Listo para divertirte?' },
+                { ico: 'light_mode', txt: '¡Buenas tardes! ¿Qué vemos hoy?' }
+            ],
+            noche:    [
+                { ico: 'nightlight', txt: 'Buenas noches ¿Una peli para cerrar el día?' },
+                { ico: 'nightlight', txt: '¡Buenas noches! Relájate y disfruta.' }
+            ],
+            madrugada:[
+                { ico: 'dark_mode', txt: '¿Aún despierto? Aquí tienes algo para la madrugada.' }
+            ]
         },
         aleatorios: [
-            '📲 Descarga la app para una mejor experiencia.',
-            '🎯 ¿Sabías que puedes buscar por género o por actor?',
-            '🔍 Prueba a escribir el nombre de tu película favorita.',
-            '⭐ Guarda tus favoritas en "Mi lista".',
-            '🍿 No olvides tu snack favorito.',
-            '💡 Presiona el logo para refrescar el catálogo.',
-            '🎬 Cada semana hay novedades. ¡Vuelve pronto!',
-            '❤️ Apoya el proyecto desde el menú de donaciones.'
+            { ico: 'download', txt: 'Descarga la app para una mejor experiencia.' },
+            { ico: 'search', txt: '¿Sabías que puedes buscar por género o por actor?' },
+            { ico: 'movie', txt: 'Prueba a escribir el nombre de tu película favorita.' },
+            { ico: 'bookmark', txt: 'Guarda tus favoritas en "Mi lista".' },
+            { icoUrl: 'https://img.icons8.com/?size=150&id=97192&format=png', txt: 'No olvides tu snack favorito.' },
+            { ico: 'lightbulb', txt: 'Presiona el logo para refrescar el catálogo.' },
+            { ico: 'event', txt: 'Cada semana hay novedades. ¡Vuelve pronto!' },
+            { ico: 'favorite', txt: 'Apoya el proyecto desde el menú de donaciones.' },
+            { ico: 'celebration', txt: `¡Feliz ${diaActual} de película!`, color: '#A855F7' },
+            { ico: 'live_tv', txt: 'No te pierdas el domingo de estreno.', color: '#22C55E' },
+            { ico: 'whatshot', txt: 'Lo más visto de la semana.', color: '#EF4444' },
+            { ico: 'new_releases', txt: '¡Novedades disponibles!', color: '#3B82F6' },
+            { ico: 'stars', txt: 'Recomendado por la comunidad.', color: '#F59E0B' },
+            // EJEMPLO DE ICONO CON URL:
+            // { icoUrl: 'https://tu-sitio.com/mi-icono.png', txt: '¡Nuevo contenido disponible!', color: '#F97316' }
         ]
     };
 
     const bubble = document.getElementById('bubble');
     const HORA = new Date().getHours();
-    const DURACION = 8000;    // 8 segundos por mensaje
-    const INTERVALO = 60000;  // 60 segundos entre mensajes aleatorios
-    const ESPERA_INICIAL = 1800; // 1.8 segundos para el primer mensaje tras cargar
+    const DURACION = 8000;
+    const INTERVALO = 60000;
+    const ESPERA_INICIAL = 1800;
+
+    // Variable para recordar el último mensaje mostrado
+    let ultimoMensaje = '';
 
     function saludoSegunHora() {
         if (HORA >= 5 && HORA < 12) return MENSAJES.saludos.manana;
@@ -115,12 +195,48 @@
     }
 
     function aleatorio(arr) {
-        return arr[Math.floor(Math.random() * arr.length)];
+        if (arr.length === 1) return arr[0];
+        const opciones = arr.filter(m => {
+            const txt = m.txt || m;
+            const ico = m.ico || '';
+            const icoUrl = m.icoUrl || '';
+            return (txt + '|' + ico + '|' + icoUrl) !== ultimoMensaje;
+        });
+        if (opciones.length === 0) return arr[Math.floor(Math.random() * arr.length)];
+        const elegido = opciones[Math.floor(Math.random() * opciones.length)];
+        const txt = elegido.txt || elegido;
+        const ico = elegido.ico || '';
+        const icoUrl = elegido.icoUrl || '';
+        ultimoMensaje = txt + '|' + ico + '|' + icoUrl;
+        return elegido;
     }
 
-    function mostrar(texto, duracion) {
-        bubble.textContent = texto;
+    function mostrar(msg, duracion) {
+        const colorStyle = msg.color ? `style="background:${msg.color}20;color:${msg.color}"` : '';
+        // Si hay icoUrl, usamos una imagen; si hay ico, usamos Material Symbols
+        let icoHTML = '';
+        if (msg.icoUrl) {
+            icoHTML = `<img src="${msg.icoUrl}" alt="icono" onerror="this.style.display='none'">`;
+        } else if (msg.ico) {
+            icoHTML = `<span class="ms">${msg.ico}</span>`;
+        }
+        bubble.innerHTML = `<span class="ico" ${colorStyle}>${icoHTML}</span><span class="txt">${msg.txt}</span>`;
         bubble.classList.add('on');
+        
+        // Detectar si el texto es multilínea
+        setTimeout(() => {
+            const txtEl = bubble.querySelector('.txt');
+            if (txtEl) {
+                const lineHeight = parseFloat(getComputedStyle(txtEl).lineHeight) || 20;
+                const textHeight = txtEl.scrollHeight;
+                if (textHeight > lineHeight * 1.5) {
+                    bubble.classList.add('multiline');
+                } else {
+                    bubble.classList.remove('multiline');
+                }
+            }
+        }, 10);
+        
         clearTimeout(bubble._t);
         bubble._t = setTimeout(() => bubble.classList.remove('on'), duracion || DURACION);
     }
@@ -128,9 +244,12 @@
     function ocultar() {
         clearTimeout(bubble._t);
         bubble.classList.remove('on');
+        bubble.classList.remove('multiline');
     }
 
-    // Comprueba si hay algo abierto que impida mostrar la burbuja
+    // ===== COMPROBAR SI HAY ALGO ABIERTO =====
+    // Ahora solo bloqueamos cuando hay buscador, detalle, "ver todo", reproductor o navegador.
+    // No bloqueamos por categoría, así que los mensajes aparecen en todos los catálogos y en Mi lista.
     function hayAlgoAbierto() {
         if (document.hidden) return true;
         const sb = document.getElementById('sb');
@@ -143,35 +262,25 @@
         if (ply && !ply.hidden) return true;
         const web = document.getElementById('web');
         if (web && !web.hidden) return true;
-        // Solo en el Home (chip activo es "Todo" o no hay chip activo)
-        const chipActivo = document.querySelector('.chip.on');
-        if (chipActivo && chipActivo.dataset.t && chipActivo.dataset.t !== '') return true;
         return false;
     }
 
-    // ===== VIGILANTE: ocultar la burbuja al instante si se abre algo =====
     const observer = new MutationObserver(() => {
         if (hayAlgoAbierto()) ocultar();
     });
     observer.observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true, childList: true });
 
-    // ===== PRIMERA VISITA DEL DÍA =====
-    // Guardamos la fecha en localStorage. Si es diferente a hoy, mostramos el saludo.
-    const hoy = new Date().toISOString().slice(0, 10);
-    const ultimoDia = localStorage.getItem('stv:dia');
-    const primeraVisitaDelDia = ultimoDia !== hoy;
-
-    if (primeraVisitaDelDia) {
-        // Saludo por primera vez del día
+    // ===== DETECTAR SI ES UNA NUEVA SESIÓN =====
+    const esNuevaSesion = !sessionStorage.getItem('stv:sesion');
+    
+    if (esNuevaSesion) {
         const saludo = aleatorio(saludoSegunHora());
         setTimeout(() => {
             if (hayAlgoAbierto()) return;
             mostrar(saludo, DURACION);
         }, ESPERA_INICIAL);
-        localStorage.setItem('stv:dia', hoy);
+        sessionStorage.setItem('stv:sesion', '1');
     } else {
-        // Refresco del navegador (F5, Ctrl+R, botón del navegador)
-        // Mostramos un mensaje aleatorio a los pocos segundos
         const msg = aleatorio(MENSAJES.aleatorios);
         setTimeout(() => {
             if (hayAlgoAbierto()) return;
