@@ -32,8 +32,8 @@
 <style>
 #bubble {
     position: fixed;
-    top: 14px;
-    left: 76px;
+    top: calc(14px + env(safe-area-inset-top));
+    left: calc(76px + env(safe-area-inset-left));
     z-index: 21;
     max-width: 240px;
     padding: 8px 14px;
@@ -57,7 +57,7 @@
 #bubble::before {
     content: "";
     position: absolute;
-    top: 12px;
+    top: calc(12px + env(safe-area-inset-top));
     left: -6px;
     width: 12px;
     height: 12px;
@@ -67,8 +67,9 @@
 }
 @media (max-width: 600px) {
     #bubble {
-        left: 70px;
-        max-width: calc(100vw - 90px);
+        top: calc(10px + env(safe-area-inset-top));
+        left: calc(70px + env(safe-area-inset-left));
+        max-width: calc(100vw - 90px - env(safe-area-inset-left));
         font-size: 12px;
         padding: 6px 12px;
     }
