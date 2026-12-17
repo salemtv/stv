@@ -23,7 +23,7 @@ const OCULTAR_MS=5000;
 // AQUÍ EDITA: máximo de artículos por fila en el inicio (el siguiente es la tarjeta "+N ver todo")
 const LIM=10;
 // AQUÍ EDITA: máximo de destacados en el carrusel de arriba
-const HERO=6;
+const HERO=10;
 // AQUÍ EDITA ÍCONOS POR TIPO (Material Symbols); cualquier otro tipo usa 'category'
 const TI={pelicula:'movie',serie:'tv',canal:'live_tv',novela:'auto_stories',musical:'music_note',documental:'public',anime:'animation',deporte:'sports_soccer'};
 // El orden de TI define el orden de las pestañas de la barra (primero película, luego serie, canal...)
@@ -121,7 +121,21 @@ async function boot(){
  $('#main').innerHTML=SK;
  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
  if(!navigator.onLine)return off();
- try{(await(await fetch('.env',{cache:'no-store'})).text()).split(/\r?\n/).forEach(l=>{const m=l.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/);if(m)ENV[m[1]]=m[2].replace(/^["']|["']$/g,'')})}catch{}
+ // Decodifica el Base64 (ofuscación básica)
+const decode = (str) => {
+    try {
+        return decodeURIComponent(escape(atob(str)));
+    } catch (e) {
+        return str; // Si no es Base64 válido, devuelve el texto tal cual
+    }
+};
+
+// Cargar claves desde window.CONFIG (config.js)
+if (window.CONFIG) {
+    for (const key in window.CONFIG) {
+        ENV[key] = decode(window.CONFIG[key]);
+    }
+}
  applyTV(ENV);
  if((ENV.BLOQUEAR||'').split(',').some(p=>p.trim()&&new RegExp(p.trim(),'i').test(navigator.userAgent))){document.body.innerHTML='<p class="em">Este dispositivo no tiene acceso</p>';return}
  if(ENV.CODIGO&&LS.getItem('stv:ok')!==tok())await gate();
