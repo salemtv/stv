@@ -27,13 +27,13 @@
 <script src="js/app.js"></script>
 </body>
 
-<!-- ===== MENSAJES FLOTANTES (BURBUJAS JUNTO AL LOGO) ===== -->
+
+    <!-- ===== MENSAJES FLOTANTES (BURBUJAS JUNTO AL LOGO) ===== -->
 <style>
-/* Contenedor de la burbuja */
 #bubble {
     position: fixed;
     top: 14px;
-    left: 76px;          /* Justo a la derecha de la barra lateral */
+    left: 76px;
     z-index: 21;
     max-width: 240px;
     padding: 8px 14px;
@@ -54,7 +54,6 @@
     opacity: 1;
     transform: translateX(0);
 }
-/* Pequeño pico de la burbuja apuntando al logo */
 #bubble::before {
     content: "";
     position: absolute;
@@ -66,7 +65,6 @@
     transform: rotate(45deg);
     border-radius: 2px;
 }
-/* En móvil, ajustamos para que no se salga de la pantalla */
 @media (max-width: 600px) {
     #bubble {
         left: 70px;
@@ -101,11 +99,11 @@
         ]
     };
 
-    // ===== LÓGICA =====
     const bubble = document.getElementById('bubble');
     const HORA = new Date().getHours();
+    const DURACION = 8000;   // 8 segundos por mensaje
+    const INTERVALO = 60000; // 60 segundos entre mensajes aleatorios
 
-    // Detectar saludo según la hora
     function saludoSegunHora() {
         if (HORA >= 5 && HORA < 12) return MENSAJES.saludos.manana;
         if (HORA >= 12 && HORA < 19) return MENSAJES.saludos.tarde;
@@ -113,49 +111,86 @@
         return MENSAJES.saludos.madrugada;
     }
 
-    // Elegir un mensaje aleatorio de un array
     function aleatorio(arr) {
         return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    // Mostrar la burbuja (duración por defecto 8 segundos)
     function mostrar(texto, duracion) {
         bubble.textContent = texto;
         bubble.classList.add('on');
         clearTimeout(bubble._t);
-        bubble._t = setTimeout(() => bubble.classList.remove('on'), duracion || 8000);
+        bubble._t = setTimeout(() => bubble.classList.remove('on'), duracion || DURACION);
     }
 
-    // ===== PRIMERA VISITA =====
-    const primeraVisita = !sessionStorage.getItem('stv:bubble');
-    if (primeraVisita) {
+    // Oculta la burbuja inmediatamente (para cuando se abre el buscador o un panel)
+    function ocultar() {
+        clearTimeout(bubble._t);
+        bubble.classList.remove('on');
+    }
+
+    // Comprueba si hay algo abierto que impida mostrar la burbuja
+    function hayAlgoAbierto() {
+        if (document.hidden) return true;
+        const sb = document.getElementById('sb');
+        if (sb && !sb.hidden) return true;
+        const det = document.getElementById('det');
+        if (det && !det.hidden) return true;
+        const all = document.getElementById('all');
+        if (all && !all.hidden) return true;
+        const ply = document.getElementById('ply');
+        if (ply && !ply.hidden) return true;
+        const web = document.getElementById('web');
+        if (web && !web.hidden) return true;
+        // Solo en el Home (chip activo es "Todo" o no hay chip activo)
+        const chipActivo = document.querySelector('.chip.on');
+        if (chipActivo && chipActivo.dataset.t && chipActivo.dataset.t !== '') return true;
+        return false;
+    }
+
+    // ===== VIGILANTE: si se abre el buscador o cualquier panel, ocultar la burbuja al instante =====
+    const observer = new MutationObserver(() => {
+        if (hayAlgoAbierto()) ocultar();
+    });
+    // Observamos cambios en los atributos (hidden) y en el DOM
+    observer.observe(document.body, { attributes: true, attributeFilter: ['hidden'], subtree: true, childList: true });
+
+    // ===== PRIMERA VISITA DEL DÍA =====
+    // Usamos localStorage con la fecha actual para que el saludo salga solo una vez al día.
+    const hoy = new Date().toISOString().slice(0, 10); // "YYYY-MM-DD"
+    const ultimoDia = localStorage.getItem('stv:dia');
+    const primeraVisitaDelDia = ultimoDia !== hoy;
+
+    if (primeraVisitaDelDia) {
         const saludo = aleatorio(saludoSegunHora());
         setTimeout(() => {
-            const sb = document.getElementById('sb');
-            if (sb && !sb.hidden) return;
-            mostrar(saludo, 8000);
-        }, 800);
-        sessionStorage.setItem('stv:bubble', '1');
+            if (hayAlgoAbierto()) return;
+            mostrar(saludo, DURACION);
+        }, 1500);
+        localStorage.setItem('stv:dia', hoy);
     }
 
     // ===== MENSAJES ALEATORIOS =====
+    // Empezamos el ciclo solo después de la primera visita (o si ya se mostró el saludo)
+    let primeraVez = primeraVisitaDelDia;
     setInterval(() => {
-        if (document.hidden) return;
+        // Si es la primera vuelta y ya se mostró el saludo, esperamos el intervalo normal
+        if (primeraVez) {
+            primeraVez = false;
+            return;
+        }
+        if (hayAlgoAbierto()) return;
         if (bubble.classList.contains('on')) return;
-        const sb = document.getElementById('sb');
-        if (sb && !sb.hidden) return;
         const msg = aleatorio(MENSAJES.aleatorios);
-        mostrar(msg, 8000);
-    }, 60000); // cada 60 segundos
+        mostrar(msg, DURACION);
+    }, INTERVALO);
 
     // ===== REFRESCAR CON EL LOGO =====
     document.getElementById('logo').addEventListener('click', () => {
         setTimeout(() => {
-            const sb = document.getElementById('sb');
-            if (sb && !sb.hidden) return;
+            if (hayAlgoAbierto()) return;
             const msg = aleatorio(MENSAJES.aleatorios);
-            mostrar(msg, 8000);
-        }, 1200);
+            mostrar(msg, DURACION);
+        }, 1500);
     });
 
 })();
