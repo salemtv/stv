@@ -82,8 +82,6 @@
 <script>
 (function(){
     // ===== LISTA DE MENSAJES =====
-    // Puedes editar/añadir los que quieras. Los que empiezan con "saludo" son los de bienvenida.
-    // Los que están en "aleatorios" son los que salen cuando ya entraste antes.
     const MENSAJES = {
         saludos: {
             manana:   ['Buenos días ☀️ ¿Listo para empezar?', '¡Buenos días! Hoy es un gran día para ver algo nuevo.'],
@@ -120,48 +118,47 @@
         return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    // Mostrar la burbuja
+    // Mostrar la burbuja (duración por defecto 8 segundos)
     function mostrar(texto, duracion) {
         bubble.textContent = texto;
         bubble.classList.add('on');
         clearTimeout(bubble._t);
-        bubble._t = setTimeout(() => bubble.classList.remove('on'), duracion || 5000);
+        bubble._t = setTimeout(() => bubble.classList.remove('on'), duracion || 8000);
     }
 
     // ===== PRIMERA VISITA =====
-    // Si es la primera vez que entra (no hay marca en sessionStorage), saluda con el mensaje de bienvenida.
     const primeraVisita = !sessionStorage.getItem('stv:bubble');
     if (primeraVisita) {
         const saludo = aleatorio(saludoSegunHora());
-        setTimeout(() => mostrar(saludo, 6000), 800);
+        setTimeout(() => {
+            const sb = document.getElementById('sb');
+            if (sb && !sb.hidden) return;
+            mostrar(saludo, 8000);
+        }, 800);
         sessionStorage.setItem('stv:bubble', '1');
     }
 
     // ===== MENSAJES ALEATORIOS =====
-    // Cada cierto tiempo (por ejemplo cada 60 segundos), mostrar un mensaje aleatorio.
-    // También puede salir uno cada vez que el usuario refresca con el logo (lo detectamos abajo).
     setInterval(() => {
-        // Solo mostramos si la pestaña está visible y no hay otra burbuja activa
         if (document.hidden) return;
         if (bubble.classList.contains('on')) return;
+        const sb = document.getElementById('sb');
+        if (sb && !sb.hidden) return;
         const msg = aleatorio(MENSAJES.aleatorios);
-        mostrar(msg, 5000);
-    }, 60000); // cada 60 segundos. Puedes cambiarlo a 30000 para 30s, o 120000 para 2 min.
+        mostrar(msg, 8000);
+    }, 60000); // cada 60 segundos
 
     // ===== REFRESCAR CON EL LOGO =====
-    // Cuando el usuario presiona el logo (que recarga el contenido), mostramos otro mensaje aleatorio.
     document.getElementById('logo').addEventListener('click', () => {
         setTimeout(() => {
+            const sb = document.getElementById('sb');
+            if (sb && !sb.hidden) return;
             const msg = aleatorio(MENSAJES.aleatorios);
-            mostrar(msg, 5000);
-        }, 1200); // esperamos un poco a que la app recargue
+            mostrar(msg, 8000);
+        }, 1200);
     });
 
 })();
 </script>
-
-
-
-
 
 </html>
