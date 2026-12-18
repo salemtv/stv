@@ -156,6 +156,17 @@ enrichAll(RAW, false, () => {
 const g0=i=>i.generos[0]||i.tipo||'Otros';
 const nv=i=>NEW.includes(i.id)?'<span class="nv">Nuevo</span>':'';
 
+// Convierte el tipo a plural para mostrar en el título del catálogo
+const plural = (t) => {
+    if (!t) return '';
+    const s = String(t).trim();
+    // Si ya termina en 's' o 'es', no añadimos nada
+    if (/s$/i.test(s)) return s;
+    // Si termina en vocal, añadimos 's'
+    if (/[aeiou]$/i.test(s)) return s + 's';
+    // Si termina en consonante, añadimos 'es'
+    return s + 'es';
+};
 
 // Duración: si viene en minutos ("150 min" o "150") se pasa a "2h 30m"; cualquier otro texto se respeta
 const dur=s=>{const t=String(s??'').trim(),m=t.match(/^(\d+)\s*(?:min(?:utos)?|m)?$/i);if(!m)return t;const n=+m[1],h=Math.floor(n/60),r=n%60;return h?(r?`${h}h ${r}m`:`${h}h`):`${r}m`};
@@ -265,7 +276,7 @@ function render(){
  // Búsqueda: resultados aparte; la página de fondo no se toca ni se recarga
  if(q){res.innerHTML=L.length?`<div class="gr">${L.map(card).join('')}</div>`:'<p class="em">Sin resultados</p>';res.hidden=false;main.hidden=true;$$('.sl').forEach(s=>s._v?.pause());$$('.cd',res).forEach(c=>c.onclick=()=>open(c.dataset.id,c));fix(res);return}
  clearInterval(tm);res.hidden=true;res.innerHTML='';main.hidden=false;
- if(!L.length||TIPO){main.className='sr';main.innerHTML=L.length?`${!q?`<h3 class="gh">${fav?'Mi lista':'Catálogo: '+esc(L[0].tipo)}</h3>`:''}<div class="gr">${L.map(card).join('')}</div>`:`<p class="em">${fav&&!q?'Tu lista aún está vacía':ITEMS.length?'Sin resultados.':bad?'No se pudo cargar el catálogo':'Aún no hay contenido agregado en data'}</p>`}
+ if(!L.length||TIPO){main.className='sr';main.innerHTML=L.length?`${!q?`<h3 class="gh">${fav?'Mi lista':esc(plural(L[0].tipo))}</h3>`:''}<div class="gr">${L.map(card).join('')}</div>`:`<p class="em">${fav&&!q?'Tu lista aún está vacía':ITEMS.length?'Sin resultados.':bad?'No se pudo cargar el catálogo':'Aún no hay contenido agregado en data'}</p>`}
  else{
   main.className='';
   // Función exclusiva para el carrusel: une géneros con comas y "y"
