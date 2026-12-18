@@ -104,6 +104,10 @@ html.tv [tabindex]:focus-visible {
     .hn {
         display: grid !important;
     }
+    #sb {
+        max-width:600px;
+        margin: 0 auto;
+    }
 }
 
 
@@ -252,7 +256,7 @@ a{color:inherit}
 /* Buscador con efecto vidrio y degradado de izquierda a derecha */
 #sb {
     position: fixed;
-    top: calc(12px + env(safe-area-inset-top));
+    top: calc(14px + env(safe-area-inset-top));
     left: calc(var(--bw) + 8px);
     right: var(--pad);
     z-index: 21;
