@@ -174,7 +174,29 @@ const dur=s=>{const t=String(s??'').trim(),m=t.match(/^(\d+)\s*(?:min(?:utos)?|m
 const meta=i=>`${nv(i)}<span class="bd" style="--k:${icol(i)}">${esc(i.tipo||'Título')}</span>${i.clasificacion?`<span class="rt">${esc(i.clasificacion)}</span>`:''}${i.anio?`<span>${esc(i.anio)}</span>`:''}${i.duracion?`<span>${esc(dur(i.duracion))}</span>`:''}${i.temporadas.length?`<span>${i.temporadas.length} temporada${i.temporadas.length>1?'s':''}</span>`:''}`;
 const slug=s=>String(s).replace(/[^\w-]/g,'-');
 const titulo=i=>i.logo?`<img class="lg${i.extra?` extra lg-${slug(i.id)}`:''}" src="${esc(i.logo)}" alt="${esc(i.titulo)}">`:`<h2 class="tt">${esc(i.titulo)}</h2>`;
-function fix(r){$$('img.lg',r).forEach(m=>m.onerror=()=>{const h=document.createElement('h2');h.className='tt';h.textContent=m.alt;m.replaceWith(h)});$$('.cd img',r).forEach(m=>{m.onerror=()=>m.closest('.cd').remove();const ok=()=>m.classList.add('ok');m.complete&&m.naturalWidth?ok():m.onload=ok})}
+function fix(r){
+    // Marcamos TODAS las imágenes que no tengan .ok
+    $$('img', r).forEach(m => {
+        const ok = () => m.classList.add('ok');
+        if (m.complete && m.naturalWidth > 0) ok();
+        else m.onload = ok;
+    });
+    
+    // Logos con error (fallback a título)
+    $$('img.lg', r).forEach(m => {
+        m.onerror = () => {
+            const h = document.createElement('h2');
+            h.className = 'tt';
+            h.textContent = m.alt;
+            m.replaceWith(h);
+        };
+    });
+    
+    // Portadas con error (se elimina la tarjeta)
+    $$('.cd img', r).forEach(m => {
+        m.onerror = () => m.closest('.cd').remove();
+    });
+}
 function dom(it){return new Promise(res=>{if(isCol(it.fondo))return res(it.fondo);if(DC[it.id])return res(DC[it.id]);const f=()=>res(`hsl(0 0% ${14+hue(it.id)%10}%)`);const im=new Image();im.crossOrigin='anonymous';im.onerror=f;im.onload=()=>{try{const x=document.createElement('canvas').getContext('2d');x.canvas.width=x.canvas.height=24;x.drawImage(im,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){const m=Math.max(d[i],d[i+1],d[i+2]),k=m-Math.min(d[i],d[i+1],d[i+2]);if(m<40)continue;const w=1+k/20;r+=d[i]*w;g+=d[i+1]*w;b+=d[i+2]*w;n+=w}if(!n)return f();const c=`rgb(${r/n*.65|0},${g/n*.65|0},${b/n*.65|0})`;DC[it.id]=c;S('stv:dc',DC);res(c)}catch{f()}};im.src=it.portada})}
 const tint=(it,el)=>{el.style.setProperty('--c',`hsl(0 0% ${14+hue(it.id)%10}%)`);dom(it).then(c=>el.style.setProperty('--c',c))};
 const ready=(u,f)=>{const m=new Image();m.onload=m.onerror=f;m.src=u;if(m.complete)f()};
