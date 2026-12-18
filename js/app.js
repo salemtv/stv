@@ -179,7 +179,7 @@ function fix(r){
     $$('img', r).forEach(m => {
         const ok = () => m.classList.add('ok');
         if (m.complete && m.naturalWidth > 0) ok();
-        else m.onload = ok;
+        else { m.onload = ok; m.onerror = ok; }
     });
     
     // Logos con error (fallback a título)
