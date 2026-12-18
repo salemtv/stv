@@ -36,7 +36,8 @@
     top: calc(14px + env(safe-area-inset-top));
     left: calc(76px + env(safe-area-inset-left));
     z-index: 21;
-    max-width: 280px;
+    width: auto;
+    max-width: 500px;
     padding: 12px 16px;
     /* Efecto vidrio con degradado de izquierda a derecha */
     background: linear-gradient(90deg, #1c1c1cf5 0%, #1c1c1ce6 40%, #1c1c1c99 75%, #1c1c1c4d 100%);
@@ -66,7 +67,7 @@
 #bubble::before {
     content: "";
     position: absolute;
-    top: 50%;
+    top: 40%;
     left: -5px;
     width: 10px;
     height: 10px;
