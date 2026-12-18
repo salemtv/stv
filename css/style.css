@@ -289,7 +289,7 @@ a{color:inherit}
 @media(max-width:760px){.pp{inset:0;width:100%;height:100%;transform:none;border-radius:0;opacity:.5;aspect-ratio:auto}}
 .in{position:relative;z-index:2;max-width:560px}
 .tt{font-weight:800;font-size:clamp(30px,6vw,36px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
-.lg{display:block;max-height:110px;max-width:min(65%,400px);object-fit:contain;margin-bottom:10px}
+.lg{display:block;max-height:110px;max-width:min(60%,400px);object-fit:contain;margin-bottom:10px}/*YS 60% */
 .mt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 18px;font-size:13px;color:var(--mu)}
 
 .bd{background:var(--k);color:white;border:0;padding:0px 5px;border-radius:6px;font-size:12px;font-weight:600}
@@ -428,7 +428,7 @@ html:not(.fi) .ms{visibility:hidden}
 .tb:active,.er:active{transform:scale(.97)}
 .ol button.sel{color:var(--ac);background:#ffa21a1f}
 /* Horizontal / web: portadas de tamaño estándar (6, 7 u 8 por fila, como en las plataformas de streaming) */
-@media(orientation:landscape) and (min-width:640px){:root{--n:6;--cw:calc((100vw - var(--bw) - 2*var(--pad) - (var(--n) - 1)*10px)/var(--n));--cb:120px}#hero{min-height:0;height:min(68vh,680px)}}/*YS cb:130px - min 78vh*/
+@media(orientation:landscape) and (min-width:640px){:root{--n:6;--cw:calc((100vw - var(--bw) - 2*var(--pad) - (var(--n) - 1)*10px)/var(--n));--cb:120px}#hero{min-height:0;height:min(65vh,680px)}}/*YS cb:130px - min 78vh*/
 @media(orientation:landscape) and (min-width:1280px){:root{--n:7;--cb:165px}}
 @media(orientation:landscape) and (min-width:1700px){:root{--n:8;--cb:185px}}
 /* TV: el carrusel de destacados se mueve con flechas (sin deslizar con el dedo) */
