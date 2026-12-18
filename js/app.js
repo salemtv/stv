@@ -433,7 +433,7 @@ function open(id,from){
  if(NEW.includes(id)){NEW=NEW.filter(x=>x!==id);S('stv:new',NEW);$$(`[data-id="${CSS.escape(id)}"] .nv`).forEach(x=>x.remove())}
  {const r=OPT[id],n=BY[id].opciones.length;sel=n>1?(r>=0&&r<n?r:-1):0}cur=BY[id];const d=$('#det'),i=cur,sr=i.temporadas.length>0;
  clearTimeout(d._t);d.classList.remove('out');
- d.innerHTML=`<div class="bg"></div><button class="ib x" id="dx" aria-label="Cerrar"><span class="ms">close</span></button><div class="sh"><div class="bd2"><div class="dA">${titulo(i)}${i.original&&norm(i.original)!==norm(i.titulo)?`<p class="ot">${esc(i.original)}</p>`:''}${String(ENV.PREMIOS||'si').toLowerCase()!=='no'&&!empty(i.premios)?`<p class="aw"><span class="ms">emoji_events</span>${esc(i.premios)}</p>`:''}<p class="mt">${meta(i)}</p><div class="gn">${i.generos.map(g=>`<span>${esc(g)}</span>`).join('')}</div><div id="rt"></div>${i.descripcion?`<p class="ds">${esc(i.descripcion)}</p>`:''}</div><div class="dB"><div class="pr"><button id="go"></button><button id="chg" aria-label="Cambiar opción"><span class="ms">expand_more</span></button></div><div class="ol" id="ol">${i.opciones.map((o,k)=>`<button data-i="${k}"><span class="ms">play_circle</span>${esc(o.nombre||'Opción '+(k+1))}</button>`).join('')}</div>${sr?'<div class="ss" id="ss">'+i.temporadas.map((t,k)=>`<button class="tb" data-s="${k}">${esc(t.nombre||'Temporada '+(k+1))}</button>`).join('')+'</div><div class="eps" id="eps"></div>':''}<button class="fv" id="fv"></button><div class="crs">${[['Dirección',i.director],['Guion',i.escritores],['Reparto',i.actores]].filter(r=>!empty(r[1])).map(r=>`<p class="cr"><b>${r[0]}</b>${esc([].concat(r[1]).join(', '))}</p>`).join('')}</div></div></div></div>`;
+ d.innerHTML=`<div class="bg"></div><button class="ib x" id="dx" aria-label="Cerrar"><span class="ms">close</span></button><div class="sh"><div class="bd2"><div class="dA">${titulo(i)}${i.original&&norm(i.original)!==norm(i.titulo)?`<p class="ot">${esc(i.original)}</p>`:''}${String(ENV.PREMIOS||'si').toLowerCase()!=='no'&&!empty(i.premios)?`<p class="aw"><span class="ms">emoji_events</span>${esc(i.premios)}</p>`:''}<p class="mt">${meta(i)}</p><div class="gn">${i.generos.map(g=>`<span>${esc(g)}</span>`).join('')}</div><div id="rt"></div>${i.descripcion?`<p class="ds" id="ds-txt">${esc(i.descripcion)}<button class="ds-more" id="ds-more" hidden>Ver más</button></p>`:''}</div><div class="dB"><div class="pr"><button id="go"></button><button id="chg" aria-label="Cambiar opción"><span class="ms">expand_more</span></button></div><div class="ol" id="ol">${i.opciones.map((o,k)=>`<button data-i="${k}"><span class="ms">play_circle</span>${esc(o.nombre||'Opción '+(k+1))}</button>`).join('')}</div>${sr?'<div class="ss" id="ss">'+i.temporadas.map((t,k)=>`<button class="tb" data-s="${k}">${esc(t.nombre||'Temporada '+(k+1))}</button>`).join('')+'</div><div class="eps" id="eps"></div>':''}<button class="fv" id="fv"></button><div class="crs">${[['Dirección',i.director],['Guion',i.escritores],['Reparto',i.actores]].filter(r=>!empty(r[1])).map(r=>`<p class="cr"><b>${r[0]}</b>${esc([].concat(r[1]).join(', '))}</p>`).join('')}</div></div></div></div>`;
  const bg=d.querySelector('.bg');bg.style.setProperty('--bi',`url("${bgImg(i)}")`);tint(i,bg);prev(i,bg);fix(d);ready(bgImg(i),()=>bg.classList.add('rd'))
  window.stvScrollY = window.scrollY;$$('.sl').forEach(s=>s._v?.pause());d.hidden=false;d.scrollTop=0;document.body.style.overflow='hidden';hist('d');
  const opt=()=>{const o=i.opciones,m=o.length>1;$('#go').innerHTML=sel<0?'<span class="ms">format_list_bulleted</span><b>Elegir opción</b>':`<span class="ms ms-filled">play_arrow</span><b>Reproducir${m?' · '+esc(o[sel].nombre||'Opción '+(sel+1)):''}</b>`;$('#chg').hidden=!m||sel<0;$$('#ol button').forEach((b,k)=>b.classList.toggle('sel',k===sel));$('#ol').classList.remove('on');$('#chg').classList.remove('on')};
@@ -460,6 +460,45 @@ function open(id,from){
   lbl();eps();DREF=()=>{if($('#go')){lbl();eps()}}}else DREF=()=>{if($('#go'))opt()};
  $('#fv').onclick=()=>{FAV=FAV.includes(i.id)?FAV.filter(x=>x!==i.id):[...FAV,i.id];S('stv:fav',FAV);DIRTY=1;fv()};
  $('#dx').onclick=()=>history.back();d.onclick=e=>{if(e.target===d)history.back()};
+
+// ===== Botón "Ver más / Ver menos" de la descripción =====
+const dsTxt = $('#ds-txt');
+const dsMore = $('#ds-more');
+
+if (dsTxt && dsMore) {
+    const textoCompleto = dsTxt.textContent.replace(dsMore.textContent, '').trim();
+
+    const comprobarOverflow = () => {
+        // Restauramos el texto completo para medir
+        dsTxt.textContent = textoCompleto;
+        dsTxt.appendChild(dsMore);
+        dsMore.hidden = true;
+
+        // Medimos la altura total
+        const alturaTotal = dsTxt.scrollHeight;
+        const lineHeight = parseFloat(getComputedStyle(dsTxt).lineHeight) || 22;
+        const alturaTresLineas = lineHeight * 3 + 4;
+
+        // Si excede las 3 líneas, truncamos y mostramos el botón
+        if (alturaTotal > alturaTresLineas) {
+            dsTxt.classList.add('ds-truncated');
+            dsMore.hidden = false;
+        } else {
+            dsTxt.classList.remove('ds-truncated');
+        }
+    };
+
+    // Ejecutar después de que se pinte
+    setTimeout(comprobarOverflow, 150);
+
+    // Toggle al pulsar el botón
+    dsMore.onclick = (e) => {
+        e.stopPropagation();
+        const expandido = dsTxt.classList.toggle('ds-expanded');
+        dsMore.textContent = expandido ? 'Ver menos' : 'Ver más';
+    };
+}
+
  imdb(i).then(h=>{if(cur===i&&$('#rt'))$('#rt').innerHTML=h});fcs($('#go'));
 }
 // Puntaje real de IMDb vía OMDb (solo si hay OMDB_KEY y el título tiene "imdb"); nunca se inventa
