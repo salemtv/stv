@@ -127,13 +127,27 @@ async function tmdbFind(imdbId) {
     if (d.tv_results && d.tv_results[0]) return { kind: 'tv', id: d.tv_results[0].id };
     return null;
 }
-
+// Agrupa las clasificaciones de TMDB al esquema de la app: A, PG, +14, +18
+const agruparClasificacion = (c) => {
+    if (!c) return '';
+    const s = String(c).trim().toUpperCase();
+    // A (Apto para todo público / niños)
+    if (['G', 'TV-G', 'TV-Y', 'TV-Y7', 'U', 'ATP', 'T'].includes(s)) return 'A';
+    // PG (Guía de padres / niños acompañados)
+    if (['PG', 'TV-PG', 'GP', '10', '12'].includes(s)) return 'PG';
+    // +14 (Adolescentes)
+    if (['PG-13', 'TV-14', '13', '14', '15', '16'].includes(s)) return '+14';
+    // +18 (Adultos / restringido)
+    if (['R', 'NC-17', 'TV-MA', '18', 'X', 'XXX', 'M'].includes(s)) return '+18';
+    // Si no coincide con ninguno, lo dejamos tal cual
+    return c;
+};
 // Obtiene los datos completos de una película/serie
 async function tmdbDetail(imdbId) {
     const found = await tmdbFind(imdbId);
     if (!found) return null;
     
-    const d = await tmdbFetch(`/${found.kind}/${found.id}?append_to_response=credits,images&include_image_language=es,en,null`);
+    const d = await tmdbFetch(`/${found.kind}/${found.id}?append_to_response=credits,images,release_dates,content_ratings&include_image_language=es,en,null`);
     if (!d || !d.id) return null;
     
     // Elegir la mejor imagen (preferir español)
@@ -154,6 +168,19 @@ async function tmdbDetail(imdbId) {
     const poster = pick(im.posters, 'es') || d.poster_path;
     const backdrop = pick(im.backdrops, 'es') || d.backdrop_path;
     const logo = pick(im.logos, 'es');
+    
+    // Extraer la clasificación por edad
+let clasificacion = '';
+if (d.release_dates && d.release_dates.results) {
+    const pais = d.release_dates.results.find(r => r.iso_3166_1 === 'ES') || d.release_dates.results.find(r => r.iso_3166_1 === 'MX') || d.release_dates.results[0];
+    if (pais && pais.release_dates && pais.release_dates[0]) {
+        clasificacion = pais.release_dates[0].certification || '';
+    }
+}
+if (!clasificacion && d.content_ratings && d.content_ratings.results) {
+    const pais = d.content_ratings.results.find(r => r.iso_3166_1 === 'ES') || d.content_ratings.results.find(r => r.iso_3166_1 === 'MX') || d.content_ratings.results[0];
+    if (pais) clasificacion = pais.rating || '';
+}
     
     return {
         // Título en español (si está disponible)
@@ -178,7 +205,8 @@ async function tmdbDetail(imdbId) {
         // Puntuación de TMDB (no es IMDb, pero es válida)
         rating: d.vote_average ? { v: d.vote_average.toFixed(1), n: d.vote_count } : null,
         // Tipo
-        tipo: found.kind === 'tv' ? 'Serie' : 'Película'
+        tipo: found.kind === 'tv' ? 'Serie' : 'Película',
+        clasificacion: agruparClasificacion(clasificacion),
     };
 }
 
