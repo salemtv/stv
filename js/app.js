@@ -85,6 +85,14 @@ function gate(){return new Promise(ok=>{
 // Rellena: título en español, título original, sinopsis en español, géneros, año, duración, reparto y director.
 // TMDB no da la puntuación de IMDb, pero da su propio vote_average (que es válido para el proyecto).
 let MT = J('stv:meta', {});
+// Sube este número cada vez que quieras forzar la recarga de datos de la API en todos los dispositivos
+const META_V = 2;
+if (J('stv:metaV', 0) !== META_V) {
+    LS.removeItem('stv:meta');
+    LS.removeItem('stv:im');
+    LS.removeItem('stv:dc');
+    S('stv:metaV', META_V);
+}
 const empty = v => v == null || v === '' || (Array.isArray(v) && !v.length);
 const vig = c => c && Date.now() - c.t < 6048e5;
 
