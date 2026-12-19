@@ -1,3 +1,6 @@
+// IMDB ESTABLE ANTES DEL TMDB
+
+
 (()=>{
 if('scrollRestoration' in history) history.scrollRestoration = 'manual';
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],LS=localStorage;
@@ -33,6 +36,7 @@ const ticon=t=>{const n=norm(t);return TI[n]||TI[n.slice(0,-1)]||TI[n.slice(0,-2
 const tcol=t=>{const n=norm(t);return TC[n]||TC[n.slice(0,-1)]||TC[n.slice(0,-2)]||`hsl(${hue(n)} 70% 62%)`};
 const icol=it=>it.color||tcol(it.tipo);
 let ENV={},ITEMS=[],BY={},TIPO='',cur,sel,cid,LP,ht,tm,rs,HL,PT=0,pk=0,ev,bad=0,SY=0,DIRTY=0,TS=J('stv:ts',{}),REC=J('stv:rec',[]),NEW=J('stv:new',[]);
+let ESPECIALES = [];
 let DC=J('stv:dc',{}),FAV=J('stv:fav',[]),PR=J('stv:pr',{}),LAST=J('stv:last',{}),OPT=J('stv:opt',{}),DREF;
 
 // AQUÍ EDITA: títulos bonitos de las filas por género (clave = género normalizado: sin acentos, minúsculas)
@@ -128,6 +132,8 @@ async function boot(){
  // El catálogo guardado solo se usa si falla la descarga y pertenece al mismo link; nunca se mezcla con otro
  const U=ENV.DATA_URL||'data/catalogo.json',get=async()=>{const r=await fetch(U,{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
  let d,fresh=0;try{d=await get();fresh=1}catch{try{await new Promise(r=>setTimeout(r,700));d=await get();fresh=1}catch{const c=J('stv:cat',null);d=c&&c.u===U?c.d:[]}}
+// Leer categorías especiales del JSON
+ESPECIALES = Array.isArray(d) ? (d.especiales || []) : (d.especiales || []);
  bad=!fresh;if(fresh)S('stv:cat',{u:U,d});
  if(!fresh&&!await net())return off();
  // Regla: sin portada u opciones válidas el artículo no aparece; el id no se repite
@@ -156,6 +162,17 @@ enrichAll(RAW, false, () => {
 const g0=i=>i.generos[0]||i.tipo||'Otros';
 const nv=i=>NEW.includes(i.id)?'<span class="nv">Nuevo</span>':'';
 
+// Convierte el tipo a plural para mostrar en el título del catálogo
+const plural = (t) => {
+    if (!t) return '';
+    const s = String(t).trim();
+    // Si ya termina en 's' o 'es', no añadimos nada
+    if (/s$/i.test(s)) return s;
+    // Si termina en vocal, añadimos 's'
+    if (/[aeiou]$/i.test(s)) return s + 's';
+    // Si termina en consonante, añadimos 'es'
+    return s + 'es';
+};
 
 // Duración: si viene en minutos ("150 min" o "150") se pasa a "2h 30m"; cualquier otro texto se respeta
 const dur=s=>{const t=String(s??'').trim(),m=t.match(/^(\d+)\s*(?:min(?:utos)?|m)?$/i);if(!m)return t;const n=+m[1],h=Math.floor(n/60),r=n%60;return h?(r?`${h}h ${r}m`:`${h}h`):`${r}m`};
@@ -265,7 +282,7 @@ function render(){
  // Búsqueda: resultados aparte; la página de fondo no se toca ni se recarga
  if(q){res.innerHTML=L.length?`<div class="gr">${L.map(card).join('')}</div>`:'<p class="em">Sin resultados</p>';res.hidden=false;main.hidden=true;$$('.sl').forEach(s=>s._v?.pause());$$('.cd',res).forEach(c=>c.onclick=()=>open(c.dataset.id,c));fix(res);return}
  clearInterval(tm);res.hidden=true;res.innerHTML='';main.hidden=false;
- if(!L.length||TIPO){main.className='sr';main.innerHTML=L.length?`${!q?`<h3 class="gh">${fav?'Mi lista':'Catálogo: '+esc(L[0].tipo)}</h3>`:''}<div class="gr">${L.map(card).join('')}</div>`:`<p class="em">${fav&&!q?'Tu lista aún está vacía':ITEMS.length?'Sin resultados.':bad?'No se pudo cargar el catálogo':'Aún no hay contenido agregado en data'}</p>`}
+ if(!L.length||TIPO){main.className='sr';main.innerHTML=L.length?`${!q?`<h3 class="gh">${fav?'Mi lista':esc(plural(L[0].tipo))}</h3>`:''}<div class="gr">${L.map(card).join('')}</div>`:`<p class="em">${fav&&!q?'Tu lista aún está vacía':ITEMS.length?'Sin resultados.':bad?'No se pudo cargar el catálogo':'Aún no hay contenido agregado en data'}</p>`}
  else{
   main.className='';
   // Función exclusiva para el carrusel: une géneros con comas y "y"
@@ -280,7 +297,53 @@ function render(){
   h+=row('Continuar viendo',L.filter(i=>PR[i.id]).slice(0,LIM),null,'cont');h+=row('Vistos recientemente',REC.map(id=>BY[id]).filter(Boolean).slice(0,LIM),null,'rec');
   const G=new Map();L.forEach(i=>{const k=norm(g0(i));if(!G.has(k))G.set(k,[g0(i),[]]);G.get(k)[1].push(i)});
 
-  G.forEach(([t,l],k)=>h+=row(TIT[k]||t,l.slice(0,LIM),l.length>LIM?[t,l.length-LIM,k]:null));main.innerHTML=h;
+// ===== Categorías especiales =====
+// Ordenamos las especiales por posición
+  // ===== Construimos las filas de género =====
+  const filasGenero = [];
+  G.forEach(([t,l],k)=>{
+    filasGenero.push(row(TIT[k]||t,l.slice(0,LIM),l.length>LIM?[t,l.length-LIM,k]:null));
+  });
+
+  // ===== Categorías especiales =====
+  const buildEsp = (esp) => {
+    const Lst = L.filter(i => i.id && i.id.startsWith(esp.id + '-'));
+    if (!Lst.length) return '';
+    const fondoStyle = esp.fondo
+      ? ` style="--fondo:${isCol(esp.fondo) ? esp.fondo : `url('${esp.fondo}')`}"`
+      : '';
+    return `<section class="rw rw-esp"${fondoStyle}><h3>${esc(esp.titulo)}</h3><div class="ro">${Lst.map(card).join('')}</div></section>`;
+  };
+
+  const ESP_ORD = [...ESPECIALES].sort((a,b) => (a.posicion||0) - (b.posicion||0));
+
+  const filasFinal = [];
+
+  // 1. Especiales con posición 0
+  ESP_ORD.filter(e => (e.posicion||0) === 0).forEach(e => {
+    const html = buildEsp(e);
+    if (html) filasFinal.push(html);
+  });
+
+  // 2. Filas de género, insertando especiales en su posición
+  filasGenero.forEach((htmlGen, idx) => {
+    filasFinal.push(htmlGen);
+    ESP_ORD.filter(e => (e.posicion||0) === idx + 1).forEach(e => {
+      const html = buildEsp(e);
+      if (html) filasFinal.push(html);
+    });
+  });
+
+  // 3. Especiales con posición mayor que el número de filas de género
+  ESP_ORD.filter(e => (e.posicion||0) > filasGenero.length).forEach(e => {
+    const html = buildEsp(e);
+    if (html) filasFinal.push(html);
+  });
+
+  h += filasFinal.join('');
+  main.innerHTML=h;
+  
+  
   $$('.sl').forEach(s=>{const i=BY[s.dataset.id];tint(i,s);if(!(i.fondo&&!isCol(i.fondo)))s.style.setProperty('--bi','none');else s.style.setProperty('--bi',`url("${i.fondo}")`);ready(i.fondo&&!isCol(i.fondo)?i.fondo:i.portada,()=>s.classList.add('rd'));s.querySelector('.bt').onclick=()=>open(i.id,s);fix(s)});
   if(H.length){const t=$('#trk'),n=H.length,D=$$('#dots i');const act=k=>{D.forEach((d,j)=>d.classList.toggle('on',j===k));$$('.hn').forEach(b=>b.classList.toggle('off',b.classList.contains('nx')?k===n-1:k===0));$$('.sl').forEach((s,j)=>{const v=s._v;if(j===k){s.dataset.a=1;if(v)v._on?v.play().catch(()=>{}):v._go();else prev(BY[s.dataset.id],s)}else{s.dataset.a=0;v?.pause()}})};
   let ak=0;act(0);t.onscroll=()=>{const k=Math.round(t.scrollLeft/t.clientWidth);if(k!==ak){ak=k;act(k)}};
@@ -600,10 +663,21 @@ async function recargarSoloContenido() {
         });
 
         // 6. Volvemos a calcular el orden y los "Nuevos"
-        ITEMS.forEach((i, k) => i._k = k);
-        const ord = i => Date.parse(i.fecha) || TS[i.id] || 0;
-        const yr = i => parseInt(String(i.anio)) || 0;
-        ITEMS.sort((a, b) => yr(b) - yr(a) || ord(b) - ord(a) || b._k - a._k);
+        ITEMS.forEach((i,k)=>i._k=k);
+const ord=i=>Date.parse(i.fecha)||TS[i.id]||0;
+const yr=i=>parseInt(String(i.anio))||0;
+const esNuevo=i=>NEW.includes(i.id)?1:0;
+ITEMS.sort((a,b)=>{
+    // 1. Primero los que son "Nuevo" (1 antes que 0)
+    const nA=esNuevo(a), nB=esNuevo(b);
+    if(nA!==nB) return nB-nA;
+    // 2. Luego por año descendente
+    const yDiff=yr(b)-yr(a);
+    if(yDiff!==0) return yDiff;
+    // 3. Luego por fecha/índice
+    return ord(b)-ord(a)||b._k-a._k;
+});
+S('stv:ts',TS);
         
         // 7. Pedimos a la API los datos nuevos en segundo plano
         enrichAll(RAW, false, () => {
@@ -620,3 +694,4 @@ async function recargarSoloContenido() {
 
 boot();
 })();
+
