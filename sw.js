@@ -9,7 +9,9 @@ const SH = [
     'manifest.webmanifest',
     'icons/icon-192.png',
     'icons/icon-512.png',
-    'icons/logo.png'
+    'icons/logo.png',
+    'icons/qr.png',
+    'icons/mas.gif'
 ];
 
 // Instalación: cachear los archivos básicos
