@@ -296,54 +296,51 @@ function render(){
 
 // ===== Categorías especiales =====
 // Ordenamos las especiales por posición
-const ESP_ORDENADAS = [...ESPECIALES].sort((a,b)=>(a.posicion||0)-(b.posicion||0));
-// Generamos las filas de las especiales
-const filasEspeciales = ESP_ORDENADAS.map(esp => {
-    const L = L.filter(i => i.id && i.id.startsWith(esp.id + '-'));
-    if (!L.length) return '';
-    // Si tiene fondo, lo aplicamos a la fila
-    const fondo = esp.fondo ? ` style="--fondo:${isCol(esp.fondo) ? esp.fondo : `url('${esp.fondo}')`}"` : '';
-    return `<section class="rw rw-esp"${fondo}><h3>${esc(esp.titulo)}</h3><div class="ro">${L.map(card).join('')}</div></section>`;
-}).join('');
+  // ===== Construimos las filas de género =====
+  const filasGenero = [];
+  G.forEach(([t,l],k)=>{
+    filasGenero.push(row(TIT[k]||t,l.slice(0,LIM),l.length>LIM?[t,l.length-LIM,k]:null));
+  });
 
-// Ahora intercalamos las filas especiales en la posición indicada
-// Construimos el array de filas de género con su índice
-const filasGenero = [];
-let idxGen = 0;
-G.forEach(([t,l],k)=>{
-    filasGenero.push({tipo:'genero', html:row(TIT[k]||t,l.slice(0,LIM),l.length>LIM?[t,l.length-LIM,k]:null), pos:idxGen});
-    idxGen++;
-});
+  // ===== Categorías especiales =====
+  const buildEsp = (esp) => {
+    const Lst = L.filter(i => i.id && i.id.startsWith(esp.id + '-'));
+    if (!Lst.length) return '';
+    const fondoStyle = esp.fondo
+      ? ` style="--fondo:${isCol(esp.fondo) ? esp.fondo : `url('${esp.fondo}')`}"`
+      : '';
+    return `<section class="rw rw-esp"${fondoStyle}><h3>${esc(esp.titulo)}</h3><div class="ro">${Lst.map(card).join('')}</div></section>`;
+  };
 
-// Insertamos las especiales en la posición indicada
-const todasLasFilas = [];
-// Posición 0: especiales antes de las filas de género
-ESP_ORDENADAS.forEach((esp, k) => {
-    const pos = esp.posicion || 0;
-    const L = L.filter(i => i.id && i.id.startsWith(esp.id + '-'));
-    if (!L.length) return;
-    const fondo = esp.fondo ? ` style="--fondo:${isCol(esp.fondo) ? esp.fondo : `url('${esp.fondo}')`}"` : '';
-    const fila = `<section class="rw rw-esp"${fondo}><h3>${esc(esp.titulo)}</h3><div class="ro">${L.map(card).join('')}</div></section>`;
-    todasLasFilas.push({html: fila, pos: pos});
-});
+  const ESP_ORD = [...ESPECIALES].sort((a,b) => (a.posicion||0) - (b.posicion||0));
 
-// Construimos el HTML final intercalando las filas especiales en su posición
-// Si posicion=1, se inserta después de la primera fila de género (índice 1 en el array de filas de género)
-const filasFinal = [];
-// Primero, las especiales con posicion=0
-todasLasFilas.filter(f => f.pos === 0).forEach(f => filasFinal.push(f.html));
-// Luego, las filas de género, insertando las especiales en su posición
-filasGenero.forEach((fg, i) => {
-    filasFinal.push(fg.html);
-    // Después de esta fila, insertamos las especiales con posicion = i + 1
-    todasLasFilas.filter(f => f.pos === i + 1).forEach(f => filasFinal.push(f.html));
-});
-// Finalmente, las especiales con posicion mayor que el número de filas de género
-todasLasFilas.filter(f => f.pos > filasGenero.length).forEach(f => filasFinal.push(f.html));
+  const filasFinal = [];
 
-h += filasFinal.join('');
+  // 1. Especiales con posición 0
+  ESP_ORD.filter(e => (e.posicion||0) === 0).forEach(e => {
+    const html = buildEsp(e);
+    if (html) filasFinal.push(html);
+  });
 
-  G.forEach(([t,l],k)=>h+=row(TIT[k]||t,l.slice(0,LIM),l.length>LIM?[t,l.length-LIM,k]:null));main.innerHTML=h;
+  // 2. Filas de género, insertando especiales en su posición
+  filasGenero.forEach((htmlGen, idx) => {
+    filasFinal.push(htmlGen);
+    ESP_ORD.filter(e => (e.posicion||0) === idx + 1).forEach(e => {
+      const html = buildEsp(e);
+      if (html) filasFinal.push(html);
+    });
+  });
+
+  // 3. Especiales con posición mayor que el número de filas de género
+  ESP_ORD.filter(e => (e.posicion||0) > filasGenero.length).forEach(e => {
+    const html = buildEsp(e);
+    if (html) filasFinal.push(html);
+  });
+
+  h += filasFinal.join('');
+  main.innerHTML=h;
+  
+  
   $$('.sl').forEach(s=>{const i=BY[s.dataset.id];tint(i,s);if(!(i.fondo&&!isCol(i.fondo)))s.style.setProperty('--bi','none');else s.style.setProperty('--bi',`url("${i.fondo}")`);ready(i.fondo&&!isCol(i.fondo)?i.fondo:i.portada,()=>s.classList.add('rd'));s.querySelector('.bt').onclick=()=>open(i.id,s);fix(s)});
   if(H.length){const t=$('#trk'),n=H.length,D=$$('#dots i');const act=k=>{D.forEach((d,j)=>d.classList.toggle('on',j===k));$$('.hn').forEach(b=>b.classList.toggle('off',b.classList.contains('nx')?k===n-1:k===0));$$('.sl').forEach((s,j)=>{const v=s._v;if(j===k){s.dataset.a=1;if(v)v._on?v.play().catch(()=>{}):v._go();else prev(BY[s.dataset.id],s)}else{s.dataset.a=0;v?.pause()}})};
   let ak=0;act(0);t.onscroll=()=>{const k=Math.round(t.scrollLeft/t.clientWidth);if(k!==ak){ak=k;act(k)}};
