@@ -1,3 +1,36 @@
+/* ===== Filas de categorías especiales ===== */
+.rw-esp {
+    position: relative;
+}
+
+/* Si la fila tiene fondo, lo aplicamos con un degradado oscuro para que las portadas se vean */
+.rw-esp[style*="--fondo"] {
+    background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%), var(--fondo);
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    border-radius: 12px;
+    padding: 16px 0;
+    margin: 26px 0;
+}
+
+.rw-esp[style*="--fondo"] h3 {
+    padding-left: var(--lp);
+    color: #fff;
+    text-shadow: 0 1px 4px #000;
+}
+
+.rw-esp[style*="--fondo"] .ro {
+    padding-left: var(--lp);
+    padding-right: var(--pad);
+}
+
+
+
+
+
+
+
 /* ===== ESTILOS PARA EL QR ===== */
 .dn .qr {
     display: grid;
