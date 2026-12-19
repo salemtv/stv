@@ -33,6 +33,7 @@ const ticon=t=>{const n=norm(t);return TI[n]||TI[n.slice(0,-1)]||TI[n.slice(0,-2
 const tcol=t=>{const n=norm(t);return TC[n]||TC[n.slice(0,-1)]||TC[n.slice(0,-2)]||`hsl(${hue(n)} 70% 62%)`};
 const icol=it=>it.color||tcol(it.tipo);
 let ENV={},ITEMS=[],BY={},TIPO='',cur,sel,cid,LP,ht,tm,rs,HL,PT=0,pk=0,ev,bad=0,SY=0,DIRTY=0,TS=J('stv:ts',{}),REC=J('stv:rec',[]),NEW=J('stv:new',[]);
+let ESPECIALES = [];
 let DC=J('stv:dc',{}),FAV=J('stv:fav',[]),PR=J('stv:pr',{}),LAST=J('stv:last',{}),OPT=J('stv:opt',{}),DREF;
 
 // AQUÍ EDITA: títulos bonitos de las filas por género (clave = género normalizado: sin acentos, minúsculas)
@@ -128,6 +129,8 @@ async function boot(){
  // El catálogo guardado solo se usa si falla la descarga y pertenece al mismo link; nunca se mezcla con otro
  const U=ENV.DATA_URL||'data/catalogo.json',get=async()=>{const r=await fetch(U,{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
  let d,fresh=0;try{d=await get();fresh=1}catch{try{await new Promise(r=>setTimeout(r,700));d=await get();fresh=1}catch{const c=J('stv:cat',null);d=c&&c.u===U?c.d:[]}}
+// Leer categorías especiales del JSON
+ESPECIALES = Array.isArray(d) ? (d.especiales || []) : (d.especiales || []);
  bad=!fresh;if(fresh)S('stv:cat',{u:U,d});
  if(!fresh&&!await net())return off();
  // Regla: sin portada u opciones válidas el artículo no aparece; el id no se repite
@@ -290,6 +293,55 @@ function render(){
   let h=!H.length?'':`<div id="hero"><div id="trk">${H.map(i=>`<div class="sl" data-id="${esc(i.id)}">${i.fondo&&!isCol(i.fondo)?'':`<img class="pp" src="${esc(i.portada)}" alt="">`}<div class="in">${titulo(i)}<p class="mt">${meta(i)}<span class="hero-gen">${esc(unirGenerosHero(i.generos))}</span></p>${i.descripcion ? `<p class="hero-ds">${esc(i.descripcion)}</p>` : ''}<button class="bt" tabindex="0"><span class="ms">info</span>Ver detalles</button></div></div>`).join('')}</div>${H.length>1?'<button class="ib hn pv" aria-label="Anterior"><span class="ms">chevron_left</span></button><button class="ib hn nx" aria-label="Siguiente"><span class="ms">chevron_right</span></button>':''}<div id="dots">${H.map(()=>'<i></i>').join('')}</div></div>`;
   h+=row('Continuar viendo',L.filter(i=>PR[i.id]).slice(0,LIM),null,'cont');h+=row('Vistos recientemente',REC.map(id=>BY[id]).filter(Boolean).slice(0,LIM),null,'rec');
   const G=new Map();L.forEach(i=>{const k=norm(g0(i));if(!G.has(k))G.set(k,[g0(i),[]]);G.get(k)[1].push(i)});
+
+// ===== Categorías especiales =====
+// Ordenamos las especiales por posición
+const ESP_ORDENADAS = [...ESPECIALES].sort((a,b)=>(a.posicion||0)-(b.posicion||0));
+// Generamos las filas de las especiales
+const filasEspeciales = ESP_ORDENADAS.map(esp => {
+    const L = L.filter(i => i.id && i.id.startsWith(esp.id + '-'));
+    if (!L.length) return '';
+    // Si tiene fondo, lo aplicamos a la fila
+    const fondo = esp.fondo ? ` style="--fondo:${isCol(esp.fondo) ? esp.fondo : `url('${esp.fondo}')`}"` : '';
+    return `<section class="rw rw-esp"${fondo}><h3>${esc(esp.titulo)}</h3><div class="ro">${L.map(card).join('')}</div></section>`;
+}).join('');
+
+// Ahora intercalamos las filas especiales en la posición indicada
+// Construimos el array de filas de género con su índice
+const filasGenero = [];
+let idxGen = 0;
+G.forEach(([t,l],k)=>{
+    filasGenero.push({tipo:'genero', html:row(TIT[k]||t,l.slice(0,LIM),l.length>LIM?[t,l.length-LIM,k]:null), pos:idxGen});
+    idxGen++;
+});
+
+// Insertamos las especiales en la posición indicada
+const todasLasFilas = [];
+// Posición 0: especiales antes de las filas de género
+ESP_ORDENADAS.forEach((esp, k) => {
+    const pos = esp.posicion || 0;
+    const L = L.filter(i => i.id && i.id.startsWith(esp.id + '-'));
+    if (!L.length) return;
+    const fondo = esp.fondo ? ` style="--fondo:${isCol(esp.fondo) ? esp.fondo : `url('${esp.fondo}')`}"` : '';
+    const fila = `<section class="rw rw-esp"${fondo}><h3>${esc(esp.titulo)}</h3><div class="ro">${L.map(card).join('')}</div></section>`;
+    todasLasFilas.push({html: fila, pos: pos});
+});
+
+// Construimos el HTML final intercalando las filas especiales en su posición
+// Si posicion=1, se inserta después de la primera fila de género (índice 1 en el array de filas de género)
+const filasFinal = [];
+// Primero, las especiales con posicion=0
+todasLasFilas.filter(f => f.pos === 0).forEach(f => filasFinal.push(f.html));
+// Luego, las filas de género, insertando las especiales en su posición
+filasGenero.forEach((fg, i) => {
+    filasFinal.push(fg.html);
+    // Después de esta fila, insertamos las especiales con posicion = i + 1
+    todasLasFilas.filter(f => f.pos === i + 1).forEach(f => filasFinal.push(f.html));
+});
+// Finalmente, las especiales con posicion mayor que el número de filas de género
+todasLasFilas.filter(f => f.pos > filasGenero.length).forEach(f => filasFinal.push(f.html));
+
+h += filasFinal.join('');
 
   G.forEach(([t,l],k)=>h+=row(TIT[k]||t,l.slice(0,LIM),l.length>LIM?[t,l.length-LIM,k]:null));main.innerHTML=h;
   $$('.sl').forEach(s=>{const i=BY[s.dataset.id];tint(i,s);if(!(i.fondo&&!isCol(i.fondo)))s.style.setProperty('--bi','none');else s.style.setProperty('--bi',`url("${i.fondo}")`);ready(i.fondo&&!isCol(i.fondo)?i.fondo:i.portada,()=>s.classList.add('rd'));s.querySelector('.bt').onclick=()=>open(i.id,s);fix(s)});
@@ -611,10 +663,21 @@ async function recargarSoloContenido() {
         });
 
         // 6. Volvemos a calcular el orden y los "Nuevos"
-        ITEMS.forEach((i, k) => i._k = k);
-        const ord = i => Date.parse(i.fecha) || TS[i.id] || 0;
-        const yr = i => parseInt(String(i.anio)) || 0;
-        ITEMS.sort((a, b) => yr(b) - yr(a) || ord(b) - ord(a) || b._k - a._k);
+        ITEMS.forEach((i,k)=>i._k=k);
+const ord=i=>Date.parse(i.fecha)||TS[i.id]||0;
+const yr=i=>parseInt(String(i.anio))||0;
+const esNuevo=i=>NEW.includes(i.id)?1:0;
+ITEMS.sort((a,b)=>{
+    // 1. Primero los que son "Nuevo" (1 antes que 0)
+    const nA=esNuevo(a), nB=esNuevo(b);
+    if(nA!==nB) return nB-nA;
+    // 2. Luego por año descendente
+    const yDiff=yr(b)-yr(a);
+    if(yDiff!==0) return yDiff;
+    // 3. Luego por fecha/índice
+    return ord(b)-ord(a)||b._k-a._k;
+});
+S('stv:ts',TS);
         
         // 7. Pedimos a la API los datos nuevos en segundo plano
         enrichAll(RAW, false, () => {
