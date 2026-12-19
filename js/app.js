@@ -81,39 +81,143 @@ function gate(){return new Promise(ok=>{
   if(i.value.trim()===ENV.CODIGO){LS.setItem('stv:ok',tok());i.blur();g.classList.add('out');document.body.style.overflow='';scrollTo(0,0);setTimeout(()=>{g.hidden=true},400);ok()}
   else{i.value='';m.textContent='Código incorrecto';m.className='err';f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');fc()}}
 })}
-// ===== Datos automáticos con tu API (OMDb) por el código "imdb": solo rellena lo que falte; lo escrito a mano en el JSON siempre gana =====
-// Rellena: título original, año, duración, clasificación, géneros (traducidos), director y actores, y el puntaje de IMDb. OMDb solo entrega textos en inglés (la sinopsis no se traduce).
-let MT=J('stv:meta',{});
-const empty=v=>v==null||v===''||(Array.isArray(v)&&!v.length),vig=c=>c&&Date.now()-c.t<6048e5;
-// AQUÍ EDITA: traducción de los géneros de OMDb
-const GEN={action:'Acción',adventure:'Aventura',animation:'Animación',biography:'Biografía',comedy:'Comedia',crime:'Crimen',documentary:'Documental',drama:'Drama',family:'Familiar',fantasy:'Fantasía','film-noir':'Cine negro','film noir':'Cine negro',history:'Historia',horror:'Terror',music:'Música',musical:'Musical',mystery:'Misterio',news:'Noticias','reality-tv':'Reality','reality tv':'Reality',romance:'Romance','sci-fi':'Ciencia ficción','science fiction':'Ciencia ficción',short:'Cortometraje',sport:'Deporte','talk-show':'Talk show','talk show':'Talk show',thriller:'Suspenso',war:'Bélica',western:'Western','game-show':'Concurso','adult':'Adultos'};
+// ===== Datos automáticos con TMDB por el código "imdb": solo rellena lo que falte; lo escrito a mano en el JSON siempre gana =====
+// Rellena: título en español, título original, sinopsis en español, géneros, año, duración, reparto y director.
+// TMDB no da la puntuación de IMDb, pero da su propio vote_average (que es válido para el proyecto).
+let MT = J('stv:meta', {});
+const empty = v => v == null || v === '' || (Array.isArray(v) && !v.length);
+const vig = c => c && Date.now() - c.t < 6048e5;
 
+// Clave de TMDB (soporta API Key v3 o Token v4)
+const tmdbKey = () => String(ENV.TMDB_KEY || '').trim();
+const tmdbToken = () => String(ENV.TMDB_TOKEN || '').trim();
 
-// Clasificaciones de OMDb agrupadas al esquema de la app (la clasificación escrita a mano en el JSON siempre gana)
-const CLAS={ 'g':'A','tv-y':'A','tv-y7':'A','tv-g':'A', 'pg':'PG','tv-pg':'PG', 'pg-13':'+14','tv-14':'+14', 'r':'+18','nc-17':'+18','tv-ma':'+18','x':'+18' };
-
-// Diccionario inverso: español → inglés (para buscar en ambos idiomas)
-const GEN_EN={};
-for(const [en,es] of Object.entries(GEN)){if(!GEN_EN[es])GEN_EN[es]=[];GEN_EN[es].push(en)}
-// Premios: OMDb los entrega en inglés ("Won 3 Oscars. 150 wins & 200 nominations total"); aquí se pasan a español
-const AW=[['Oscar','premio Óscar','premios Óscar'],['Primetime Emmy','premio Primetime Emmy','premios Primetime Emmy'],['Golden Globe','Globo de Oro','Globos de Oro'],['BAFTA Award','premio BAFTA','premios BAFTA'],['Emmy','premio Emmy','premios Emmy']];
-const premios=s=>{AW.forEach(([e,a,b])=>{s=s.replace(new RegExp('(\\d+) '+e+'s?','g'),(m,n)=>n+' '+(n==1?a:b))});return s.replace(/Nominated for/g,'Nominada a').replace(/Won/g,'Ganó').replace(/Another/g,'Otros').replace(/\bwins\b/g,'premios').replace(/\bwin\b/g,'premio').replace(/\bnominations\b/g,'nominaciones').replace(/\bnomination\b/g,'nominación').replace(/\btotal\b/g,'en total').replace(/ & /g,' y ')};
-async function omdb(id){const r=await(await fetch(`https://www.omdbapi.com/?i=${encodeURIComponent(id)}&apikey=${encodeURIComponent(ENV.OMDB_KEY)}`)).json();if(r.Response==='False')return;
- const v=x=>x&&x!=='N/A'?x:'',l=x=>v(x)?x.split(/\s*,\s*/).filter(Boolean):[];
- return{original:v(r.Title),descripcion:v(r.Plot),escritores:l(v(r.Writer).replace(/\s*\([^)]*\)/g,'')),premios:String(ENV.PREMIOS||'si').toLowerCase()==='no'?'':premios(v(r.Awards)),anio:v(r.Year).slice(0,4),duracion:v(r.Runtime),clasificacion:v(r.Rated),generos:l(r.Genre).map(g=>GEN[g.trim().toLowerCase()]||g.trim()).filter(Boolean),director:l(r.Director),actores:l(r.Actors),rating:v(r.imdbRating)?{v:r.imdbRating,n:v(r.imdbVotes)}:null,tipo:r.Type==='series'?'Serie':r.Type==='movie'?'Película':''}}
-const apply=(i,d)=>{for(const k in d)if(!empty(d[k])&&(k==='rating'||empty(i[k])))i[k]=d[k];if(String(ENV.PREMIOS||'si').toLowerCase()==='no')delete i.premios;if(i.clasificacion&&CLAS[String(i.clasificacion).toLowerCase()])i.clasificacion=CLAS[String(i.clasificacion).toLowerCase()];if(empty(i.titulo)&&d.original)i.titulo=d.original};
-// Se aplica lo guardado en el dispositivo (7 días) y se descarga lo que falta, 6 a la vez y con tope de tiempo
-async function enrichAll(L,onlySaved,done){
- const W=L.filter(i=>i&&i.id&&i.imdb);
- W.forEach(i=>{const c=MT[i.imdb];if(vig(c))apply(i,c.d)});
- if(onlySaved)return; // modo instantáneo: solo lo guardado, sin red
- if(!ENV.OMDB_KEY)return done&&done();
- const q=W.filter(i=>!vig(MT[i.imdb])),t0=Date.now(),pool=async()=>{while(q.length&&Date.now()-t0<12000){const i=q.shift();try{const d=await omdb(i.imdb);if(d){MT[i.imdb]={t:Date.now(),d};apply(i,d)}else if(MT[i.imdb])apply(i,MT[i.imdb].d)}catch{if(MT[i.imdb])apply(i,MT[i.imdb].d)}}};
- await Promise.all([pool(),pool(),pool(),pool(),pool(),pool()]);
- for(const k in MT)if(!W.some(i=>i.imdb===k))delete MT[k];
- S('stv:meta',MT);
- done&&done();
+// Llamada base a TMDB (usa Token si está, sino API Key)
+async function tmdbFetch(path) {
+    const token = tmdbToken();
+    const key = tmdbKey();
+    if (!token && !key) return null;
+    
+    const url = `https://api.themoviedb.org/3${path}${path.includes('?') ? '&' : '?'}language=es-MX`;
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    const finalUrl = key && !token ? `${url}&api_key=${encodeURIComponent(key)}` : url;
+    
+    try {
+        const r = await fetch(finalUrl, { headers });
+        if (!r.ok) return null;
+        return await r.json();
+    } catch {
+        return null;
+    }
 }
+
+// Busca una película/serie por su ID de IMDb
+async function tmdbFind(imdbId) {
+    const d = await tmdbFetch(`/find/${encodeURIComponent(imdbId)}?external_source=imdb_id`);
+    if (!d) return null;
+    if (d.movie_results && d.movie_results[0]) return { kind: 'movie', id: d.movie_results[0].id };
+    if (d.tv_results && d.tv_results[0]) return { kind: 'tv', id: d.tv_results[0].id };
+    return null;
+}
+
+// Obtiene los datos completos de una película/serie
+async function tmdbDetail(imdbId) {
+    const found = await tmdbFind(imdbId);
+    if (!found) return null;
+    
+    const d = await tmdbFetch(`/${found.kind}/${found.id}?append_to_response=credits,images&include_image_language=es,en,null`);
+    if (!d || !d.id) return null;
+    
+    // Elegir la mejor imagen (preferir español)
+    const pick = (arr, pref) => {
+        if (!arr || !arr.length) return '';
+        const a = arr.find(x => x.iso_639_1 === pref) || arr.find(x => x.iso_639_1 === 'en') || arr[0];
+        return a ? a.file_path : '';
+    };
+    
+    const im = d.images || {};
+    const crew = (d.credits && d.credits.crew) || [];
+    const cast = (d.credits && d.credits.cast) || [];
+    
+    const TMI = 'https://image.tmdb.org/t/p/';
+    const SIZE = ENV.TMDB_IMG || 'w500';
+    const ORIG = 'original';
+    
+    const poster = pick(im.posters, 'es') || d.poster_path;
+    const backdrop = pick(im.backdrops, 'es') || d.backdrop_path;
+    const logo = pick(im.logos, 'es');
+    
+    return {
+        // Título en español (si está disponible)
+        titulo: d.title || d.name || '',
+        // Título original
+        original: d.original_title || d.original_name || '',
+        // Sinopsis en español
+        descripcion: d.overview || '',
+        // Géneros en español
+        generos: (d.genres || []).map(g => g.name),
+        // Año
+        anio: String(d.release_date || d.first_air_date || '').slice(0, 4),
+        // Duración
+        duracion: d.runtime ? (d.runtime + ' min') : (d.episode_run_time && d.episode_run_time[0] ? (d.episode_run_time[0] + ' min') : ''),
+        // Reparto y director
+        actores: cast.slice(0, 10).map(c => c.name),
+        director: crew.filter(c => c.job === 'Director').map(c => c.name).slice(0, 3),
+        // Imágenes
+        portada: poster ? TMI + SIZE + poster : '',
+        fondo: backdrop ? TMI + ORIG + backdrop : '',
+        logo: logo ? TMI + ORIG + logo : '',
+        // Puntuación de TMDB (no es IMDb, pero es válida)
+        rating: d.vote_average ? { v: d.vote_average.toFixed(1), n: d.vote_count } : null,
+        // Tipo
+        tipo: found.kind === 'tv' ? 'Serie' : 'Película'
+    };
+}
+
+// Aplica los datos al artículo (solo si el campo está vacío)
+const apply = (i, d) => {
+    if (!d) return;
+    for (const k in d) {
+        if (!empty(d[k]) && (k === 'rating' || empty(i[k]))) {
+            i[k] = d[k];
+        }
+    }
+};
+
+// Se aplica lo guardado en el dispositivo (7 días) y se descarga lo que falta, 6 a la vez y con tope de tiempo
+async function enrichAll(L, onlySaved, done) {
+    const W = L.filter(i => i && i.id && i.imdb);
+    W.forEach(i => {
+        const c = MT[i.imdb];
+        if (vig(c)) apply(i, c.d);
+    });
+    if (onlySaved) return;
+    if (!tmdbKey() && !tmdbToken()) return done && done();
+    
+    const q = W.filter(i => !vig(MT[i.imdb]));
+    const t0 = Date.now();
+    const pool = async () => {
+        while (q.length && Date.now() - t0 < 12000) {
+            const i = q.shift();
+            try {
+                const d = await tmdbDetail(i.imdb);
+                if (d) {
+                    MT[i.imdb] = { t: Date.now(), d };
+                    apply(i, d);
+                } else if (MT[i.imdb]) {
+                    apply(i, MT[i.imdb].d);
+                }
+            } catch {
+                if (MT[i.imdb]) apply(i, MT[i.imdb].d);
+            }
+        }
+    };
+    await Promise.all([pool(), pool(), pool(), pool(), pool(), pool()]);
+    for (const k in MT) if (!W.some(i => i.imdb === k)) delete MT[k];
+    S('stv:meta', MT);
+    done && done();
+}
+
 // Esqueleto mientras llega el catálogo (después, cada portada tiene su propio esqueleto hasta cargar)
 const SK='<div id="hero" class="sk"></div>'+[0,1].map(()=>'<section class="rw"><div class="sk" style="height:18px;width:140px;margin:0 0 12px var(--lp);border-radius:6px"></div><div class="ro">'+'<div class="cd"><div class="mc sk"></div></div>'.repeat(8)+'</div></section>').join('');
 // Conexión real: se comprueba pidiendo un archivo propio sin caché (nunca solo navigator.onLine)
@@ -135,7 +239,7 @@ ESPECIALES = Array.isArray(d) ? (d.especiales || []) : (d.especiales || []);
  if(!fresh&&!await net())return off();
  // Regla: sin portada u opciones válidas el artículo no aparece; el id no se repite
  const RAW=Array.isArray(d)?d:d.items||[];
-enrichAll(RAW,true); // aplica solo lo guardado (instantáneo) y lanza OMDb en segundo plano
+enrichAll(RAW,true); // aplica solo lo guardado (instantáneo) y lanza TMDB en segundo plano
  ITEMS=RAW.filter(i=>{if(!i||!i.id||!i.titulo||!i.portada||BY[i.id])return false;i.opciones=(i.opciones||[]).filter(o=>o&&o.url);i.generos=[].concat(i.generos||[]).filter(Boolean);// Series: "temporadas":[{nombre,episodios:[{titulo,duracion,opciones:[{nombre,url}]}]}] (o "episodios" directo = una sola temporada)
  const T=i.temporadas||(i.episodios?[{nombre:'Episodios',episodios:i.episodios}]:[]);i.temporadas=[].concat(T).map(t=>({nombre:t&&t.nombre,episodios:[].concat(t&&t.episodios||[]).map(x=>x&&{...x,opciones:[].concat(x.opciones||[]).filter(o=>o&&o.url)}).filter(x=>x&&x.opciones.length)})).filter(t=>t.episodios.length);if(!i.opciones.length&&!i.temporadas.length)return false;BY[i.id]=i;return true});
  // "Nuevo": la primera visita no marca nada; después, lo agregado al catálogo queda nuevo hasta que se abre
@@ -148,7 +252,7 @@ enrichAll(RAW,true); // aplica solo lo guardado (instantáneo) y lanza OMDb en s
 // Mostramos el esqueleto de carga
 $('#main').innerHTML=SK; 
 
-// Esperamos a que OMDb termine de traer los datos
+// Esperamos a que TMDB termine de traer los datos
 enrichAll(RAW, false, () => {
     // Cuando termine, dibujamos las pestañas y el Home
     chips();
@@ -163,11 +267,8 @@ const nv=i=>NEW.includes(i.id)?'<span class="nv">Nuevo</span>':'';
 const plural = (t) => {
     if (!t) return '';
     const s = String(t).trim();
-    // Si ya termina en 's' o 'es', no añadimos nada
     if (/s$/i.test(s)) return s;
-    // Si termina en vocal, añadimos 's'
     if (/[aeiou]$/i.test(s)) return s + 's';
-    // Si termina en consonante, añadimos 'es'
     return s + 'es';
 };
 
@@ -198,8 +299,8 @@ function chips(){const T=[...new Map(ITEMS.map(i=>[norm(i.tipo),i.tipo])).entrie
  const B=[['','Todo','home'],...T.map(([k,v])=>[k,v,ticon(v)]),['__fav','Mi lista','bookmark']];
  $('#chips').innerHTML=ITEMS.length?B.map(([k,v,ic])=>`<button class="ib chip${k===TIPO?' on':''}" data-t="${esc(k)}" title="${esc(v)}" aria-label="${esc(v)}"><span class="ms">${ic}</span></button>`).join(''):'';
  $$('.chip').forEach(c=>c.onclick=()=>{TIPO=c.dataset.t;closeS();chips();render();scrollTo(0,0);fcs($('.chip.on'))})}
-// Búsqueda: el texto de cada artículo (título, original, tipo, año, géneros en español e inglés, director, actores y guion) se normaliza una sola vez
-const sx=i=>i._s||(i._s=norm([i.titulo,i.original,i.tipo,i.anio,...i.generos,...[].concat(i.director||[]),...[].concat(i.actores||[]),...[].concat(i.escritores||[]),...i.generos.flatMap(g=>GEN_EN[g]||[])].filter(Boolean).join(' ')));
+// Búsqueda: el texto de cada artículo (título, original, tipo, año, géneros en español, director, actores y guion) se normaliza una sola vez
+const sx=i=>i._s||(i._s=norm([i.titulo,i.original,i.tipo,i.anio,...i.generos,...[].concat(i.director||[]),...[].concat(i.actores||[]),...[].concat(i.escritores||[])].filter(Boolean).join(' ')));
 // Enlaza las portadas y las filas (se usa al dibujar la página y al actualizar solo algunas filas)
 function bind(r){
     $$('.cd',r).forEach(c=>c.onclick=()=>c.dataset.g?all(c.dataset.g):open(c.dataset.id,c));
@@ -217,26 +318,22 @@ function bind(r){
         
         if(btnPrev && btnNext) {
             const cards = () => [...ro.querySelectorAll('.cd')];
-            let currentIdx = 0; // <--- ÍNDICE REAL, no busca clases perdidas
+            let currentIdx = 0;
 
-            // Función para actualizar el botón y el efecto visual
             const updateUI = () => {
                 const list = cards();
-                list.forEach(c => c.classList.remove('hover-fake')); // Limpiamos todo
+                list.forEach(c => c.classList.remove('hover-fake'));
                 
                 if (list[currentIdx]) {
-                    list[currentIdx].classList.add('hover-fake'); // Marcamos el actual
-                    // Movemos el carrusel para que el actual quede al centro
+                    list[currentIdx].classList.add('hover-fake');
                     const offset = list[currentIdx].offsetLeft - (ro.clientWidth / 2) + (list[currentIdx].offsetWidth / 2);
                     ro.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
                 }
                 
-                // Bloqueamos los botones si estamos en los extremos
                 btnPrev.disabled = currentIdx === 0;
                 btnNext.disabled = currentIdx === list.length - 1;
             };
 
-            // Acciones de los botones
             btnPrev.onclick = (e) => { 
                 e.stopPropagation(); 
                 if (currentIdx > 0) { currentIdx--; updateUI(); } 
@@ -246,15 +343,12 @@ function bind(r){
                 if (currentIdx < cards().length - 1) { currentIdx++; updateUI(); } 
             };
             
-            // Inicializamos
             updateUI();
 
-            // Si el usuario hace scroll a mano, desactivamos el "hover-fake" para que no se quede trabado
             ro.addEventListener('wheel', () => {
                 cards().forEach(c => c.classList.remove('hover-fake'));
             }, { passive: true });
 
-            // Quitar el efecto si el mouse sale de la fila
             ro.addEventListener('mouseleave', () => {
                 cards().forEach(c => c.classList.remove('hover-fake'));
             });
@@ -352,7 +446,7 @@ function render(){
 }
 
 function refreshMeta(){
- // Detalle abierto: actualiza solo los textos que dependen de OMDb
+ // Detalle abierto: actualiza solo los textos que dependen de TMDB
  if(cur&&!$('#det').hidden){
   const i=cur;
   const ot=$('#det .ot'),aw=$('#det .aw'),crs=$('#det .crs');
@@ -360,7 +454,7 @@ function refreshMeta(){
   const oTxt=i.original&&norm(i.original)!==norm(i.titulo)?esc(i.original):'';
   if(oTxt){if(ot)ot.textContent=i.original;else{const p=document.createElement('p');p.className='ot';p.textContent=i.original;$('#det .dA .tt,#det .dA .lg')?.after(p)}}
   else if(ot)ot.remove();
-  // Premios
+  // Premios (si el JSON tiene premios manuales, se muestran)
   if(!empty(i.premios)){if(aw)aw.lastChild.textContent=i.premios;else{const p=document.createElement('p');p.className='aw';p.innerHTML='<span class="ms">emoji_events</span>'+esc(i.premios);$('#det .dA .ot,#det .dA .tt,#det .dA .lg')?.after(p)}}
   else if(aw)aw.remove();
   // Dirección, Guion, Reparto
@@ -369,7 +463,7 @@ function refreshMeta(){
    if(rows.length)crs.innerHTML=rows.map(r=>`<p class="cr"><b>${r[0]}</b>${esc([].concat(r[1]).join(', '))}</p>`).join('');
   }
  }
- // Carrusel: actualiza el bloque de metadatos del slide activo (por si OMDb añadió año, duración, etc.)
+ // Carrusel: actualiza el bloque de metadatos del slide activo (por si TMDB añadió año, duración, etc.)
  $$('.sl').forEach(s=>{const i=BY[s.dataset.id];if(!i)return;const mt=s.querySelector('.mt');if(mt)mt.innerHTML=meta(i)});
 }
 // Fila tipo slide: cada artículo que se desplaza bajo la barra pierde opacidad poco a poco
@@ -511,12 +605,13 @@ function open(id,from){
  $('#dx').onclick=()=>history.back();d.onclick=e=>{if(e.target===d)history.back()};
  imdb(i).then(h=>{if(cur===i&&$('#rt'))$('#rt').innerHTML=h});fcs($('#go'));
 }
-// Puntaje real de IMDb vía OMDb (solo si hay OMDB_KEY y el título tiene "imdb"); nunca se inventa
-async function imdb(i){if(!i.imdb)return'';const IM=J('stv:im',{}),u=`https://www.imdb.com/title/${encodeURIComponent(i.imdb)}/`;let r=i.rating&&i.rating.v?i.rating:IM[i.imdb];
- if(!r&&ENV.OMDB_KEY)try{const d=await(await fetch(`https://www.omdbapi.com/?i=${encodeURIComponent(i.imdb)}&apikey=${encodeURIComponent(ENV.OMDB_KEY)}`)).json();if(d.imdbRating&&d.imdbRating!=='N/A'){r=IM[i.imdb]={v:d.imdbRating,n:d.imdbVotes};S('stv:im',IM)}}catch{}
-
-return`<a class="im" href="${u}" target="_blank" rel="noopener">${r?`<span class="ms ms-filled">star</span>${esc(r.v)}/10 <small>${esc(r.n)} votos</small>`:'<span class="ms">pending</span><small>Aún no se registraron votos</small>'}</a>`}
-
+// Puntuación (TMDB) — usa i.rating directamente
+async function imdb(i){
+    if (!i.imdb) return '';
+    const u = `https://www.imdb.com/title/${encodeURIComponent(i.imdb)}/`;
+    const r = i.rating && i.rating.v ? i.rating : null;
+    return `<a class="im" href="${u}" target="_blank" rel="noopener">${r ? `<span class="ms ms-filled">star</span>${esc(r.v)}/10 <small>${esc(r.n)} votos</small>` : '<span class="ms">pending</span><small>Aún no se registraron votos</small>'}</a>`;
+}
 const closeD=()=>{DREF=null;$$('.sl[data-a="1"]').forEach(s=>s._v?._on&&s._v.play().catch(()=>{}));{const d=$('#det');d.classList.add('out');clearTimeout(d._t);d._t=setTimeout(()=>{d.hidden=true;d.innerHTML='';d.classList.remove('out')},230)}if($('#all').hidden){document.body.style.overflow='';}if (typeof window.stvScrollY !=='undefined'){window.scrollTo(0,window.stvScrollY);}if(DIRTY){DIRTY=0;if(TIPO==='__fav')render();}};
 const hls=(ok,no)=>{if(window.Hls)return Hls.isSupported()?ok():no();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=()=>Hls.isSupported()?ok():no();s.onerror=no;document.head.append(s)};
 // Preview (tráiler) en lugar de la portada: se precarga en silencio y entra con transición cuando ya puede reproducirse sin trabarse
@@ -561,11 +656,8 @@ function wake(){const p=$('#ply');p.classList.remove('h');clearTimeout(ht);ht=se
 const closeP=()=>{PT++;clearTimeout(ht);kill();document.title='STV';$('#ply').hidden=true;$$('#det video').forEach(v=>v._on&&v.play().catch(()=>{}));if($('#det').hidden||!cur)return;DREF&&DREF();softRows()};
 $('#ply').addEventListener('pointerdown',wake);$('#ply').addEventListener('pointermove',wake);$('#hz').onclick=wake;
 $('#bk').onclick=()=>{
-    // 1. Guardamos que estamos en pantalla completa
     const estabaFull = !!document.fullscreenElement;
-    // 2. Regresamos atrás
     history.back();
-    // 3. Si estábamos en full, lo reactivamos un instante después (por si el navegador lo quitó)
     if(estabaFull) {
         setTimeout(()=>{
             if(!document.fullscreenElement && document.documentElement.requestFullscreen) {
@@ -665,13 +757,10 @@ const ord=i=>Date.parse(i.fecha)||TS[i.id]||0;
 const yr=i=>parseInt(String(i.anio))||0;
 const esNuevo=i=>NEW.includes(i.id)?1:0;
 ITEMS.sort((a,b)=>{
-    // 1. Primero los que son "Nuevo" (1 antes que 0)
     const nA=esNuevo(a), nB=esNuevo(b);
     if(nA!==nB) return nB-nA;
-    // 2. Luego por año descendente
     const yDiff=yr(b)-yr(a);
     if(yDiff!==0) return yDiff;
-    // 3. Luego por fecha/índice
     return ord(b)-ord(a)||b._k-a._k;
 });
 S('stv:ts',TS);
@@ -691,4 +780,3 @@ S('stv:ts',TS);
 
 boot();
 })();
-
