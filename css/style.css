@@ -382,7 +382,7 @@ html.tv .cd:focus-visible{transform:scale(1.07);z-index:2}
 @media(min-width:1200px){html{font-size:17px}}
 @keyframes sh{to{background-position:-300% 0}}
 /* Esqueleto único: contenedores, portadas y destacados mientras cargan */
-.sk,.sl:not(.rd),.cd img:not(.ok){background:linear-gradient(100deg,#151515 30%,#242424 50%,#151515 70%) 0 0/300% 100%;animation:sh 1.4s linear infinite}
+/*.sk,.sl:not(.rd),.cd img:not(.ok){background:linear-gradient(100deg,#151515 30%,#242424 50%,#151515 70%) 0 0/300% 100%;animation:sh 1.4s linear infinite}*/
 html:not(.fi) .ms{visibility:hidden}
 .mc.sk{border:0}
 #hero.sk{border-radius:0}
