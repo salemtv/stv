@@ -86,7 +86,7 @@ function gate(){return new Promise(ok=>{
 // TMDB no da la puntuación de IMDb, pero da su propio vote_average (que es válido para el proyecto).
 let MT = J('stv:meta', {});
 // Sube este número cada vez que quieras forzar la recarga de datos de la API en todos los dispositivos
-const META_V = 2;
+const META_V = 3;
 if (J('stv:metaV', 0) !== META_V) {
     LS.removeItem('stv:meta');
     LS.removeItem('stv:im');
