@@ -461,7 +461,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cr{margin:0 0 6px;font-size:13px;color:#fff}
 .cr b{margin-right:8px;font-weight:600;color:var(--mu)}
 /* Título original (solo en el detalle) */
-.ot{margin:5px 0 8px;font-size:14px;font-style:normal;color:var(--mu)}
+.ot{display: none!important;margin:5px 0 8px;font-size:14px;font-style:normal;color:var(--mu)}
 .crs{margin-top:14px}
 html,body{overscroll-behavior:none}
 .ss{overscroll-behavior-x:none}
