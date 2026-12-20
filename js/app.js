@@ -207,7 +207,7 @@ if (!clasificacion && d.content_ratings && d.content_ratings.results) {
         // Reparto y director
         actores: cast.slice(0, 10).map(c => c.name),
         director: crew.filter(c => c.job === 'Director').map(c => c.name).slice(0, 3),
-        escritores; escritores,
+        escritores: escritores,
         // Imágenes
         portada: poster ? TMI + SIZE + poster : '',
         fondo: backdrop ? TMI + ORIG + backdrop : '',
