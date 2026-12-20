@@ -86,7 +86,7 @@ function gate(){return new Promise(ok=>{
 // TMDB no da la puntuación de IMDb, pero da su propio vote_average (que es válido para el proyecto).
 let MT = J('stv:meta', {});
 // Sube este número cada vez que quieras forzar la recarga de datos de la API en todos los dispositivos
-const META_V = 3;
+const META_V = 4;
 if (J('stv:metaV', 0) !== META_V) {
     LS.removeItem('stv:meta');
     LS.removeItem('stv:im');
@@ -198,7 +198,7 @@ if (!clasificacion && d.content_ratings && d.content_ratings.results) {
         // Sinopsis en español
         descripcion: d.overview || '',
         // Géneros en español
-        generos: (d.genres || []).map(g => g.name),
+        generos: (d.genres || []).map(g => normGen(g.name)),
         // Año
         anio: String(d.release_date || d.first_air_date || '').slice(0, 4),
         // Duración
@@ -337,7 +337,60 @@ const plural = (t) => {
 
 // Duración: si viene en minutos ("150 min" o "150") se pasa a "2h 30m"; cualquier otro texto se respeta
 const dur=s=>{const t=String(s??'').trim(),m=t.match(/^(\d+)\s*(?:min(?:utos)?|m)?$/i);if(!m)return t;const n=+m[1],h=Math.floor(n/60),r=n%60;return h?(r?`${h}h ${r}m`:`${h}h`):`${r}m`};
+// Normaliza los géneros que TMDB devuelve con variantes regionales
+const GEN_NORM = {
+    'suspense': 'Suspenso',
+    'suspenso': 'Suspenso',
+    'ciencia ficción': 'Ciencia ficción',
+    'ciencia ficcion': 'Ciencia ficción',
+    'sci-fi': 'Ciencia ficción',
+    'acción': 'Acción',
+    'accion': 'Acción',
+    'animación': 'Animación',
+    'animacion': 'Animación',
+    'comedia': 'Comedia',
+    'crimen': 'Crimen',
+    'documental': 'Documental',
+    'drama': 'Drama',
+    'familia': 'Familiar',
+    'familiar': 'Familiar',
+    'fantasía': 'Fantasía',
+    'fantasia': 'Fantasía',
+    'historia': 'Historia',
+    'terror': 'Terror',
+    'música': 'Música',
+    'musica': 'Música',
+    'misterio': 'Misterio',
+    'romance': 'Romance',
+    'bélica': 'Bélica',
+    'belica': 'Bélica',
+    'western': 'Western',
+    'aventura': 'Aventura',
+    'guerra': 'Bélica',
+    'war': 'Bélica',
+    'family': 'Familiar',
+    'kids': 'Familiar',
+    'tv movie': 'Película de TV',
+    'película de televisión': 'Película de TV'
+};
+const normGen = (g) => {
+    if (!g) return '';
+    const k = String(g).trim().toLowerCase();
+    return GEN_NORM[k] || g;
+};
 
+
+// Formatea una fecha "YYYY-MM-DD" a "10 mayo 2024"
+const formatFecha = (f) => {
+    if (!f) return '';
+    const partes = String(f).split('-');
+    if (partes.length !== 3) return f;
+    const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const dia = parseInt(partes[2], 10);
+    const mes = meses[parseInt(partes[1], 10) - 1] || '';
+    const anio = partes[0];
+    return `${dia} ${mes} ${anio}`;
+};
 const meta=i=>`${nv(i)}<span class="bd" style="--k:${icol(i)}">${esc(i.tipo||'Título')}</span>${i.clasificacion?`<span class="rt">${esc(i.clasificacion)}</span>`:''}${i.anio?`<span>${esc(i.anio)}</span>`:''}${i.duracion?`<span>${esc(dur(i.duracion))}</span>`:''}${i.temporadas.length?`<span>${i.temporadas.length} temporada${i.temporadas.length>1?'s':''}</span>`:''}`;
 const slug=s=>String(s).replace(/[^\w-]/g,'-');
 const titulo=i=>i.logo?`<img class="lg${i.extra?` extra lg-${slug(i.id)}`:''}" src="${esc(i.logo)}" alt="${esc(i.titulo)}">`:`<h2 class="tt">${esc(i.titulo)}</h2>`;
@@ -639,7 +692,8 @@ function open(id,from){
  if(NEW.includes(id)){NEW=NEW.filter(x=>x!==id);S('stv:new',NEW);$$(`[data-id="${CSS.escape(id)}"] .nv`).forEach(x=>x.remove())}
  {const r=OPT[id],n=BY[id].opciones.length;sel=n>1?(r>=0&&r<n?r:-1):0}cur=BY[id];const d=$('#det'),i=cur,sr=i.temporadas.length>0;
  clearTimeout(d._t);d.classList.remove('out');
- d.innerHTML=`<div class="bg"></div><button class="ib x" id="dx" aria-label="Cerrar"><span class="ms">close</span></button><div class="sh"><div class="bd2"><div class="dA">${titulo(i)}${i.original&&norm(i.original)!==norm(i.titulo)?`<p class="ot">${esc(i.original)}</p>`:''}${String(ENV.PREMIOS||'si').toLowerCase()!=='no'&&!empty(i.premios)?`<p class="aw"><span class="ms">emoji_events</span>${esc(i.premios)}</p>`:''}<p class="mt">${meta(i)}</p><div class="gn">${i.generos.map(g=>`<span>${esc(g)}</span>`).join('')}</div><div id="rt"></div>${i.descripcion?`<p class="ds">${esc(i.descripcion)}</p>`:''}</div><div class="dB"><div class="pr"><button id="go"></button><button id="chg" aria-label="Cambiar opción"><span class="ms">expand_more</span></button></div><div class="ol" id="ol">${i.opciones.map((o,k)=>`<button data-i="${k}"><span class="ms">play_circle</span>${esc(o.nombre||'Opción '+(k+1))}</button>`).join('')}</div>${sr?'<div class="ss" id="ss">'+i.temporadas.map((t,k)=>`<button class="tb" data-s="${k}">${esc(t.nombre||'Temporada '+(k+1))}</button>`).join('')+'</div><div class="eps" id="eps"></div>':''}<button class="fv" id="fv"></button><div class="crs">${[['Dirección',i.director],['Guion',i.escritores],['Reparto',i.actores]].filter(r=>!empty(r[1])).map(r=>`<p class="cr"><b>${r[0]}</b>${esc([].concat(r[1]).join(', '))}</p>`).join('')}</div></div></div></div>`;
+ d.innerHTML=`<div class="bg"></div><button class="ib x" id="dx" aria-label="Cerrar"><span class="ms">close</span></button><div class="sh"><div class="bd2"><div class="dA">${titulo(i)}${i.original&&norm(i.original)!==norm(i.titulo)?`<p class="ot">${esc(i.original)}</p>`:''}${String(ENV.PREMIOS||'si').toLowerCase()!=='no'&&!empty(i.premios)?`<p class="aw"><span class="ms">emoji_events</span>${esc(i.premios)}</p>`:''}<p class="mt">${meta(i)}</p><div class="gn">${i.generos.map(g=>`<span>${esc(g)}</span>`).join('')}</div><div id="rt"></div>${i.descripcion?`<p class="ds">${esc(i.descripcion)}</p>`:''}</div><div class="dB"><div class="pr"><button id="go"></button><button id="chg" aria-label="Cambiar opción"><span class="ms">expand_more</span></button></div><div class="ol" id="ol">${i.opciones.map((o,k)=>`<button data-i="${k}"><span class="ms">play_circle</span>${esc(o.nombre||'Opción '+(k+1))}</button>`).join('')}</div>${sr?'<div class="ss" id="ss">'+i.temporadas.map((t,k)=>`<button class="tb" data-s="${k}">${esc(t.nombre||'Temporada '+(k+1))}</button>`).join('')+'</div><div class="eps" id="eps"></div>':''}<button class="fv" id="fv"></button>
+<div class="crs">${[['Dirección',i.director],['Guion',i.escritores],['Reparto',i.actores],['Estreno',formatFecha(i.fecha)]].filter(r=>!empty(r[1])).map(r=>`<p class="cr"><b>${r[0]}</b>${esc([].concat(r[1]).join(', '))}</p>`).join('')}</div></div></div></div>`;
  const bg=d.querySelector('.bg');bg.style.setProperty('--bi',`url("${bgImg(i)}")`);tint(i,bg);prev(i,bg);fix(d);ready(bgImg(i),()=>bg.classList.add('rd'))
  window.stvScrollY = window.scrollY;$$('.sl').forEach(s=>s._v?.pause());d.hidden=false;d.scrollTop=0;document.body.style.overflow='hidden';hist('d');
  const opt=()=>{const o=i.opciones,m=o.length>1;$('#go').innerHTML=sel<0?'<span class="ms">format_list_bulleted</span><b>Elegir opción</b>':`<span class="ms ms-filled">play_arrow</span><b>Reproducir${m?' · '+esc(o[sel].nombre||'Opción '+(sel+1)):''}</b>`;$('#chg').hidden=!m||sel<0;$$('#ol button').forEach((b,k)=>b.classList.toggle('sel',k===sel));$('#ol').classList.remove('on');$('#chg').classList.remove('on')};
