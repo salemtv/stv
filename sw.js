@@ -1,4 +1,4 @@
-const V = 'stv-v3'; // Sube este número cada vez que quieras forzar la recarga de imágenes
+const V = 'stv-v4'; // Sube este número cada vez que quieras forzar la recarga de imágenes
 const SH = [
     './',
     'index.html',
