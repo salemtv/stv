@@ -161,6 +161,14 @@ async function tmdbDetail(imdbId) {
     const crew = (d.credits && d.credits.crew) || [];
     const cast = (d.credits && d.credits.cast) || [];
     
+    // Escritores (guionistas): Screenplay, Writer, Story
+const escritores = [...new Set(
+    crew.filter(c => /^(Screenplay|Writer|Story)$/.test(c.job)).map(c => c.name)
+)].slice(0, 3);
+
+// Fecha exacta de estreno (release_date / first_air_date en formato YYYY-MM-DD)
+const fecha = d.release_date || d.first_air_date || '';
+    
     const TMI = 'https://image.tmdb.org/t/p/';
     const SIZE = ENV.TMDB_IMG || 'w500';
     const ORIG = 'original';
@@ -194,10 +202,12 @@ if (!clasificacion && d.content_ratings && d.content_ratings.results) {
         // Año
         anio: String(d.release_date || d.first_air_date || '').slice(0, 4),
         // Duración
+        fecha: fecha,
         duracion: d.runtime ? (d.runtime + ' min') : (d.episode_run_time && d.episode_run_time[0] ? (d.episode_run_time[0] + ' min') : ''),
         // Reparto y director
         actores: cast.slice(0, 10).map(c => c.name),
         director: crew.filter(c => c.job === 'Director').map(c => c.name).slice(0, 3),
+        escritores; escritores,
         // Imágenes
         portada: poster ? TMI + SIZE + poster : '',
         fondo: backdrop ? TMI + ORIG + backdrop : '',
@@ -284,7 +294,24 @@ enrichAll(RAW,true); // aplica solo lo guardado (instantáneo) y lanza TMDB en s
  if(ITEMS.length){let SEEN=J('stv:seen',null);if(!SEEN)SEEN=ITEMS.map(i=>i.id);else ITEMS.forEach(i=>{if(!SEEN.includes(i.id)){SEEN.push(i.id);NEW.push(i.id);TS[i.id]=Date.now()}});NEW=NEW.filter(id=>BY[id]);S('stv:seen',SEEN);S('stv:new',NEW)}
  // Orden en catálogos, categorías, filas y búsqueda: por año, del actual hacia atrás (sin año al final); a igual año, lo más nuevo en el catálogo primero
  // (campo "fecha" del artículo, o el momento en que apareció; si empatan, el último del JSON). Lo más reciente primero (campo "fecha" del artículo, o el momento en que apareció; si empatan, el último del JSON)
- ITEMS.forEach((i,k)=>i._k=k);const ord=i=>Date.parse(i.fecha)||TS[i.id]||0;const yr=i=>parseInt(String(i.anio))||0;ITEMS.sort((a,b)=>yr(b)-yr(a)||ord(b)-ord(a)||b._k-a._k);S('stv:ts',TS);
+ITEMS.forEach((i,k)=>i._k=k);
+const ord=i=>Date.parse(i.fecha)||TS[i.id]||0;
+const yr=i=>parseInt(String(i.anio))||0;
+const esNuevo=i=>NEW.includes(i.id)?1:0;
+ITEMS.sort((a,b)=>{
+    // 1. Primero los "Nuevo"
+    const nA=esNuevo(a), nB=esNuevo(b);
+    if(nA!==nB) return nB-nA;
+    // 2. Luego por fecha exacta (más reciente primero)
+    const fA=Date.parse(a.fecha)||0, fB=Date.parse(b.fecha)||0;
+    if(fA!==fB) return fB-fA;
+    // 3. Luego por año descendente
+    const yDiff=yr(b)-yr(a);
+    if(yDiff!==0) return yDiff;
+    // 4. Luego por fecha de aparición / índice
+    return ord(b)-ord(a)||b._k-a._k;
+});
+S('stv:ts',TS);
 // Mostramos el esqueleto de carga
 $('#main').innerHTML=SK; 
 
@@ -795,6 +822,8 @@ const esNuevo=i=>NEW.includes(i.id)?1:0;
 ITEMS.sort((a,b)=>{
     const nA=esNuevo(a), nB=esNuevo(b);
     if(nA!==nB) return nB-nA;
+    const fA=Date.parse(a.fecha)||0, fB=Date.parse(b.fecha)||0;
+    if(fA!==fB) return fB-fA;
     const yDiff=yr(b)-yr(a);
     if(yDiff!==0) return yDiff;
     return ord(b)-ord(a)||b._k-a._k;
