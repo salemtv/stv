@@ -418,7 +418,7 @@ function chips(){const T=[...new Map(ITEMS.map(i=>[norm(i.tipo),i.tipo])).entrie
 $$('.chip').forEach(c=>c.onclick=()=>{
     if(c.dataset.t===TIPO)return;
     TIPO=c.dataset.t;closeS();chips();render();scrollTo(0,0);fcs($('.chip.on'))
-})
+})}
 // Búsqueda: el texto de cada artículo (título, original, tipo, año, géneros en español, director, actores y guion) se normaliza una sola vez
 const sx=i=>i._s||(i._s=norm([i.titulo,i.original,i.tipo,i.anio,...i.generos,...[].concat(i.director||[]),...[].concat(i.actores||[]),...[].concat(i.escritores||[])].filter(Boolean).join(' ')));
 // Enlaza las portadas y las filas (se usa al dibujar la página y al actualizar solo algunas filas)
