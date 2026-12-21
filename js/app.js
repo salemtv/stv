@@ -34,7 +34,6 @@ const tcol=t=>{const n=norm(t);return TC[n]||TC[n.slice(0,-1)]||TC[n.slice(0,-2)
 const icol=it=>it.color||tcol(it.tipo);
 let ENV={},ITEMS=[],BY={},TIPO='',cur,sel,cid,LP,ht,tm,rs,HL,PT=0,pk=0,ev,bad=0,SY=0,DIRTY=0,TS=J('stv:ts',{}),REC=J('stv:rec',[]),NEW=J('stv:new',[]);
 let ESPECIALES = [];
-let FIDX=J('stv:fidx',{});
 let DC=J('stv:dc',{}),FAV=J('stv:fav',[]),PR=J('stv:pr',{}),LAST=J('stv:last',{}),OPT=J('stv:opt',{}),DREF;
 
 // AQUÍ EDITA: títulos bonitos de las filas por género (clave = género normalizado: sin acentos, minúsculas)
@@ -438,8 +437,7 @@ function bind(r){
         
         if(btnPrev && btnNext) {
     const cards = () => [...ro.querySelectorAll('.cd')];
-    const key = section.dataset.r || section.querySelector('h3')?.textContent || 'row';
-    let currentIdx = Number.isInteger(FIDX[key]) ? Math.min(FIDX[key], cards().length - 1) : 0;
+    let currentIdx = 0;
 
     const updateUI = (scroll) => {
         const list = cards();
@@ -453,17 +451,12 @@ function bind(r){
         }
         btnPrev.disabled = currentIdx === 0;
         btnNext.disabled = currentIdx === list.length - 1;
-        FIDX[key] = currentIdx;
-        S('stv:fidx', FIDX);
     };
 
     btnPrev.onclick = (e) => { e.stopPropagation(); if (currentIdx > 0) { currentIdx--; updateUI(true); } };
     btnNext.onclick = (e) => { e.stopPropagation(); if (currentIdx < cards().length - 1) { currentIdx++; updateUI(true); } };
     
     updateUI(true);
-
-    // Al pulsar una tarjeta, guardar el índice para que al volver se recuerde
-    cards().forEach((c, idx) => c.addEventListener('click', () => { FIDX[key] = idx; S('stv:fidx', FIDX); }));
 
     ro.addEventListener('wheel', () => cards().forEach(c => c.classList.remove('hover-fake')), { passive: true });
     ro.addEventListener('mouseleave', () => cards().forEach(c => c.classList.remove('hover-fake')));
