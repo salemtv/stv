@@ -34,6 +34,8 @@ const tcol=t=>{const n=norm(t);return TC[n]||TC[n.slice(0,-1)]||TC[n.slice(0,-2)
 const icol=it=>it.color||tcol(it.tipo);
 let ENV={},ITEMS=[],BY={},TIPO='',cur,sel,cid,LP,ht,tm,rs,HL,PT=0,pk=0,ev,bad=0,SY=0,DIRTY=0,TS=J('stv:ts',{}),REC=J('stv:rec',[]),NEW=J('stv:new',[]);
 let ESPECIALES = [];
+const VIEW_CACHE = new Map(); // TIPO -> {html, className}
+const invalidateViews = () => VIEW_CACHE.clear();
 let DC=J('stv:dc',{}),FAV=J('stv:fav',[]),PR=J('stv:pr',{}),LAST=J('stv:last',{}),OPT=J('stv:opt',{}),DREF;
 
 // AQUÍ EDITA: títulos bonitos de las filas por género (clave = género normalizado: sin acentos, minúsculas)
@@ -315,13 +317,14 @@ S('stv:ts',TS);
 // Mostramos el esqueleto de carga
 $('#main').innerHTML=SK; 
 
-// Esperamos a que TMDB termine de traer los datos
-enrichAll(RAW, false, () => {
-    // Cuando termine, dibujamos las pestañas y el Home
-    chips();
-    render();
-    if(TV) fcs($('.sl .bt')||$('#main .cd')||$('.chip'));
-});
+// Pintamos al instante con lo ya guardado (catálogo + metadata en caché)
+enrichAll(RAW, true); // solo lo guardado, sin red
+chips();
+render();
+if(TV) fcs($('.sl .bt')||$('#main .cd')||$('.chip'));
+
+// TMDB en segundo plano, DESPUÉS del primer pintado (silencioso)
+enrichAll(RAW, false, () => { refreshMeta(); });
 }
 const g0=i=>i.generos[0]||i.tipo||'Otros';
 const nv=i=>NEW.includes(i.id)?'<span class="nv">Nuevo</span>':'';
@@ -481,6 +484,14 @@ function render(){
  const L=B.filter(i=>!q||sx(i).includes(q));
  // Búsqueda: resultados aparte; la página de fondo no se toca ni se recarga
  if(q){res.innerHTML=L.length?`<div class="gr">${L.map(card).join('')}</div>`:'<p class="em">Sin resultados</p>';res.hidden=false;main.hidden=true;$$('.sl').forEach(s=>s._v?.pause());$$('.cd',res).forEach(c=>c.onclick=()=>open(c.dataset.id,c));fix(res);return}
+ // ⚡ Si esta pestaña ya fue construida, la reutilizamos (imágenes vienen del SW cache)
+ if(!q && VIEW_CACHE.has(TIPO)){
+   const v = VIEW_CACHE.get(TIPO);
+   main.className = v.className; main.innerHTML = v.html; main.hidden = false;
+   if(!q) VIEW_CACHE.set(TIPO, { html: main.innerHTML, className: main.className });
+   bind(main);
+   return;
+ }
  clearInterval(tm);res.hidden=true;res.innerHTML='';main.hidden=false;
  if(!L.length||TIPO){main.className='sr';main.innerHTML=L.length?`${!q?`<h3 class="gh">${fav?'Mi lista':esc(plural(L[0].tipo))}</h3>`:''}<div class="gr">${L.map(card).join('')}</div>`:`<p class="em">${fav&&!q?'Tu lista aún está vacía':ITEMS.length?'Sin resultados.':bad?'No se pudo cargar el catálogo':'Aún no hay contenido agregado en data'}</p>`}
  else{
@@ -684,8 +695,9 @@ function all(k){const L=ITEMS.filter(i=>norm(g0(i))===k),p=$('#all');if(!L.lengt
  p.hidden=false;p.scrollTop=0;document.body.style.overflow='hidden';hist('a');$('#ax').onclick=()=>history.back();$$('.cd',p).forEach(c=>c.onclick=()=>open(c.dataset.id,c));fix(p);fcs($('#ax'))}
 const closeA=()=>{const p=$('#all');p.classList.add('out');clearTimeout(p._t);p._t=setTimeout(()=>{p.hidden=true;p.innerHTML='';p.classList.remove('out')},230);document.body.style.overflow='';};
 function open(id,from){
- if(NEW.includes(id)){NEW=NEW.filter(x=>x!==id);S('stv:new',NEW);$$(`[data-id="${CSS.escape(id)}"] .nv`).forEach(x=>x.remove())}
+if(NEW.includes(id)){NEW=NEW.filter(x=>x!==id);S('stv:new',NEW);invalidateViews();$$(`[data-id="${CSS.escape(id)}"] .nv`).forEach(x=>x.remove())}
  {const r=OPT[id],n=BY[id].opciones.length;sel=n>1?(r>=0&&r<n?r:-1):0}cur=BY[id];const d=$('#det'),i=cur,sr=i.temporadas.length>0;
+if(i.imdb && !vig(MT[i.imdb])) enrichAll([i], false, () => refreshMeta()); // metadata bajo demanda
  clearTimeout(d._t);d.classList.remove('out');
  d.innerHTML=`<div class="bg"></div><button class="ib x" id="dx" aria-label="Cerrar"><span class="ms">close</span></button><div class="sh"><div class="bd2"><div class="dA">${titulo(i)}${i.original&&norm(i.original)!==norm(i.titulo)?`<p class="ot">${esc(i.original)}</p>`:''}${String(ENV.PREMIOS||'si').toLowerCase()!=='no'&&!empty(i.premios)?`<p class="aw"><span class="ms">emoji_events</span>${esc(i.premios)}</p>`:''}<p class="mt">${meta(i)}</p><div class="gn">${i.generos.map(g=>`<span>${esc(g)}</span>`).join('')}</div><div id="rt"></div>${i.descripcion?`<p class="ds">${esc(i.descripcion)}</p>`:''}</div><div class="dB"><div class="pr"><button id="go"></button><button id="chg" aria-label="Cambiar opción"><span class="ms">expand_more</span></button></div><div class="ol" id="ol">${i.opciones.map((o,k)=>`<button data-i="${k}"><span class="ms">play_circle</span>${esc(o.nombre||'Opción '+(k+1))}</button>`).join('')}</div>${sr?'<div class="ss" id="ss">'+i.temporadas.map((t,k)=>`<button class="tb" data-s="${k}">${esc(t.nombre||'Temporada '+(k+1))}</button>`).join('')+'</div><div class="eps" id="eps"></div>':''}<button class="fv" id="fv"></button>
 <div class="crs">${[['Dirección',i.director],['Guion',i.escritores],['Reparto',i.actores],['Estreno',formatFecha(i.fecha)]].filter(r=>!empty(r[1])).map(r=>`<p class="cr"><b>${r[0]}</b>${esc([].concat(r[1]).join(', '))}</p>`).join('')}</div></div></div></div>`;
@@ -724,12 +736,12 @@ async function imdb(i){
     const r = i.rating && i.rating.v ? i.rating : null;
     return `<a class="im" href="${u}" target="_blank" rel="noopener">${r ? `<span class="ms ms-filled">star</span>${esc(r.v)}/10 <small>${esc(r.n)} votos</small>` : '<span class="ms">pending</span><small>Aún no se registraron votos</small>'}</a>`;
 }
-const closeD=()=>{DREF=null;$$('.sl[data-a="1"]').forEach(s=>s._v?._on&&s._v.play().catch(()=>{}));{const d=$('#det');d.classList.add('out');clearTimeout(d._t);d._t=setTimeout(()=>{d.hidden=true;d.innerHTML='';d.classList.remove('out')},230)}if($('#all').hidden){document.body.style.overflow='';}if (typeof window.stvScrollY !=='undefined'){window.scrollTo(0,window.stvScrollY);}if(DIRTY){DIRTY=0;if(TIPO==='__fav')render();}};
+const closeD=()=>{DREF=null;$$('.sl[data-a="1"]').forEach(s=>s._v?._on&&s._v.play().catch(()=>{}));{const d=$('#det');d.classList.add('out');clearTimeout(d._t);d._t=setTimeout(()=>{d.hidden=true;d.innerHTML='';d.classList.remove('out')},230)}if($('#all').hidden){document.body.style.overflow='';}if (typeof window.stvScrollY !=='undefined'){window.scrollTo(0,window.stvScrollY);}if(DIRTY){DIRTY=0;invalidateViews();if(TIPO==='__fav')render();}};
 const hls=(ok,no)=>{if(window.Hls)return Hls.isSupported()?ok():no();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=()=>Hls.isSupported()?ok():no();s.onerror=no;document.head.append(s)};
 // Preview (tráiler) en lugar de la portada: se precarga en silencio y entra con transición cuando ya puede reproducirse sin trabarse
 function prev(it,host){
  if(!it.preview||host._v)return;
- const v=host._v=document.createElement('video'),u=it.preview.trim();v.className='pvv';v.muted=v.loop=v.playsInline=true;v.preload='auto';
+ const v=host._v=document.createElement('video'),u=it.preview.trim();v.className='pvv';v.muted=v.loop=v.playsInline=true;v.preload='metadata';
  v._go=()=>{if(v._on){v.play().catch(()=>{});return}if(v.readyState<3||host.dataset.a==='0')return;v._on=1;v.play().then(()=>{v.classList.add('on');host.classList.add('pvon')}).catch(()=>{v._on=0})};
  v.oncanplaythrough=v._go;v.onerror=()=>v.remove();host.prepend(v);
  if(/\.m3u8(\?|#|$)/i.test(u)&&!v.canPlayType('application/vnd.apple.mpegurl'))hls(()=>{const h=new Hls();h.loadSource(u);h.attachMedia(v)},()=>v.src=u);else v.src=u;
@@ -831,65 +843,62 @@ if (!TV) {
 
 // Función para recargar SOLO el contenido (sin salir del Full Screen)
 async function recargarSoloContenido() {
-    // 1. Mostramos el esqueleto de carga
-    $('#main').innerHTML = SK; 
+    $('#main').innerHTML = SK;
     $('#res').hidden = true;
-    
-    // 2. Volvemos a pedir el catálogo al servidor (ignorando caché con ?_=)
+
     const U = ENV.DATA_URL || 'data/catalogo.json';
+    let d;
     try {
         const r = await fetch(U + '?_=' + Date.now(), { cache: 'no-store' });
         if (!r.ok) throw 0;
-        const d = await r.json();
-        
-        // 3. Actualizamos la memoria (por si hay artículos nuevos o cambios)
-        S('stv:cat', { u: U, d });
-        
-        // 4. Procesamos los datos como en boot()
-        const RAW = Array.isArray(d) ? d : d.items || [];
-        
-        // Volvemos a aplicar los datos guardados de la API
-        await enrichAll(RAW, true); 
-        
-        // 5. Filtramos y rearmamos el objeto global ITEMS
-        ITEMS = RAW.filter(i => {
-            if (!i || !i.id || !i.titulo || !i.portada) return false;
-            i.opciones = (i.opciones || []).filter(o => o && o.url);
-            i.generos = [].concat(i.generos || []).filter(Boolean);
-            const T = i.temporadas || (i.episodios ? [{ nombre: 'Episodios', episodios: i.episodios }] : []);
-            i.temporadas = [].concat(T).map(t => ({ nombre: t && t.nombre, episodios: [].concat(t && t.episodios || []).map(x => x && { ...x, opciones: [].concat(x.opciones || []).filter(o => o && o.url) }).filter(x => x && x.opciones.length) })).filter(t => t.episodios.length);
-            if (!i.opciones.length && !i.temporadas.length) return false;
-            BY[i.id] = i;
-            return true;
-        });
+        d = await r.json();
+    } catch {
+        chips(); render(); // sin internet: mostramos lo que ya está en memoria
+        return;
+    }
 
-        // 6. Volvemos a calcular el orden y los "Nuevos"
-        ITEMS.forEach((i,k)=>i._k=k);
-const ord=i=>Date.parse(i.fecha)||TS[i.id]||0;
-const yr=i=>parseInt(String(i.anio))||0;
-const esNuevo=i=>NEW.includes(i.id)?1:0;
-ITEMS.sort((a,b)=>{
-    const nA=esNuevo(a), nB=esNuevo(b);
-    if(nA!==nB) return nB-nA;
-    const fA=Date.parse(a.fecha)||0, fB=Date.parse(b.fecha)||0;
-    if(fA!==fB) return fB-fA;
-    const yDiff=yr(b)-yr(a);
-    if(yDiff!==0) return yDiff;
-    return ord(b)-ord(a)||b._k-a._k;
-});
-S('stv:ts',TS);
-        
-        // 7. Pedimos a la API los datos nuevos en segundo plano
-        enrichAll(RAW, false, () => {
-            chips(); // Redibujamos los botones de categorías
-            render(); // Redibujamos el Home
-        });
+    const RAW = Array.isArray(d) ? d : d.items || [];
+    const prevIds = new Set(ITEMS.map(i => i.id));
 
-    } catch (e) {
-        // Si falla el internet, usamos lo que haya en memoria para que no se quede en blanco
+    // Guardamos el catálogo nuevo en memoria (respaldo offline)
+    S('stv:cat', { u: U, d });
+
+    // ⚡ DIFF: solo artículos cuyo id NO existía
+    const nuevos = RAW.filter(i => i && i.id && !prevIds.has(i.id));
+    if (!nuevos.length) { chips(); render(); return; } // ⚡ iguales → no hace NADA
+
+    // Normalización (misma regla que boot)
+    const ok = nuevos.filter(i => {
+        if (!i.titulo || !i.portada) return false;
+        i.opciones = (i.opciones || []).filter(o => o && o.url);
+        i.generos = [].concat(i.generos || []).filter(Boolean);
+        const T = i.temporadas || (i.episodios ? [{ nombre: 'Episodios', episodios: i.episodios }] : []);
+        i.temporadas = [].concat(T).map(t => ({
+            nombre: t && t.nombre,
+            episodios: [].concat(t && t.episodios || []).map(x => x && { ...x, opciones: [].concat(x.opciones || []).filter(o => o && o.url) }).filter(x => x && x.opciones.length)
+        })).filter(t => t.episodios.length);
+        if (!i.opciones.length && !i.temporadas.length) return false;
+        BY[i.id] = i;
+        return true;
+    });
+
+    // Marcar como "Nuevo" + fecha de aparición
+    const SEEN = J('stv:seen', []);
+    ok.forEach(i => {
+        if (!SEEN.includes(i.id)) { SEEN.push(i.id); NEW.push(i.id); }
+        TS[i.id] = Date.now();
+    });
+    S('stv:seen', SEEN); S('stv:new', NEW); S('stv:ts', TS);
+
+    ITEMS = [...ok, ...ITEMS];
+    ITEMS.forEach((i, k) => i._k = k);
+
+    // ⚡ Solo a los NUEVOS se les pide metadata a TMDB
+    enrichAll(ok, false, () => {
+        invalidateViews(); // solo ahora se regeneran las vistas
         chips();
         render();
-    }
+    });
 }
 
 boot();
