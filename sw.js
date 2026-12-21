@@ -82,7 +82,7 @@ self.addEventListener('fetch', e => {
                 return fetch(r).then(res => {
                     if (res && res.ok) {
                         const clone = res.clone();
-                        caches.open(V).then(cache => cache.put(r, clone));
+                        caches.open(V).then(cache => cache.put(r, clone).catch(()=>{}));
                     }
                     return res;
                 }).catch(() => new Response('', { status: 404 }));
