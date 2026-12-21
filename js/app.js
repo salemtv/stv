@@ -34,6 +34,7 @@ const tcol=t=>{const n=norm(t);return TC[n]||TC[n.slice(0,-1)]||TC[n.slice(0,-2)
 const icol=it=>it.color||tcol(it.tipo);
 let ENV={},ITEMS=[],BY={},TIPO='',cur,sel,cid,LP,ht,tm,rs,HL,PT=0,pk=0,ev,bad=0,SY=0,DIRTY=0,TS=J('stv:ts',{}),REC=J('stv:rec',[]),NEW=J('stv:new',[]);
 let ESPECIALES = [];
+let FIDX=J('stv:fidx',{});
 let DC=J('stv:dc',{}),FAV=J('stv:fav',[]),PR=J('stv:pr',{}),LAST=J('stv:last',{}),OPT=J('stv:opt',{}),DREF;
 
 // AQUÍ EDITA: títulos bonitos de las filas por género (clave = género normalizado: sin acentos, minúsculas)
@@ -414,7 +415,10 @@ const row=(t,L,m,k)=>L.length?`<section class="rw"${k?` data-r="${k}"`:''}>
 function chips(){const T=[...new Map(ITEMS.map(i=>[norm(i.tipo),i.tipo])).entries()].sort((a,b)=>rank(a[1])-rank(b[1]));
  const B=[['','Todo','home'],...T.map(([k,v])=>[k,v,ticon(v)]),['__fav','Mi lista','bookmark']];
  $('#chips').innerHTML=ITEMS.length?B.map(([k,v,ic])=>`<button class="ib chip${k===TIPO?' on':''}" data-t="${esc(k)}" title="${esc(v)}" aria-label="${esc(v)}"><span class="ms">${ic}</span></button>`).join(''):'';
- $$('.chip').forEach(c=>c.onclick=()=>{TIPO=c.dataset.t;closeS();chips();render();scrollTo(0,0);fcs($('.chip.on'))})}
+$$('.chip').forEach(c=>c.onclick=()=>{
+    if(c.dataset.t===TIPO)return;
+    TIPO=c.dataset.t;closeS();chips();render();scrollTo(0,0);fcs($('.chip.on'))
+})
 // Búsqueda: el texto de cada artículo (título, original, tipo, año, géneros en español, director, actores y guion) se normaliza una sola vez
 const sx=i=>i._s||(i._s=norm([i.titulo,i.original,i.tipo,i.anio,...i.generos,...[].concat(i.director||[]),...[].concat(i.actores||[]),...[].concat(i.escritores||[])].filter(Boolean).join(' ')));
 // Enlaza las portadas y las filas (se usa al dibujar la página y al actualizar solo algunas filas)
@@ -433,43 +437,39 @@ function bind(r){
         const btnNext = section.querySelector('.next');
         
         if(btnPrev && btnNext) {
-            const cards = () => [...ro.querySelectorAll('.cd')];
-            let currentIdx = 0;
+    const cards = () => [...ro.querySelectorAll('.cd')];
+    const key = section.dataset.r || section.querySelector('h3')?.textContent || 'row';
+    let currentIdx = Number.isInteger(FIDX[key]) ? Math.min(FIDX[key], cards().length - 1) : 0;
 
-            const updateUI = () => {
-                const list = cards();
-                list.forEach(c => c.classList.remove('hover-fake'));
-                
-                if (list[currentIdx]) {
-                    list[currentIdx].classList.add('hover-fake');
-                    const offset = list[currentIdx].offsetLeft - (ro.clientWidth / 2) + (list[currentIdx].offsetWidth / 2);
-                    ro.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
-                }
-                
-                btnPrev.disabled = currentIdx === 0;
-                btnNext.disabled = currentIdx === list.length - 1;
-            };
-
-            btnPrev.onclick = (e) => { 
-                e.stopPropagation(); 
-                if (currentIdx > 0) { currentIdx--; updateUI(); } 
-            };
-            btnNext.onclick = (e) => { 
-                e.stopPropagation(); 
-                if (currentIdx < cards().length - 1) { currentIdx++; updateUI(); } 
-            };
-            
-            updateUI();
-
-            ro.addEventListener('wheel', () => {
-                cards().forEach(c => c.classList.remove('hover-fake'));
-            }, { passive: true });
-
-            ro.addEventListener('mouseleave', () => {
-                cards().forEach(c => c.classList.remove('hover-fake'));
-            });
+    const updateUI = (scroll) => {
+        const list = cards();
+        list.forEach(c => c.classList.remove('hover-fake'));
+        if (list[currentIdx]) {
+            list[currentIdx].classList.add('hover-fake');
+            if (scroll) {
+                const offset = list[currentIdx].offsetLeft - (ro.clientWidth / 2) + (list[currentIdx].offsetWidth / 2);
+                ro.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
+            }
         }
-    });
+        btnPrev.disabled = currentIdx === 0;
+        btnNext.disabled = currentIdx === list.length - 1;
+        FIDX[key] = currentIdx;
+        S('stv:fidx', FIDX);
+    };
+
+    btnPrev.onclick = (e) => { e.stopPropagation(); if (currentIdx > 0) { currentIdx--; updateUI(true); } };
+    btnNext.onclick = (e) => { e.stopPropagation(); if (currentIdx < cards().length - 1) { currentIdx++; updateUI(true); } };
+    
+    updateUI(true);
+
+    // Al pulsar una tarjeta, guardar el índice para que al volver se recuerde
+    cards().forEach((c, idx) => c.addEventListener('click', () => { FIDX[key] = idx; S('stv:fidx', FIDX); }));
+
+    ro.addEventListener('wheel', () => cards().forEach(c => c.classList.remove('hover-fake')), { passive: true });
+    ro.addEventListener('mouseleave', () => cards().forEach(c => c.classList.remove('hover-fake')));
+}
+  
+  });
 }
 // Al volver del reproductor solo se actualizan "Continuar viendo" y "Vistos recientemente"; el resto de la página no se vuelve a dibujar (así las portadas no parpadean)
 function softRows(){const main=$('#main');if(TIPO||main.hidden||!main.querySelector('.rw,#hero'))return;
@@ -517,10 +517,12 @@ function render(){
     const Lst = L.filter(i => i.id && i.id.startsWith(esp.id + '-'));
     if (!Lst.length) return '';
     const fondoStyle = esp.fondo
-      ? ` style="--fondo:${isCol(esp.fondo) ? esp.fondo : `url('${esp.fondo}')`}"`
+      ? `--fondo:${isCol(esp.fondo) ? esp.fondo : `url('${esp.fondo}')`}`
       : '';
-    return `<section class="rw rw-esp"${fondoStyle}><h3>${esc(esp.titulo)}</h3><div class="ro">${Lst.map(card).join('')}</div></section>`;
-  };
+    const fila = row(esp.titulo, Lst, null, null);
+    if (!fila) return '';
+    return fila.replace(/^<section class="rw"/, `<section class="rw rw-esp" style="${fondoStyle}"`);
+};
 
   const ESP_ORD = [...ESPECIALES].sort((a,b) => (a.posicion||0) - (b.posicion||0));
 
