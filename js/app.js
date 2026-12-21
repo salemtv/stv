@@ -314,8 +314,6 @@ ITEMS.sort((a,b)=>{
     return ord(b)-ord(a)||b._k-a._k;
 });
 S('stv:ts',TS);
-// Mostramos el esqueleto de carga
-$('#main').innerHTML=SK; 
 
 // Pintamos al instante con lo ya guardado (catálogo + metadata en caché)
 enrichAll(RAW, true); // solo lo guardado, sin red
